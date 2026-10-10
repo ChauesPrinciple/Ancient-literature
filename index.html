@@ -16,6 +16,7 @@
 </head>
 
 <body class="home-body">
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <nav class="top-nav">
         <div class="nav-brand-container">
             <div class="nav-brand">
@@ -34,13 +35,13 @@
             <h1>Ancient World Literature</h1>
             <p>A Digital Anthology of the Foundations of Human Storytelling</p>
             <div class="hero-buttons">
-                <a href="#library" class="btn btn-hero">Start Reading</a>
+                <a href="#accordion-foundations" class="btn btn-hero">Start Reading</a>
                 <a href="glossary.html" class="btn btn-outline-light">View Glossary</a>
             </div>
         </div>
     </header>
 
-    <main>
+    <main id="main-content">
 
     <section class="welcome-section">
         <h2>Dedication</h2>
@@ -194,6 +195,18 @@
     <script>
         var acc = document.getElementsByClassName("accordion");
         var i;
+
+        // Open the panel a hash link points at (e.g. "Start Reading" -> #accordion-foundations)
+        function openFromHash() {
+            var id = location.hash ? location.hash.slice(1) : "";
+            if (!id) return;
+            var btn = document.getElementById(id);
+            if (btn && btn.classList.contains("accordion") && btn.getAttribute("aria-expanded") !== "true") {
+                btn.click();
+            }
+        }
+        window.addEventListener("hashchange", openFromHash);
+        window.addEventListener("load", openFromHash);
 
         for (i = 0; i < acc.length; i++) {
             acc[i].addEventListener("click", function () {
