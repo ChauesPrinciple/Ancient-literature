@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="layout">
         <aside class="sidebar">
             <div class="brand" tabindex="0">
@@ -22,14 +23,29 @@
     </div>
             </div>
             <nav>
-                <a href="../../index.html">← Course Home</a>
+                <a href="../../index.html" class="home-link">← Course Home</a>
                 <div class="current-module">
-                    <h3>For Instructors Only  (hidden from students)</h3>
+                    <p class="nav-label">For Instructors Only  (hidden from students)</p>
+                </div>
+                <div class="module-nav">
+                    <a href="01-robert-ladd-engl-2310-qcdc-course-review-oscqr-rubric.html">Robert Ladd ENGL 2310 QCDC Course Review OSCQR Rubric</a>
+                    <a href="02-meet-the-course-developer.html">Meet the Course Developer</a>
+                    <a href="03-instructor-things-to-do-prior-to-semester-start.html">Instructor: Things to Do Prior to Semester Start</a>
+                    <a href="04-zoom-information-for-instructors.html">Zoom Information for Instructors</a>
+                    <a href="05-social-annotation-and-the-margin.html" class="active-link">Social Annotation and the Margin</a>
+                </div>
+                <div class="current-module" style="margin-top: 2rem; border-top: 1px solid #ccc; padding-top: 1rem;">
+                    <p class="nav-label">Resources</p>
+                </div>
+                <div class="module-nav">
+                    <a href="../../glossary.html">Glossary</a>
+                    <a href="../../video_gallery.html">Video Gallery</a>
+                    <a href="../../references.html">References</a>
                 </div>
             </nav>
         </aside>
 
-        <main class="content-area">
+        <main class="content-area" id="main-content">
             <header class="page-header">
                 <h2>Social Annotation and the Margin</h2>
             </header>
@@ -65,39 +81,81 @@
 <li><strong>Required annotation erodes autonomy.</strong> Requirement raises relatedness and participation but lowers perceived autonomy relative to voluntary notetaking. A modest requirement plus genuinely open prompts is the practical middle path.</li>
 </ul>
 
+<h2>Privacy and policy, before you switch it on</h2>
+
+<p>The margin collects two kinds of student data. <strong>Notes and display names are shared by design</strong>: every signed-in reader can read every note, which is the point of social annotation. <strong>Active reading time and email addresses are not shared</strong>: they are stored in collections only instructor accounts can read. Even so, a student's reading time and their notes are education records in the usual sense, and this class margin is world-reachable once Firebase is enabled. Check NSCC's policy on student records and third-party tools before turning it on, and tell students clearly what is collected and who can see it.</p>
+
+<p>Note also that reading time is self-reported by each reader's browser. The rules cap it and only allow it to increase, but a determined student can write any value within those bounds. Treat it as an indicator, not a measurement.</p>
+
 <h2>Turning on shared mode (Firebase)</h2>
 
 <p>Without a backend, the margin runs in preview mode: notes are saved in each reader's own browser and are not shared. To make the margin genuinely social, connect it to a free Firebase project:</p>
 
 <ol>
 <li>Create a project at <a href="https://console.firebase.google.com/">console.firebase.google.com</a> (the free Spark plan is sufficient).</li>
-<li>In Build → Authentication, enable the <strong>Anonymous</strong> provider. Readers are signed in silently; they never see a login screen.</li>
+<li>In Build → Authentication → Sign-in method, enable the <strong>Email/Password</strong> provider and toggle on <strong>Email link (passwordless sign-in)</strong>. Readers sign in by email link, so their identity is a verified email address that follows them across devices.</li>
+<li>In Authentication → Settings → Authorized domains, add <code>chauesprinciple.github.io</code> (and keep <code>localhost</code> for testing).</li>
 <li>In Build → Firestore Database, create a database (production mode, any region).</li>
 <li>In Project settings → General, register a web app and copy the <code>firebaseConfig</code> values into <code>assets/margins.js</code> (the <code>MARGINS_FIREBASE</code> block at the top).</li>
-<li>Open any primary-text page in a browser, open the margin, and post a note as yourself. Then find your anonymous uid in Firebase console → Authentication → Users, and add it to <code>MARGINS_INSTRUCTORS</code> in <code>assets/margins.js</code>. That is what makes your notes post as instructor and shows you the class view.</li>
-<li>Set the Firestore security rules (below) so students can only write their own data and only you can write guide notes and settings.</li>
+<li>Add your email address to <code>MARGINS_INSTRUCTORS</code> in <code>assets/margins.js</code> and to the email list in the rules below. That is what makes your notes post as instructor and shows you the class view.</li>
+<li>Optionally set <code>MARGINS_EMAIL_DOMAIN</code> (for example <code>'nscc.edu'</code>) to restrict sign-in to school addresses; enforce the same restriction in the rules if you want it to be more than cosmetic.</li>
+<li>Set the Firestore security rules (below).</li>
 </ol>
 
 <pre style="background:#f4f4f4;padding:1rem;border-radius:6px;overflow-x:auto;font-size:.85rem;">rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /readers/{uid} {
-      allow read: if request.auth != null;
-      allow write: if request.auth != null && request.auth.uid == uid;
+    function signedIn() { return request.auth != null; }
+    function isInstructor() {
+      return signedIn()
+        && request.auth.token.email in ["professor@nscc.edu"];
     }
+    /* notes on one text, per reader; shared by design */
+    match /texts/{text}/readers/{uid} {
+      allow read: if signedIn();
+      allow write: if signedIn() && request.auth.uid == uid;
+    }
+    /* active reading seconds: instructor eyes only */
+    match /texts/{text}/reading/{uid} {
+      allow read: if isInstructor();
+      allow write: if signedIn() && request.auth.uid == uid
+        && request.resource.data.secs is number
+        && request.resource.data.secs >= 0
+        && request.resource.data.secs &lt;= 86400
+        && (!resource.exists || request.resource.data.secs >= resource.data.secs);
+    }
+    /* instructor-seeded notes and requirement settings, per text */
+    match /guide_notes/{text} {
+      allow read: if signedIn();
+      allow write: if isInstructor();
+    }
+    match /guide_settings/{text} {
+      allow read: if signedIn();
+      allow write: if isInstructor();
+    }
+    /* display names: shared */
     match /profiles/{uid} {
-      allow read: if request.auth != null;
-      allow write: if request.auth != null && request.auth.uid == uid;
+      allow read: if signedIn();
+      allow write: if signedIn() && request.auth.uid == uid;
     }
-    match /guide/{doc} {
-      allow read: if request.auth != null;
-      allow write: if request.auth != null
-        && request.auth.uid in ["PASTE_YOUR_UID_HERE"];
+    /* verified emails: instructor eyes only */
+    match /directory/{uid} {
+      allow read: if isInstructor();
+      allow write: if signedIn() && request.auth.uid == uid;
     }
   }
 }</pre>
 
-<p>Data layout: each reader owns one document, <code>readers/{uid}</code>, holding all their notes and per-text reading seconds. Instructor-seeded notes live in <code>guide/notes</code>; the requirement settings live in <code>guide/settings</code>; display names live in <code>profiles/{uid}</code>. A note stores its text id, its passage index, a quote if the reader highlighted one, and a text hint used to re-anchor it if the page is ever edited.</p>
+<p>Data layout, per text (<code>{text}</code> is the page's slug, for example <code>inferno</code>): each reader owns <code>texts/{text}/readers/{uid}</code> holding their notes on that text, and <code>texts/{text}/reading/{uid}</code> holding their active seconds, readable only by instructors. Instructor notes live in <code>guide_notes/{text}</code> and the requirement for that text in <code>guide_settings/{text}</code>, so each text can have its own requirement. Display names live in <code>profiles/{uid}</code> (shared); verified sign-in emails live in <code>directory/{uid}</code> (instructor only). A note stores its text id, its passage index, an optional highlighted quote, and a text hint used to re-anchor it if the page is ever edited.</p>
+
+<h2>Known limits</h2>
+
+<ul>
+<li><strong>Display names are self-chosen.</strong> A student can type anything as their margin name, including a classmate's name. The class view shows each reader's verified sign-in email next to their name, which makes impersonation visible to you but not to other students. The Instructor badge cannot be faked; only your account can write guide notes.</li>
+<li><strong>Anyone with an email can sign in.</strong> Requiring a verified email removes anonymous drive-by annotation but does not limit the margin to enrolled students. Setting <code>MARGINS_EMAIL_DOMAIN</code> and the matching rules check restricts sign-in to school addresses.</li>
+<li><strong>A failed connection is visible, not silent.</strong> If Firebase is unreachable or the rules reject a request, the margin shows a warning that notes will stay in that browser and you will not see them. Check for that warning before assuming a student did the work.</li>
+<li><strong>This page is public.</strong> This folder is named "hidden from students" because that is how it is presented in the LMS, but the site itself is open. Keep only pedagogy and setup notes here; answer keys and student-identifying information belong in the LMS.</li>
+</ul>
 
 <h2>Sources</h2>
 
@@ -111,7 +169,7 @@ service cloud.firestore {
             </article>
 
             <footer class="page-nav">
-                <a href="04-zoom-information-for-instructors.html" class="nav-btn prev">← Previous</a><a href="../../index.html" class="nav-btn next">Course Home →</a>
+                <a href="04-zoom-information-for-instructors.html" class="nav-btn prev">← Previous<span class="nav-dest">Zoom Information for Instructors</span></a><a href="../../index.html" class="nav-btn next">Course Home →</a>
             </footer>
 
             <footer class="site-footer">
