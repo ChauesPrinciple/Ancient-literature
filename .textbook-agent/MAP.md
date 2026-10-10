@@ -1,0 +1,309 @@
+# FILE 4: MAP
+
+The record of what exists: every section of the site, every page, where each Brightspace item sits, the design system, and the code conventions. Built from the repository and the Brightspace export (`extracted/imsmanifest.xml`) on 2026-10-07; audited 2026-10-10. When the repository changes, this file changes with it.
+
+---
+
+## 1. Scope: what this course has and does not have
+
+This textbook is organized by **chapter and module**, not by production stage. There is no pre-production, production, or post-production section, no documentary project, and no film-element sequence (mise-en-scène, cinematography, editing, sound). Those belong to Tokyo in Film, a separate repository with its own agent. The film and video material this site does carry is listed in section 7.
+
+| Organizing unit | What it is here |
+|---|---|
+| Foundations | Module 1: the textbook introduction, the Chapter One introduction, the Hero Systems discussion |
+| Chapter | Three chapters, each with one theoretical lens and an introduction page |
+| Module | One primary text (two in Module 2) with its own page set |
+| Page set | Background and Summary, Text, Professor's Analysis, Discussion, with extra pages in some modules |
+| Brightspace | Quizzes, chapter tests, dropboxes, discussion forums, agendas, the Honors ePortfolio |
+
+---
+
+## 2. Site sections (top level)
+
+| Page | Purpose | Loads |
+|---|---|---|
+| `index.html` | Landing page: top nav with brand dropdown, hero ("Ancient World Literature: A Digital Anthology of the Foundations of Human Storytelling"), Dedication, "Advanced: Dante's S³ Geometry" link, chapter accordion with module cards, CC footer | `style.css`, `glossary.js`, inline accordion script |
+| `glossary.html` | Literary Terms Glossary as a `<dl>` of `.glossary-item` entries | `style.css`, `glossary.js` |
+| `video_gallery.html` | Video Gallery in six categories: Introduction, Floods?, Chapter Two, Hamlet, Chapter Three, Research? (16 embeds) | `style.css`, `glossary.js` |
+| `references.html` | Works Cited & Resources: Primary Texts, Scholarly Works, Video Resources | `style.css`, `glossary.js` |
+| `closure_axiom(1).html` | Sacred Mathematics: self-contained, 12 numbered panels in 5 parts plus References, 14 canvases. Linked from the home page only | its own `<style>` and `<script>`; never `style.css` or `glossary.js` |
+| `dante-inferno-circle2.html` | "The Architecture of Sin: Hell's Funnel & The Circle of Lust". Tracked, but no page links to it | self-contained |
+| `_mg_check.html` | Test harness for the Margin. Untracked, not part of the site | n/a |
+
+Sidebar "Resources" on every module page links Glossary, Video Gallery, References.
+
+---
+
+## 3. Course structure and page map
+
+Path prefix for every row: `modules/`. "Margin" is the `data-text` slug on the primary-text page. "Vids" counts embedded videos on that page set.
+
+### Getting Started (`getting-started/`, 11 pages)
+
+01 Course Introduction · 02 Meet Your Instructor · 03 Syllabus (printer-friendly) · 04 Course Schedule (printer-friendly) · 05 Course Technologies Statement · 06 Netiquette · 07 Online Student Resources Handbook · 08 Free! Office 365 for Students · 09 Introductions! · 10 Ice Breaker Discussion · 11 Course Questions
+
+### Foundations
+
+| Module | Folder | Pages |
+|---|---|---|
+| 1: Foundations | `module-1-introductions/` | 02 Introduction to the Textbook · 03 Chapter One Introduction: The Drive · 05 Hero Systems (discussion) |
+
+### Chapter I: The Drive (Becker, terror management; Campbell's Hero's Journey in Module 3)
+
+| Module | Text | Folder | Pages | Margin | Vids |
+|---|---|---|---|---|---|
+| 2 Cosmogonies | Hesiod, *Works and Days*; *Popol Vuh* | `module-2-cosmogonies/` | 02 Background & Summary · 04 Popol Vuh Text · 05 Works and Days Text · 06 Professor's Analysis · 07 Creation and Cosmos Quick Take | popol-vuh, works-and-days | 3 |
+| 3 Gilgamesh | *Epic of Gilgamesh* | `module-3-gilgamesh/` | 02 Background · 03 Text · 04 Analysis (Hero's Journey stage grid linked to `#text-*` anchors) · 05 Discussion: Heroic Systems | gilgamesh | 3 |
+| 4 The Inferno | Dante | `module-4-the-inferno/` | 02 Background · 03 Text · 04 Analysis · 05 Discussion | inferno | 3 |
+| 5 Don Quixote | Cervantes | `module-5-don-quixote/` | 02 Background · 03 Text · 04 Analysis · 05 Discussion | don-quixote | 4 |
+
+### Chapter II: The Warrior (Shay, *Achilles in Vietnam*)
+
+| Module | Text | Folder | Pages | Margin | Vids |
+|---|---|---|---|---|---|
+| 6 The Iliad | Homer | `module-6-the-iliad/` | 02 Chapter Two Introduction: The Warrior · 03 Background · 04 Text · 05 Analysis · 06 Perspectives on Force (Iliad discussion) · 07 Betrayal and Rage | iliad | 5 |
+| 7 Bhagavad Gita | | `module-7-the-bhagavad-gita/` | 02 Background · 03 Text (file spelled `ghita`) · 04 Analysis · 05 Discussion | bhagavad-gita | 3 |
+| 8 Beowulf | | `module-8-beowulf/` | 02 Background · 03 Text · 04 Analysis · 05 Discussion | beowulf | 4 |
+| 9 Song of Roland | | `module-9-song-of-roland/` | 02 Background · 03 Text · 04 Analysis · 05 Discussion | song-of-roland | 3 |
+| 10 Hamlet | Shakespeare | `module-10-hamlet/` | 02 Background · 03 Text · 04 Hamlet, Laurence Olivier, 1948 (film) · 05 Analysis · 06 Discussion | hamlet | 6 |
+
+### Chapter III: The Woman (Kristeva)
+
+| Module | Text | Folder | Pages | Margin | Vids |
+|---|---|---|---|---|---|
+| 11 Medea | Euripides | `module-11-medea/` | 02 Chapter Three Introduction: The Women · 03 Background · 04 Text · 05 Medea performed by Oxford University (film) · 06 Analysis · 07 Discussion · 09 Credit to the Women | medea | 5 |
+| 12 One Thousand and One Nights | | `module-12-one-thousand-and-one-nights/` | 02 Background · 03 Text · 04 Analysis · 05 Discussion | one-thousand-nights | 5 |
+| 13 The Wife of Bath | Chaucer | `module-13-the-wife-of-bath/` | 02 Background · 03 Text · 04 Analysis · 05 Discussion | wife-of-bath | 4 |
+| 14 The Book of the City of Ladies | Christine de Pizan | `module-14-the-book-of-the-city-of-ladies/` | 02 Background · 03 Text · 04 Analysis · 05 Discussion | city-of-ladies | 5 |
+| 15 Final Work | none | `module-15-final-work/` | 02 Major Projects Overview · 03 The Final Chapter · 04 Literary Analysis Essay · 05 Anthology Project | | 0 |
+
+### Assignments and Engagement (`assignments-and-engagement/`, 6 pages)
+
+02 Assignment #2: Literary Quick Takes · 03 Assignment #3: End of Chapter Tests · 04 Assignment #4: Literary Analysis · 05 Assignment #5: Anthology Project · 06 Assignment Redo (Late Assignments) · 07 Early World Literature Research Guide
+
+### Instructor only (`for-instructors-only-hidden-from-students/`, 5 pages, never linked from student pages)
+
+01 QCDC Course Review OSCQR Rubric · 02 Meet the Course Developer · 03 Things to Do Prior to Semester Start · 04 Zoom Information for Instructors · 05 Social Annotation and the Margin
+
+### Home-page accordion
+
+Introduction: Foundations (Module 1) → Chapter I: The Drive (Introduction + Modules 2 to 5) → Chapter II: The Warrior (Introduction + Modules 6 to 10) → Chapter III: The Woman (Introduction + Modules 11 to 15). Each card links to the module's first page.
+
+---
+
+## 4. Where the quizzes and tests are
+
+All quizzes and tests live in **Brightspace only**. The site holds no quiz pages. `Assignment #3: End of Chapter Tests` on the site describes the test format (three-paragraph short essay: claim, analysis with direct evidence, takeaway; MLA). Brightspace also has an "Assignment #1 End of Chapter Quizzes" content page that has no counterpart on the site.
+
+| Brightspace item | Placed in | Items in export |
+|---|---|---|
+| Syllabus Quiz | Getting Started and Module 1 | 7 |
+| Chapter One Formative Quiz | Module 5 | 10 |
+| Chapter One, End of Chapter Test | Module 5 | 6 |
+| Chapter Two Formative Quiz | Module 10 | 10 |
+| Chapter Two, End of Chapter Test | Module 10 | 7 |
+| Chapter Three Formative Quiz | Module 14 | 10 |
+| Chapter Three, End of Chapter Test | Module 14 | 6 |
+| Mid-semester course feedback (survey) | Module 10 | 2 |
+
+Gate rule (current): a chapter test does not open until its formative quiz is at 80%; quizzes allow unlimited attempts; chapter tests extend the discussions.
+
+---
+
+## 5. Discussions (Literary Quick Takes and theory discussions)
+
+Each Brightspace forum has a matching prompt page on the site, except the two Anthology Project forums.
+
+| Forum | Site page | Brightspace placement |
+|---|---|---|
+| Introductions! | getting-started/09 | Getting Started |
+| Ice Breaker Discussion | getting-started/10 | Getting Started, Module 1 |
+| Course Questions | getting-started/11 | Getting Started |
+| Hero Systems | module-1/05 | Module 1 |
+| Creation and Cosmos Quick Take | module-2/07 | Module 2 |
+| Gilgamesh | module-3/05 | Module 3 |
+| The Inferno | module-4/05 | Module 4 |
+| Don Quixote | module-5/05 | Module 5 |
+| The Iliad | module-6/06 (titled "Perspectives on Force") | Module 6 |
+| Betrayal and Rage | module-6/07 | Module 6 |
+| Bhagavad Ghita | module-7/05 | Module 7 |
+| Beowulf | module-8/05 | Module 8 |
+| Song of Roland | module-9/05 | Module 9 |
+| Hamlet | module-10/06 | Module 10 |
+| Medea | module-11/07 | Module 11 |
+| Credit to the Women | module-11/09 | Module 11 |
+| Anthology Project Point of Interest | none | Module 11 |
+| One Thousand and One Nights | module-12/05 | Module 12 |
+| Anthology Project Brainstorm | none | Module 12 |
+| Wife of Bath | module-13/05 | Module 13 |
+| Book of the City of Ladies | module-14/05 | Module 14 |
+| The Final Chapter | module-15/03 | Module 15 |
+
+Quick Take requirements (from Assignment #2): one response of at least a paragraph addressing the question and the multimedia source, plus three substantive replies; video, audio, or text; due after every reading assignment, Saturday 11:59 p.m.
+
+---
+
+## 6. Assignments, add-on assignments, and the major projects
+
+### Dropbox assignments (Brightspace)
+
+| Assignment | Placed in | Site page | Attachment in repo |
+|---|---|---|---|
+| Close Reading Practice: Figure Fulfillment | Module 4 | none | `assets/media/assignment_..._Figure Fulfillment - A Close Reading.docx` |
+| Research Appointment: Notes | Module 9 | none | `assets/media/assignment_..._Anthology Project Research Appointment v2.docx` |
+| Literary Analysis Topic Proposal | Module 11 | described in Assignment #4 | |
+| Literary Analysis Essay | Module 15 | module-15/04, Assignment #4 | |
+| Anthology Project | Module 15 | module-15/05, Assignment #5 | |
+| Assignment Redo | Assignments and Engagement | Assignment Redo page (form is in the Brightspace dropbox) | `extracted/.../Redo.docx` |
+
+Brightspace also lists untyped placeholders: "Literary Criticism Proposal" (twice, Module 8), "Literary Analysis Proposal" (Module 9), "Literary Analysis: Literary Analysis Paper" (Module 12).
+
+### Add-on items that sit outside the four-page pattern
+
+- **Theory discussions** that cross several texts: Hero Systems (M1), Betrayal and Rage (M6), Credit to the Women (M11), The Final Chapter (M15).
+- **Close Reading Practice: Figure Fulfillment** (M4): the only formative writing assignment in Chapter I in the Spring 2026 record.
+- **Anthology pipeline**: Point of Interest, Brainstorm, Research Appointment Notes, Topic Proposal (required gate: no Anthology points without it), Literary Analysis Essay, Anthology Project.
+- **Mid-semester course feedback** survey (M10).
+- **Module 16: Honors Project** (Brightspace only): ePortfolio Honors Project, three steps (Navigating ePortfolio, Create a Presentation, Share Your Presentation) and four help links. No site page.
+- **Literary Analysis supports** (Brightspace only): MLA cheatsheet, Write a Citation for a Work from an Anthology, OWL MLA, The Art of Quoting, Quoting Sandwich Infographic, Quoting Parts 1 to 4, three student sample essays, three Anthology student examples, The Anthology Project Process, Research Appointment.
+- **eLearn How-To Videos** (Brightspace only): Zoom guide and five Brightspace tutorials.
+- **Module agendas**: one per module in Brightspace; none on the site.
+
+### Major project requirements as the site states them
+
+| Item | Assignment #4/#5 pages | Module 15 overview |
+|---|---|---|
+| Literary Analysis | 1-page proposal (a discussion), at least 2 sources, at least 3 pages + Works Cited | "at least one outside scholarly source" |
+| Anthology Project | 1 to 2 page proposal, at least 10 primary texts, at least 5 pages + Works Cited; title page, table of contents, preface of at least 3 pages | same theme may carry over from the essay |
+
+### Spring 2026 calendar (record of the pattern only)
+
+| Wk | Module | Hard dates |
+|---|---|---|
+| 1 | M1 | Introductions |
+| 2 | M2 | Creation and Cosmos QT |
+| 3 | M3 | Gilgamesh QT |
+| 4 | M4 | Inferno QT, Hero Systems, Close Reading |
+| 5 | M5 | Ch1 Quiz, Don Quixote, Ch1 Exam |
+| 6 | M6 | Iliad, Betrayal and Rage |
+| 7 | M7 | Gita |
+| 8 | Spring Break | |
+| 9 | M8 | Beowulf |
+| 10 | M9 | Roland, Research Notes |
+| 11 | M10 | Ch2 Quiz, Hamlet |
+| 12 | M11 | Medea, Credit to the Women, Topic Proposal, Ch2 Exam |
+| 13 | M12 | 1001 Nights |
+| 14 | M13 | Wife of Bath, Literary Analysis Essay |
+| 15 | M14 | Ch3 Quiz, City of Ladies |
+| 16 | M15 | Anthology Project, Final Exam |
+
+Dates are not maintained by the agent. Do not carry these dates into any student-facing page.
+
+---
+
+## 7. Film and video on this site
+
+| Item | Location |
+|---|---|
+| *Hamlet* (Laurence Olivier, 1948) | `module-10-hamlet/04-hamlet-laurence-olivier-shakespeare-1948.html`, one embed |
+| *Medea* performed by Oxford University | `module-11-medea/05-medea-by-euripedes-performed-by-oxford-university.html`, one embed |
+| Video Gallery | `video_gallery.html`, 16 embeds in six categories |
+| Embedded lecture and context videos | 53 embeds across module pages (counts per module in section 3), all YouTube |
+| Video Resources list | `references.html` |
+
+Embed standard: `<div class="video-wrapper"><iframe src="..." ...></iframe></div>`. Every module iframe currently passes this check. Video URLs are never edited.
+
+---
+
+## 8. Website style
+
+### Design tokens (`assets/style.css`, `:root`)
+
+| Token | Value | Use |
+|---|---|---|
+| `--bg-parchment` | `#fdfbf7` | page background |
+| `--text-primary` / `--text-secondary` | `#2b2b2b` / `#4a4a4a` | body text |
+| `--accent-red` / `--accent-red-hover` | `#8B0000` / `#5e0000` | links, buttons, dropdown top border, stage headings |
+| `--accent-gold` | `#D4AF37` | rules, Hero's Journey diagram border |
+| `--bg-sidebar` | `#f4f1ea` | sidebar |
+| `--border-color` | `#dcd6c9` | borders |
+| `--font-display` | Cinzel | display headings, brand |
+| `--font-heading` | Libre Baskerville | headings |
+| `--font-body` | Lato | body |
+| `--spacing-sm/md/lg/xl` | 0.5 / 1 / 2 / 4 rem | spacing |
+
+Fonts load from Google Fonts on every page (Cinzel 400/700, Libre Baskerville 400/700/italic, Lato 300/400/700). One breakpoint: `max-width: 768px` (three blocks).
+
+### Page templates
+
+1. **Home** (`body.home-body`): `.top-nav` with `.nav-brand-container` dropdown → `.main-hero` → `main` with `.welcome-section`, `.advanced-link`, then `button.accordion` + `div.panel` pairs holding `.modules-grid` of `.module-card` → `.site-footer`.
+2. **Module page**: `a.skip-link` → `.layout` grid → `aside.sidebar` (`.brand` with dropdown, `nav` with `.home-link`, `.current-module` with a `p.nav-label`, `.module-nav` page list with `.active-link`, Resources block; Getting Started, Assignments, and the instructor folder list their pages the same way) → `main.content-area#main-content` (`header.page-header` h2, optional `.banner-image`, prose; content headings start at h2 and never use h1) → `footer.page-nav` with `.nav-btn.prev` / `.nav-btn.next`, each carrying the destination title in `span.nav-dest` → `.site-footer` → `glossary.js`.
+3. **Primary-text page**: the module template with the text in `article.prose`, plus `margins.js` with its slug after `glossary.js`.
+4. **Self-contained page**: `closure_axiom(1).html` and the two unlinked pages carry their own styles and scripts.
+
+### Components (class names in use)
+
+Callouts: `.callout`, `.callout-box`, `.highlight-box`, `.discussion-prompt`, `.note-area`. Typography: `.drop-cap`, `.prose`. Media: `.banner-image`, `.video-wrapper`. Hero's Journey: `.hero-cycle-container`, `.hero-cycle-title`, `.hero-stages-grid-container`, `.stage-column`, `.stage-card`, `.stage-num`, `.stage-content`. Cards: `.theme-cards`, `.module-card`, `.modules-grid`. Glossary: `.glossary-list`, `.glossary-item`, `.glossary-term`, `.glossary-tooltip`. Chrome: `.reading-progress`, `.back-to-top`, `.nav-toggle`, `.skip-link`, `.nav-label`, `.nav-dest`. Added 2026-10-10: `.caption` (image and video captions), `.verse` with `p.verse-break` (Gilgamesh and Wife of Bath texts), `.center`, and `.prose table` styling.
+
+### Behaviors (`assets/glossary.js`, 329 lines)
+
+Term highlighting with tooltips (66 terms inline in `glossaryData`, matching `glossary.html`), mobile sidebar "Menu" toggle (`.nav-toggle`), reading progress bar, back-to-top button, lazy-loading of images after the first. The home accordion script is inline in `index.html` with `aria-expanded` and Enter/Space support.
+
+### The Margin (`assets/margins.js`, 1,169 lines)
+
+Social annotation on the 14 primary-text pages. Firebase email-link sign-in and Firestore when configured; local preview mode otherwise. The config still holds `PASTE_API_KEY` placeholders, so the live site runs in preview mode. Full rules are in the root `AGENTS.md`, section "The Margin".
+
+---
+
+## 9. Code conventions
+
+- Static HTML5, CSS3, vanilla JavaScript. No framework, no build step, no package manager.
+- Shared scripts are wrapped in IIFEs or `DOMContentLoaded` handlers with `'use strict'` where present; `margins.js` uses `var`-style ES5 for compatibility.
+- New blocks in shared files carry a comment header: what, date added, purpose, "Content Impact".
+- Inline styles that came in with the Brightspace import (font-family, point and pixel font sizes, Word colors, `mso-` properties, `data-start`/`data-end`) were removed from non-text pages on 2026-10-10; captions use `.caption`. Inline styles using rem units or CSS variables were kept. Primary-text pages were not touched.
+- Paths: module pages use `../../`; root pages use none. Filenames with parentheses are quoted in shell commands.
+- Backups: `backups/YYYY-MM-DD_<description>/` with a manifest for multi-file changes.
+- Commit messages: specific, present tense, naming the page or component.
+- `.gitignore` excludes `.windsurf/`, so the Windsurf skills and workflows are local only and not in the published repository. `.textbook-agent/` is tracked.
+
+### Do not modify
+
+`extracted/`, `extracted_pages/`, every `*_extracted/` folder, `backups/`, the `.imscc` export, the `.docx`/`.pdf`/`.zip` source documents, and the `analysis_dump_*.txt` / `discussion_dump.txt` files. They are source material.
+
+---
+
+## 10. Open discrepancies (audited 2026-10-10)
+
+### Resolved in the working tree on 2026-10-07 (uncommitted; backups in `backups/2026-10-07_site-fixes`, `_site-fixes-2`, `_anthology-order`)
+- Glossary parity: both lists now hold the same 66 terms. "Hero" added to the page; "Hubris" and "Wergild" added to the script; the two citation lines moved out of the term list into a paragraph. Six definitions in `glossary.js` were edited (spelling of "syllables", "Another", "Mikics", "phrase", "this"; the truncated Simile definition completed with "like" or "as"). The Mikics spelling is a citation change and needs his confirmation.
+- Source-site links removed from the Hamlet, Iliad, Beowulf, Don Quixote, and Popol Vuh text pages. Visible text is unchanged apart from spacing where tags were removed.
+- Mojibake repaired in the Don Quixote text (about 1,000 occurrences of double-encoded characters such as "AlcalÃ¡", "DOÃ‘A", and a stray "Â" before punctuation) and three in the Iliad page.
+- Home page "Start Reading" now points to `#accordion-foundations`.
+- Root `AGENTS.md`, `modules/AGENTS.md`, `assets/AGENTS.md` updated: 66 terms, `style.css` 1,435 lines, `dropdown.css` removed, mobile toggle noted, module page counts corrected, em dashes replaced with colons.
+- Assignment #5 page heading corrected from "Assignment #4".
+
+### Needs his confirmation before commit
+1. **Anthology and essay requirements changed on three pages.** Assignment #5: "Sources: at least 10 sources" is now "Primary Texts: at least 10 texts" and "You may use all primary sources, all secondary sources, or a combination" is now "All of your texts must be primary texts." Module 15 overview: "at least one outside scholarly source" is now "at least two." Module 15 Anthology Project page: the Literary Analysis is no longer described as the anthology's Foreword; it now "follows the Preface," and the Table of Contents entry reads "Preface, Literary Analysis." These are policy changes to student-facing requirements. Assignment #4 already said "at least 2 sources"; Module 15/04 says "outside scholarly/critical sources" without a number.
+2. **Margin instructor page** rewritten from anonymous sign-in to email-link sign-in, matching the uncommitted `margins.js`. Firebase config is still placeholders.
+3. **Line endings.** The 2026-10-07 edits saved 12 files with CRLF endings; the repository uses LF. Normalized back to LF on 2026-10-10 so the diffs show only real changes. BOMs were kept where they existed.
+
+### Fixed on 2026-10-10 (uncommitted; backup in `backups/2026-10-10_ui-fixes`)
+- Home-page module buttons were white on white (`.btn` color `!important`); "Start Reading" now opens the Foundations panel; the hero no longer uses fixed attachment on phones.
+- Every page has a skip link and `main#main-content`; the sidebar section label is a `p.nav-label`, so heading order is h1 (brand), h2 (page title), then content.
+- Getting Started, Assignments, and the instructor folder have sidebar page lists and the Resources block.
+- Prev/next buttons name the destination page.
+- Seven pages that repeated the page title as a content `h1` lost the duplicate; the other 22 content `h1`s were demoted one level with their subheadings.
+- Thirteen discussion pages now carry the sidebar topic in the title and page header (for example "Hamlet: Conscience and Vengeance").
+- The Margin panel pushes the text over on wide screens, its footer wraps, and its button sits clear of the back-to-top button.
+- Four pages whose body was a raw .docx file dumped as text (Syllabus, Course Schedule, Online Student Resources Handbook, OSCQR Rubric) were rebuilt from the .docx files in `extracted/` with pandoc. The syllabus reads "Fall 2025" and the schedule starts 8/26, as in the source documents.
+- Import styling stripped (see section 9); empty paragraphs removed on non-text pages; `rel="noopener"` on new-tab links; one iframe title and one decorative `alt=""` added; the duplicate `.modules-grid` rules consolidated; the glossary and video gallery got the brand dropdown.
+
+### Still open
+- Hero image is 315 by 160 pixels; a larger file is needed.
+- Three box styles (`.callout`, `.highlight-box`, `.discussion-prompt`) remain; consolidating them changes the look of authored pages and waits for his decision.
+- Primary-text pages keep their imported markup (`<center>`, `<font>`, inline styles).
+4. `.windsurf/workflows/closure-axiom.md` describes the old 7 to 8 panel page and contradicts the current page on the Klein bottle.
+5. `.windsurf/skills/update-course/SKILL.md` contains nine em dashes.
+6. `dante-inferno-circle2.html` (tracked) and `poe-arabesque.html` (untracked) are linked from no page. `_mg_check.html` and two `closure_axiom(1).html.bak.*` files are untracked test and backup files in the root.
+7. "Start Reading" scrolls to the Foundations accordion button but does not open it; opening the panel on hash navigation would need a small addition to the inline script.
+8. Anthology pacing: the Spring 2026 record puts Point of Interest in Week 2 and Brainstorm in Week 7; the Brightspace export places both forums in Modules 11 and 12.
