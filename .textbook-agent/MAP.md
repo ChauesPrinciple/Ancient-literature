@@ -274,7 +274,7 @@ Social annotation on the 14 primary-text pages. Firebase email-link sign-in and 
 
 ## 10. Open discrepancies (audited 2026-10-10)
 
-### Resolved in the working tree on 2026-10-07 (uncommitted; backups in `backups/2026-10-07_site-fixes`, `_site-fixes-2`, `_anthology-order`)
+### Fixed on 2026-10-07 (committed 2026-10-10 as 6730352, 4aea8b0, 5371424; backups in `backups/2026-10-07_site-fixes`, `_site-fixes-2`, `_anthology-order`)
 - Glossary parity: both lists now hold the same 66 terms. "Hero" added to the page; "Hubris" and "Wergild" added to the script; the two citation lines moved out of the term list into a paragraph. Six definitions in `glossary.js` were edited (spelling of "syllables", "Another", "Mikics", "phrase", "this"; the truncated Simile definition completed with "like" or "as"). The Mikics spelling is a citation change and needs his confirmation.
 - Source-site links removed from the Hamlet, Iliad, Beowulf, Don Quixote, and Popol Vuh text pages. Visible text is unchanged apart from spacing where tags were removed.
 - Mojibake repaired in the Don Quixote text (about 1,000 occurrences of double-encoded characters such as "AlcalÃ¡", "DOÃ‘A", and a stray "Â" before punctuation) and three in the Iliad page.
@@ -282,12 +282,12 @@ Social annotation on the 14 primary-text pages. Firebase email-link sign-in and 
 - Root `AGENTS.md`, `modules/AGENTS.md`, `assets/AGENTS.md` updated: 66 terms, `style.css` 1,435 lines, `dropdown.css` removed, mobile toggle noted, module page counts corrected, em dashes replaced with colons.
 - Assignment #5 page heading corrected from "Assignment #4".
 
-### Needs his confirmation before commit
+### Confirmed and committed 2026-10-10
 1. **Anthology and essay requirements changed on three pages.** Assignment #5: "Sources: at least 10 sources" is now "Primary Texts: at least 10 texts" and "You may use all primary sources, all secondary sources, or a combination" is now "All of your texts must be primary texts." Module 15 overview: "at least one outside scholarly source" is now "at least two." Module 15 Anthology Project page: the Literary Analysis is no longer described as the anthology's Foreword; it now "follows the Preface," and the Table of Contents entry reads "Preface, Literary Analysis." These are policy changes to student-facing requirements. Assignment #4 already said "at least 2 sources"; Module 15/04 says "outside scholarly/critical sources" without a number.
-2. **Margin instructor page** rewritten from anonymous sign-in to email-link sign-in, matching the uncommitted `margins.js`. Firebase config is still placeholders.
-3. **Line endings.** The 2026-10-07 edits saved 12 files with CRLF endings; the repository uses LF. Normalized back to LF on 2026-10-10 so the diffs show only real changes. BOMs were kept where they existed.
+2. **Margin instructor page** rewritten from anonymous sign-in to email-link sign-in, matching `margins.js`. Firebase config is still placeholders.
+3. **Line endings.** The Windows checkout holds CRLF files and git normalizes them on commit; files edited from the Cowork shell are written back as LF so git sees only the real change. BOMs are kept where they existed.
 
-### Fixed on 2026-10-10 (uncommitted; backup in `backups/2026-10-10_ui-fixes`)
+### Fixed on 2026-10-10 (committed as a90f479 and feb9c21; backup in `backups/2026-10-10_ui-fixes`)
 - Home-page module buttons were white on white (`.btn` color `!important`); "Start Reading" now opens the Foundations panel; the hero no longer uses fixed attachment on phones.
 - Every page has a skip link and `main#main-content`; the sidebar section label is a `p.nav-label`, so heading order is h1 (brand), h2 (page title), then content.
 - Getting Started, Assignments, and the instructor folder have sidebar page lists and the Resources block.
@@ -301,9 +301,6 @@ Social annotation on the 14 primary-text pages. Firebase email-link sign-in and 
 ### Still open
 - Hero image is 315 by 160 pixels; a larger file is needed.
 - Three box styles (`.callout`, `.highlight-box`, `.discussion-prompt`) remain; consolidating them changes the look of authored pages and waits for his decision.
-- Primary-text pages keep their imported markup (`<center>`, `<font>`, inline styles).
-4. `.windsurf/workflows/closure-axiom.md` describes the old 7 to 8 panel page and contradicts the current page on the Klein bottle.
-5. `.windsurf/skills/update-course/SKILL.md` contains nine em dashes.
 6. `dante-inferno-circle2.html` (tracked) and `poe-arabesque.html` (untracked) are linked from no page. `_mg_check.html` and two `closure_axiom(1).html.bak.*` files are untracked test and backup files in the root.
 7. "Start Reading" scrolls to the Foundations accordion button but does not open it; opening the panel on hash navigation would need a small addition to the inline script.
 8. Anthology pacing: the Spring 2026 record puts Point of Interest in Week 2 and Brainstorm in Week 7; the Brightspace export places both forums in Modules 11 and 12.
