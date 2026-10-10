@@ -1,8 +1,8 @@
-# AGENTS.md — Ancient Literature (ENGL-2310)
+# AGENTS.md: Ancient Literature (ENGL-2310)
 
 ## What This Project Is
 
-A complete online academic textbook for **ENGL-2310: Early World Literature**, taught by Professor Robert Ladd. It is a static HTML/CSS/JS website — no build system, no framework, no package.json. Every file is a standalone HTML page. The course covers ancient and medieval world literature through three philosophical lenses across 15 modules.
+A complete online academic textbook for **ENGL-2310: Early World Literature**, taught by Professor Robert Ladd. It is a static HTML/CSS/JS website: no build system, no framework, no package.json. Every file is a standalone HTML page. The course covers ancient and medieval world literature through three philosophical lenses across 15 modules.
 
 **Live site:** deployed via GitHub (repository: ChauesPrinciple/Ancient-literature, branch: main)
 
@@ -10,9 +10,9 @@ A complete online academic textbook for **ENGL-2310: Early World Literature**, t
 
 ## Tech Stack
 
-- **Pure HTML5 + vanilla JavaScript + CSS3** — no React, no Vue, no bundler
+- **Pure HTML5 + vanilla JavaScript + CSS3**: no React, no Vue, no bundler
 - **Google Fonts:** Cinzel (display headings), Libre Baskerville (body headings), Lato (body text)
-- **No npm, no node_modules, no build step** — edit files and push; that's it
+- **No npm, no node_modules, no build step**: edit files and push; that's it
 - **Git workflow:** `git add`, `git commit -m "..."`, `git push origin main`
 - **Filename with parentheses:** always quote `"closure_axiom(1).html"` in shell commands
 
@@ -24,14 +24,13 @@ A complete online academic textbook for **ENGL-2310: Early World Literature**, t
 /
 ├── AGENTS.md                          ← this file
 ├── index.html                         ← landing page (accordion navigation)
-├── glossary.html                      ← 69 literary terms with search
+├── glossary.html                      ← 66 literary terms with search
 ├── video_gallery.html                 ← supplementary video library
 ├── references.html                    ← works cited / citations
 ├── closure_axiom(1).html              ← Sacred Mathematics (Dante geometry)
 ├── assets/
-│   ├── style.css                      ← MASTER stylesheet (1204 lines)
-│   ├── dropdown.css                   ← DUPLICATE of style.css (do not reference)
-│   ├── glossary.js                    ← auto-highlights 69 terms across all pages
+│   ├── style.css                      ← MASTER stylesheet (1,435 lines)
+│   ├── glossary.js                    ← auto-highlights 66 terms; also runs the mobile menu toggle, reading progress bar, back-to-top button, and image lazy-loading
 │   ├── margins.js                     ← social annotation layer for primary-text pages (see "The Margin" below)
 │   └── media/                         ← hero images and media
 └── modules/
@@ -56,8 +55,8 @@ A complete online academic textbook for **ENGL-2310: Early World Literature**, t
 ```
 
 **Do not modify:**
-- `extracted/`, `extracted_pages/`, `source_citation_extracted/`, and all other `*_extracted/` folders — legacy backup content
-- `.imscc`, `.docx`, `.zip`, `.txt` dump files — source documents, reference only
+- `extracted/`, `extracted_pages/`, `source_citation_extracted/`, and all other `*_extracted/` folders: legacy backup content
+- `.imscc`, `.docx`, `.zip`, `.txt` dump files: source documents, reference only
 
 ---
 
@@ -65,36 +64,38 @@ A complete online academic textbook for **ENGL-2310: Early World Literature**, t
 
 ### Three Chapters, Three Philosophical Lenses
 
-**Chapter I: The Drive** — Ernest Becker, *Terror Management Theory*
+**Chapter I: The Drive**: Ernest Becker, *Terror Management Theory*
 - Module 1: Foundations (hero systems)
 - Module 2: Cosmogonies (Works & Days, Popol Vuh)
 - Module 3: Gilgamesh
 - Module 4: The Inferno
 - Module 5: Don Quixote
 
-**Chapter II: The Warrior** — Dr. Jonathan Shay, *Achilles in Vietnam*
+**Chapter II: The Warrior**: Dr. Jonathan Shay, *Achilles in Vietnam*
 - Module 6: The Iliad (includes chapter intro)
 - Module 7: The Bhagavad Gita
 - Module 8: Beowulf
 - Module 9: Song of Roland
 - Module 10: Hamlet
 
-**Chapter III: The Woman** — Julia Kristeva, Feminist Semiotics
+**Chapter III: The Woman**: Julia Kristeva, Feminist Semiotics
 - Module 11: Medea (includes chapter intro)
 - Module 12: One Thousand and One Nights
 - Module 13: The Wife of Bath
 - Module 14: The Book of the City of Ladies
 - Module 15: Final Work
 
-### Standard Module Pattern (every module has 4 pages)
-1. Background & Summary — historical context, author bio
-2. Text — primary reading (often full text)
-3. Professor's Analysis — philosophical lens applied to the text
-4. Discussion — reflection questions, assessments
+### Standard Module Pattern (most modules have 4 pages)
+1. Background & Summary: historical context, author bio
+2. Text: primary reading (often full text)
+3. Professor's Analysis: philosophical lens applied to the text
+4. Discussion: reflection questions, assessments
+
+Exceptions: Module 1 has 3 pages; Module 2 has 5 (two primary texts and a Quick Take); Module 6 has 6 (Chapter Two introduction and Betrayal and Rage); Module 10 has 5 (the Olivier film page); Module 11 has 7 (Chapter Three introduction, the Oxford performance, and Credit to the Women).
 
 ---
 
-## ABSOLUTE RULES — Read Before Touching Anything
+## ABSOLUTE RULES: Read Before Touching Anything
 
 ### 1. Zero Content Loss
 **NEVER** delete or modify any of the following:
@@ -102,7 +103,7 @@ A complete online academic textbook for **ENGL-2310: Early World Literature**, t
 - Citations, author names, dates, historical facts
 - Philosophical concepts and definitions (Becker, Shay, Kristeva, Campbell, Weil)
 - Video URLs or embedded content sources
-- The 69 glossary terms and their definitions (see `assets/AGENTS.md`)
+- The 66 glossary terms and their definitions (see `assets/AGENTS.md`)
 - Navigation links (prev/next between modules)
 
 ### 2. Permitted Changes
@@ -144,7 +145,7 @@ Every module page follows this structure:
 </html>
 ```
 
-**Every page loads `glossary.js`** — it auto-highlights 69 literary terms. Do not remove this script tag.
+**Every page loads `glossary.js`**: it auto-highlights 66 literary terms. Do not remove this script tag.
 
 **Relative paths matter.** Pages in `modules/module-X-name/` use `../../assets/` to reach the assets folder. Pages in root use `assets/`.
 
@@ -152,26 +153,24 @@ Every module page follows this structure:
 
 ## CSS Rules
 
-The **only** stylesheet that matters is `assets/style.css`. It is 1204 lines and covers everything.
+The **only** stylesheet that matters is `assets/style.css`. It is 1,435 lines and covers everything.
 
-`assets/dropdown.css` is a full duplicate of lines 21–148 of `style.css`. It is not referenced by any HTML file. Do not add references to it. It is a deletion candidate.
-
-**Known CSS conflicts in style.css** (do not worsen them):
-- `.module-card h3` defined twice (lines 805–818 and 886–889)
-- `.module-card .btn` defined twice (lines 849–873 and 897–900)
-- `.welcome-section h2` defined twice (lines 676–681 and 782–787)
-- `.module-card p` defined twice (lines 820–827 and 892–895)
+**Repeated selectors in style.css** (do not add more):
+- `.modules-grid` is defined at lines 781 and 1298
+- `.modules-grid .module-card` is defined at lines 792 and 1308
+- `.modules-grid .module-card h3` (1314) and `.modules-grid .module-card .btn` (1320) override `.module-card h3` (883) and `.module-card .btn` (927)
+- Selectors repeated inside the `max-width: 768px` media blocks are intended responsive overrides
 
 ---
 
 ## JavaScript Rules
 
 `assets/glossary.js` runs on every page. It:
-- Compiles regexes for all 69 terms
+- Compiles one combined regex for all 66 terms, once, before walking the DOM
 - Walks the DOM and wraps matching terms in `<span class="glossary-term">` elements with tooltips
-- Has a known performance issue: regex compiled inside the loop
+- Runs the mobile sidebar "Menu" toggle (`.nav-toggle`), the reading progress bar, the back-to-top button, and lazy-loading of images after the first
 
-Do not modify `glossary.js` without preserving all 69 term definitions exactly.
+The definitions in `glossaryData` match `glossary.html` word for word. Any term added or changed goes into both files. Do not modify `glossary.js` without preserving all 66 term definitions exactly.
 
 ---
 
@@ -182,14 +181,14 @@ When writing or editing any course content, teaching materials, assignment promp
 ### Tone
 - Direct but warm
 - Diagnose root causes, not symptoms
-- Concrete and specific — never vague
+- Concrete and specific: never vague
 - Conditional framing: "Try...", "You could...", "Think about..."
 
 ### Forbidden Words/Phrases
 - "sharp" (word)
 - "Excellent work!", "Great job!", "Well done!", "Keep up the good work!"
-- Em dashes (—) anywhere in feedback
-- "The [Name] response" — use "Your response to [Name]"
+- Em dashes (U+2014) anywhere in feedback
+- "The [Name] response": use "Your response to [Name]"
 - Any cross-student comparisons whatsoever
 
 ### Student Writing Requirements (ENGL-2310)
@@ -205,48 +204,48 @@ Required:
 - Theoretical framework applied (Becker, Campbell, Shay, Weil, Kristeva)
 - Evidence rooted in the text
 - MLA formatting
-- Challenges ideas — no "I agree" posts
+- Challenges ideas: no "I agree" posts
 
 ---
 
-## closure_axiom(1).html — Sacred Mathematics
+## closure_axiom(1).html: Sacred Mathematics
 
-This file is special. It is a fully self-contained interactive mathematics visualization page. It has its own internal CSS and JavaScript — it does **not** load `assets/style.css` or `glossary.js`.
+This file is special. It is a fully self-contained interactive mathematics visualization page. It has its own internal CSS and JavaScript: it does **not** load `assets/style.css` or `glossary.js`.
 
 See `.windsurf/workflows/closure-axiom.md` for the complete agent workflow covering its architecture, domain knowledge (S³ geometry, qibla calculation, Dante's cosmos), canvas inventory, drawing functions, and hard rules from previous sessions.
 
-**Quick reference — 14 panels (5 parts, 12 numbered sections + references):**
+**Quick reference, 14 panels (5 parts, 12 numbered sections + references):**
 
-Part I — Closure:
-1. Platonic Solids — five closures, Euler V−E+F=2
+Part I. Closure:
+1. Platonic Solids: five closures, Euler V−E+F=2
 
-Part II — The triangle, and the sphere it is drawn on:
-2. Sacred Triangle — spherical triangle (North Pole, Observer, Mecca)
-3. Qibla — Al-Bīrūnī's spherical trig on S²/S³ (sections 2+3 side by side in .wrap)
-4. Astrolabe — stereographic projection from south celestial pole to equatorial plane; conformality test; qibla triangle overlay
+Part II. The triangle, and the sphere it is drawn on:
+2. Sacred Triangle: spherical triangle (North Pole, Observer, Mecca)
+3. Qibla: Al-Bīrūnī's spherical trig on S²/S³ (sections 2+3 side by side in .wrap)
+4. Astrolabe: stereographic projection from south celestial pole to equatorial plane; conformality test; qibla triangle overlay
 
-Part III — The three-sphere:
-5. Ladder — S⁰ → S¹ → S² → S³ dimension explorer
-6. Dante's S³ — ψ-slices showing spheres growing to Primum Mobile, shrinking to God
-7. The Rope (journey) — Dante's world-line (Hell/Purgatory/Celestial/Empyrean); down-becomes-up inversion; Klein bottle canvas showing 4D-in-3D self-intersection with 4D rotation slider
-8. Coordinates — ψ/θ/φ explorer
-9. Geodesic — great circle on S³; γ(t) = cos t · u + sin t · v; tilt controls ψ range
-10. Whole Object — S³ by stereographic projection (Peterson model + Florensky vs Peterson framing)
+Part III. The three-sphere:
+5. Ladder: S⁰ → S¹ → S² → S³ dimension explorer
+6. Dante's S³: ψ-slices showing spheres growing to Primum Mobile, shrinking to God
+7. The Rope (journey): Dante's world-line (Hell/Purgatory/Celestial/Empyrean); down-becomes-up inversion; Klein bottle canvas showing 4D-in-3D self-intersection with 4D rotation slider
+8. Coordinates: ψ/θ/φ explorer
+9. Geodesic: great circle on S³; γ(t) = cos t · u + sin t · v; tilt controls ψ range
+10. Whole Object: S³ by stereographic projection (Peterson model + Florensky vs Peterson framing)
 
-Part IV — What the geometry costs:
-11. Ladder of Vision — Boethius/Leibniz/Dante on free will and eternal vision; 3D/4D/5D metaphor
+Part IV. What the geometry costs:
+11. Ladder of Vision: Boethius/Leibniz/Dante on free will and eternal vision; 3D/4D/5D metaphor
 
-Part V — The question that won't die:
-12. Why Is There Something Rather Than Nothing? — Leibniz's PSR applied to existence itself; 7 attempts visualized as a chain of nodes (cQuestion canvas) where each explains one link and assumes the next; connects the page's closure arc to its philosophical limit
+Part V. The question that won't die:
+12. Why Is There Something Rather Than Nothing?: Leibniz's PSR applied to existence itself; 7 attempts visualized as a chain of nodes (cQuestion canvas) where each explains one link and assumes the next; connects the page's closure arc to its philosophical limit
 
 **Canvas IDs (14):** cSolids, cTriangle, cSphere, cQS3, cAstro, cLadder, cRope, cDante, cCoord, cPilgrim, cFull, cVision, cQuestion, cKlein
 
 **ψ-mapping (Peterson's model):**
-- ψ=0: Satan (Earth's center) — pole
+- ψ=0: Satan (Earth's center): pole
 - ψ≈0.15: Earth's surface
 - ψ≈0.30: Top of Purgatory (approximately Moon's sphere)
-- ψ=π/2: Primum Mobile — equator, maximum S² (where hemispheres glue)
-- ψ=π: God (punto) — pole
+- ψ=π/2: Primum Mobile: equator, maximum S² (where hemispheres glue)
+- ψ=π: God (punto): pole
 - Celestial spheres GROW from Purgatory to Primum Mobile
 - Empyrean angelic orders SHRINK from Primum Mobile to God
 
@@ -262,14 +261,14 @@ Part V — The question that won't die:
 - The world-line (`knotPoint()`) encodes the journey structure. Do not replace with arbitrary math.
 - ψ panels (Rope, Dante, QS3) draw the vertical axis through `psiToFrac()`/`fracToPsi()`: Hell, Purgatory, Celestial, Empyrean each get one quarter of the axis. Sphere widths still use sinψ exactly. The Rope/Dante sliders travel on this display axis (value 75 = Primum Mobile).
 - Panel 10 uses true stereographic R = cot(ψ/2) but draws it on a log radial scale (`dispR()`), so the Primum Mobile (R=1) sits at half-radius. Both scalings are stated on the canvases/captions; do not remove the notes.
-- Panel 4 (astrolabe) and panel 10 (whole object) both use stereographic projection — panel 4 on S², panel 10 on S³. The cross-reference between them is explicit in the prose.
+- Panel 4 (astrolabe) and panel 10 (whole object) both use stereographic projection: panel 4 on S², panel 10 on S³. The cross-reference between them is explicit in the prose.
 - Panel 9 (geodesic): γ(t) = cos t · u + sin t · v with u,v orthonormal. ψ = arccos(x₃), x₃(t) = u₃cos t + v₃sin t, amplitude a = √(u₃²+v₃²). ψ range is [arccos(a), arccos(−a)]. In this panel's parameterization a = |cos τ|, giving the equivalent [τ, π−τ]. Every geodesic crosses ψ = π/2 (the Primum Mobile). Only planes with tilt ≤ 8.6° from the polar axis reach Hell (ψ < 0.15). The Klein bottle cross-reference in panel 9's note is flagged as analogy, not structural identity (Klein bottle is non-orientable, S³ is orientable).
 - Panel 11 (ladder of vision): the 3D/4D/5D framing is an interpretive visualization metaphor, not a literal mathematical claim. The VKEYS text frames the freedom/ignorance link as the tradition's argument, not a demonstrated fact. Citations verified: the "lofty height" survey image is Boethius's (Consolation V.6); the road-and-travellers form is Aquinas's refinement (commentary on De Interpretatione 9); Marco Lombardo's free will speech is Purg. XVI.67-78 (broader speech to 145).
 - Panel 12 (the question): includes a `cQuestion` canvas showing a vertical chain of 7 nodes, one per attempt to answer Leibniz's question. Each node has a solid link above (what it explains) and a dashed link below (what it assumes but does not explain). The chain ends in a gap marked with a question mark. A slider selects an attempt and displays its details. The pattern: every proposal explains a shape existence could take given some prior structure, and leaves the prior structure unexplained. The section connects the page's closure arc (śulba sūtras → al-Bīrūnī → Dante → Leibniz) to its philosophical limit. References for this section include Tryon (1973), Guth (1981), BGV (2003), Tegmark (2008), Coleman (1977), Parfit (1998), Holt (2012), Nozick (1981), Weinberg (1993), Hawking (1988), Rundle (2004), Wigner (1960).
 - All canvases use CSS-pixel drawing with `ctx.setTransform(dpr,0,0,dpr,0,0)` for retina support. Drawing functions use `dims(id)` for dimensions, not `c.canvas.width/height`.
 - Static panels use dirty flags and only redraw on slider input. Animated panels redraw every frame.
 - `IntersectionObserver` skips off-screen canvases. `prefers-reduced-motion` stops animation.
-- The script is wrapped in an IIFE `(function(){ 'use strict'; ... })()` — internal functions are not on `window`. Test via DOM events, not direct function calls.
+- The script is wrapped in an IIFE `(function(){ 'use strict'; ... })()`: internal functions are not on `window`. Test via DOM events, not direct function calls.
 - `favicon.svg` exists in the repo root and is referenced by the page.
 - The word "sharp" is forbidden in this course's voice rules. Do not reintroduce it.
 
@@ -282,22 +281,34 @@ A social-annotation layer, adapted from a prototype ("Margins Reader"), loaded o
 **Pages carrying it (data-text slug):** popol-vuh, works-and-days, gilgamesh, inferno, don-quixote, iliad, bhagavad-gita (file is misspelled `03-the-bhagavad-ghita.html`, slug is spelled correctly), beowulf, song-of-roland, hamlet, medea, one-thousand-nights, wife-of-bath, city-of-ladies.
 
 **Architecture:**
-- Scans `article.prose` for annotatable blocks (`p`, `blockquote`, `li` with non-empty text, excluding nav/aside/footer). Each gets `data-mga` index, `mg-block` class, tabindex, role=button.
-- Notes anchor to block index + a 60-char text `hint` used to re-anchor if the page is edited (`resolveAnchor()`).
+- Scans `article.prose` for annotatable blocks (`p`, `blockquote`, `li` with non-empty text, excluding nav/aside/footer). Each gets `data-mga` index and `mg-block` class only: NOT `tabindex` or `role="button"` (≈1,300 tab stops per page is unacceptable). Passages are selected by clicking, by highlighting text (a floating "Annotate" button appears), or by pressing Enter with the caret/selection inside a passage (the keyboard path).
+- Notes anchor to block index + a 60-char text `hint` (`blockHints[]`, computed at scan time, excluding `.mg-mark` badge text) used to re-anchor if the page is edited (`resolveAnchor()`).
 - Six note kinds: comment, question, gloss, connection, performance, response. Replies are notes with `parent` set.
-- Active reading time: 5s ticks while page is visible and user acted within 60s; flushed to storage every 60s and on tab-hide. Per Clinton-Lisell 2023, active reading time (not note count) is what predicts grades — this is measured deliberately.
-- Instructor = uid in `MARGINS_INSTRUCTORS` array (top of file). Instructor notes write to `guide/notes` and get a red badge; instructor sees the Class view dashboard (per-reader counts, active minutes, requirement editor).
-- Settings (`required` per text, `counts` kinds) live in `guide/settings`.
+- Active reading time: 5s ticks while page is visible and user acted within 60s; flushed every 60s and on tab-hide. Stored in an instructor-only collection, NOT in the shared notes doc. Per Clinton-Lisell 2023, reading time (not note count) predicts grades: measured deliberately.
+- Instructor = verified email in `MARGINS_INSTRUCTORS` (top of file), must match the email list in the Firestore rules. Instructor notes write to `guide_notes/{text}` and get a red badge; instructor sees the Class view dashboard (per-reader counts, verified email, active minutes, per-text requirement editor).
+- Panel hides with `visibility:hidden` (not just `transform`) so it leaves the tab order when closed. Escape closes and returns focus to the Margin toggle.
 
-**Storage:**
-- Shared mode: Firebase anonymous auth + Firestore compat SDK 10.14.1 loaded from gstatic CDN. Collections: `readers/{uid}` (per-user notes + reading seconds), `guide/notes`, `guide/settings`, `profiles/{uid}` (display names). Security rules and setup steps are documented in `modules/for-instructors-only-hidden-from-students/05-social-annotation-and-the-margin.html`.
-- Local/preview mode: if `MARGINS_FIREBASE.apiKey` still starts with `PASTE_`, or SDK load fails, notes save to `localStorage` under `margins-{slug}` and the footer offers a Student/Instructor role toggle for demoing.
+**Storage (Firestore, per-text scope):**
+- `texts/{text}/readers/{uid}`: that user's notes on that text (read: any signed-in; write: owner)
+- `texts/{text}/reading/{uid}`: active seconds (read: instructor only; write: owner, monotonic non-decreasing, capped 86400)
+- `guide_notes/{text}`: instructor-seeded notes (read: signed-in; write: instructor)
+- `guide_settings/{text}`: per-text requirement (read: signed-in; write: instructor)
+- `profiles/{uid}`: display name (read: signed-in; write: owner)
+- `directory/{uid}`: verified email (read: instructor only; write: owner)
+- SDK: Firebase compat 10.14.1 loaded from gstatic CDN only when `MARGINS_FIREBASE.apiKey` is configured.
+
+**Auth:** email-link (passwordless). `MARGINS_EMAIL_DOMAIN` optionally restricts sign-in to a school domain (enforce the same in rules for real restriction). Email-link sign-in gives verified emails → stable cross-device identity and email-based instructor status. Signed-out users see a sign-in panel.
+
+**Modes:** `shared` (signed in), `signin` (Firebase up, not signed in), `local` (preview: unconfigured OR connection failed). If configured but unreachable, `S.connFailed` shows a prominent warning: never let a failed connection look like normal shared mode.
 
 **Rules:**
-- All stored note data is untrusted — always render through `esc()`. `cleanNote/cleanNotes/cleanPerson/cleanSettings` validate everything read from the store.
+- All stored note data is untrusted: always render through `esc()`. `cleanNote/cleanNotes/cleanSettings/cleanSecs` validate everything read from the store.
 - Injected CSS is scoped under `mg-` prefixes; it does not touch `style.css`.
+- `hintOf()` must NEVER include `.mg-mark` text: use `textOf(el)` which skips margin-injected children.
+- The `mg-name` display-name field binds to `S.nameDraft` (re-renders must not wipe typed input).
 - Do not remove the script tag from a text page without also deciding what happens to that text's stored notes.
 - Deleting a note with replies leaves a tombstone ("This note was deleted") rather than breaking threads.
+- Firestore error codes are hyphenated (`invalid-argument`, `permission-denied`, `resource-exhausted`): `onWriteError` handles these; don't re-add underscore spellings.
 
 ---
 
@@ -305,7 +316,7 @@ A social-annotation layer, adapted from a prototype ("Margins Reader"), loaded o
 
 ```
 git add [files]
-git commit -m "[what changed and why — be specific]"
+git commit -m "[what changed and why; be specific]"
 git push origin main
 ```
 
@@ -318,9 +329,7 @@ Examples of good commit messages:
 
 ## Known Issues (Do Not Introduce More)
 
-1. `dropdown.css` — duplicate file, unreferenced, should be deleted but verify first
-2. Four sets of conflicting CSS rules in `style.css` (listed above)
-3. Mobile navigation: CSS classes exist but no JS toggle — broken on mobile
-4. `glossary.js` compiles regex inside loop — performance issue on large pages
-5. Video embeds inconsistent — some `<iframe>` direct, some `.video-wrapper` div
-6. No ARIA attributes on accordions, dropdowns, or tooltips
+1. Repeated selectors in `style.css` (listed above)
+2. Don Quixote text: the Doré illustrations from the Project Gutenberg edition (366 files) are not in the repository. The `img` and `a` markup is kept and hidden by a `<style>` block in the page head until the files are added to `modules/module-5-don-quixote/images/`.
+3. Beowulf text: cantos VI to IX, XVI to XVIII, XXV to XXX, and XL to XLII are not on the page (the Brightspace export is the same). Index entries that pointed into those cantos are plain text.
+4. The brand dropdown opens on hover and focus; it has no ARIA state. The home accordion carries `aria-expanded` and `aria-controls`; glossary terms carry `aria-label`.
