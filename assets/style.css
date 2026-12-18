@@ -1181,6 +1181,8 @@ footer {
 
 .glossary-tooltip {
     visibility: hidden;
+    display: none;
+    /* hidden tooltips near the right edge must not widen the page */
     width: 300px;
     background-color: #fff;
     /* Fallback */
@@ -1210,7 +1212,8 @@ footer {
     position: absolute;
     top: 100%;
     left: 50%;
-    margin-left: -5px;
+    margin-left: calc(-5px + var(--tip-shift, 0px));
+    /* glossary.js shifts the box to stay on screen; the arrow stays over the term */
     border-width: 5px;
     border-style: solid;
     border-color: var(--accent-gold) transparent transparent transparent;
@@ -1220,6 +1223,7 @@ footer {
 .glossary-term:focus .glossary-tooltip,
 .glossary-term.active .glossary-tooltip {
     visibility: visible;
+    display: block;
     opacity: 1;
 }
 
@@ -1235,7 +1239,8 @@ footer {
 @media (max-width: 768px) {
     .glossary-tooltip {
         width: 250px;
-        margin-left: -125px;
+        margin-left: 0;
+        /* translate(-50%) below already centres it; a negative margin pushed it off the left edge */
         position: fixed;
         bottom: auto;
         top: 50%;

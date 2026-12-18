@@ -158,11 +158,37 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
 
+        // Keep a shown tooltip inside the viewport (desktop; phones centre it with position: fixed)
+        function placeTip(term) {
+            const tip = term.querySelector('.glossary-tooltip');
+            if (!tip) return;
+            tip.style.marginLeft = '';
+            tip.style.removeProperty('--tip-shift');
+            if (getComputedStyle(tip).position !== 'absolute') return;
+            const r = tip.getBoundingClientRect();
+            if (!r.width) return;
+            const vw = document.documentElement.clientWidth;
+            let dx = 0;
+            if (r.right > vw - 8) dx = vw - 8 - r.right;
+            if (r.left + dx < 8) dx = 8 - r.left;
+            if (dx) {
+                tip.style.marginLeft = (parseFloat(getComputedStyle(tip).marginLeft) + dx) + 'px';
+                tip.style.setProperty('--tip-shift', (-dx) + 'px');
+            }
+        }
+        ['mouseover', 'focusin'].forEach(function (type) {
+            document.body.addEventListener(type, function (e) {
+                const term = e.target.closest && e.target.closest('.glossary-term');
+                if (term && !term.contains(e.relatedTarget)) placeTip(term);
+            });
+        });
+
         // Mobile Support: Toggle on click
         document.body.addEventListener('click', function (e) {
             const term = e.target.closest('.glossary-term');
             if (term) {
                 term.classList.toggle('active');
+                if (term.classList.contains('active')) placeTip(term);
                 // Hide others
                 document.querySelectorAll('.glossary-term.active').forEach(el => {
                     if (el !== term) el.classList.remove('active');
