@@ -366,6 +366,8 @@ a:hover {
 /* Main Content */
 .content-area {
     flex-grow: 1;
+    min-width: 0;
+    /* Flex item may shrink below its widest table or pre */
     padding: 4rem 6rem;
     max-width: 1200px;
     /* Constrain width */
@@ -382,6 +384,7 @@ a:hover {
     color: #333;
     max-width: 75ch;
     /* Optimal reading width */
+    overflow-wrap: break-word;
 }
 
 .prose p {
@@ -993,6 +996,8 @@ footer {
 
     .content-area {
         padding: 2rem 1rem;
+        width: 100%;
+        /* auto side margins would otherwise shrink-wrap the column to its widest table */
     }
 
     .brand h1 {
@@ -1495,6 +1500,8 @@ textarea:focus-visible {
 /* Tables in prose (course schedule, rubrics) */
 .prose table {
     width: 100%;
+    max-width: 100%;
+    /* caps inline width="700" tables on the primary-text pages */
     border-collapse: collapse;
     margin: 1.5rem 0;
     font-size: 1rem;
@@ -1523,4 +1530,15 @@ textarea:focus-visible {
     .main-hero {
         background-attachment: scroll;
     }
+
+    /* Wide tables scroll inside the column instead of widening the page */
+    .prose table {
+        display: block;
+        overflow-x: auto;
+    }
+}
+
+/* Preformatted primary texts (Gutenberg front matter) wrap on narrow screens */
+.prose pre {
+    white-space: pre-wrap;
 }
