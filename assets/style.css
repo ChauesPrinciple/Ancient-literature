@@ -1142,7 +1142,7 @@ footer {
 }
 
 .stage-content {
-    font-size: 0.95rem;
+    font-size: 1rem; /* 12 pt minimum for student-facing text (2026-10-11) */
     color: var(--text-secondary);
     line-height: 1.4;
 }
