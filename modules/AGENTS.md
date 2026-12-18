@@ -288,21 +288,5 @@ Detailed summaries of what each module contains. Use this to avoid misrepresenti
 
 ---
 
-### Getting Started (modules/getting-started/)
-- 11 files: course introduction, meet your instructor, syllabus, course schedule, technology statement, netiquette, student resources handbook, Office 365 info, introductions discussion, icebreaker, course questions.
-- Course dates: *Gilgamesh* (2100 BCE) → *One Thousand and One Nights* translation (1706 CE).
-- Structure: 3 chapters, non-chronological organization, organized by philosophical topic.
-- Communication: weekly posts Monday, discussion submissions due Thursday, responses due Monday.
-
----
-
-### Assignments and Engagement (modules/assignments-and-engagement/)
-- 6 files: Literary Quick Takes, End-of-Chapter Tests, Literary Analysis (full prompt), Anthology Project (full prompt), Redo/Late assignments, Research Guide.
-- Literary Quick Takes: short weekly analysis responses.
-- End-of-Chapter Tests: assess comprehension at Chapter I/II/III boundaries.
-
----
-
-## for-instructors-only-hidden-from-students/
-
-This folder contains materials not visible to enrolled students in the LMS. It includes grading rubrics, instructor notes, and answer keys. The same content rules apply: never modify text. Never link to these pages from student-facing pages.
+### Removed course-administration folders
+- `getting-started/`, `assignments-and-engagement/` and `for-instructors-only-hidden-from-students/` were removed on 2026-12-18: the site is the textbook only, with no LMS, NSCC or syllabus pages or links. They remain in git history. The Margin instructor guide moved, unserved, to `.textbook-agent/margin-instructor-guide.html`.

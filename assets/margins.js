@@ -14,8 +14,8 @@
  * instructor email addresses to MARGINS_INSTRUCTORS, enable the
  * Email/Password provider's passwordless option, add your hosting
  * domain to Auth authorized domains, and apply the security rules
- * documented in modules/for-instructors-only-hidden-from-students/
- * 05-social-annotation-and-the-margin.html
+ * documented in .textbook-agent/
+ * margin-instructor-guide.html
  */
 (function () {
 'use strict';
@@ -29,8 +29,8 @@ var MARGINS_FIREBASE = {
 };
 /* Verified email addresses that count as instructor. Must match the
    email list in the Firestore security rules. */
-var MARGINS_INSTRUCTORS = [ /* 'professor@nscc.edu' */ ];
-/* Optional: restrict sign-in to one email domain, e.g. 'nscc.edu'.
+var MARGINS_INSTRUCTORS = [ /* 'professor@example.edu' */ ];
+/* Optional: restrict sign-in to one email domain, e.g. 'example.edu'.
    Leave empty to allow any verified email. */
 var MARGINS_EMAIL_DOMAIN = '';
 var FB_VERSION = '10.14.1';

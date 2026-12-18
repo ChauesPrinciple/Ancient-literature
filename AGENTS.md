@@ -34,9 +34,6 @@ A complete online academic textbook for **ENGL-2310: Early World Literature**, t
 │   ├── margins.js                     ← social annotation layer for primary-text pages (see "The Margin" below)
 │   └── media/                         ← hero images and media
 └── modules/
-    ├── getting-started/               ← 11 files: syllabus, netiquette, intro
-    ├── assignments-and-engagement/    ← 6 files
-    ├── for-instructors-only-hidden-from-students/  ← 5 files (hidden from students)
     ├── module-1-introductions/        ← 3 files
     ├── module-2-cosmogonies/          ← 5 files
     ├── module-3-gilgamesh/            ← 4 files
