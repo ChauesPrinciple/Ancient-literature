@@ -14,3 +14,6 @@ backups/
 fix_structure.ps1
 source_citation_extracted/
 supp_oer_extracted/
+*.imscc
+*.docx
+*.zip
