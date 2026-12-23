@@ -4,6 +4,78 @@
 (() => {
   'use strict';
   const key = document.currentScript.dataset.section;
+  // Keep the original text boundaries for checking the edition and resolving
+  // previously shared #L links. Count only body passages for new #line- links.
+  const unnumbered = ['opening','m1-02','instructor','gallery','m10-04','m11-05',
+    'glossary','references','mathematics'].includes(key);
+  if (unnumbered && !/^#L\d+(?:-C\d+)?$/.test(location.hash)) return;
+  const labelInterval = 5;
+  const furniture = [
+    'header','footer','nav','h1','h2','h3','h4','h5','h6','[role="heading"]',
+    '.page-header','figcaption','.caption','.banner-image','caption','th','thead',
+    'dt','.stage-num','.hero-cycle-title','.meta-note','.callout > strong:first-child',
+    '.highlight-box > strong:first-child','.video-wrapper'
+  ].join(',');
+
+  // The remaining exceptions describe individual editions. Positions refer to
+  // the original checked boundaries, never to the viewport or a CSS line wrap.
+  function isBody(line) {
+    if (unnumbered) return false;
+    const pos = line.legacy;
+    const el = line.parts[0].node.parentElement;
+    if (el.closest(furniture)) return false;
+    const words = () => line.parts.map(p=>p.node.data.slice(p.start,p.end)).join('').trim();
+    switch (key) {
+      case 'm2-04': // Popol Vuh imprint
+        return !!el.closest('#popol p');
+      case 'm3-03': // Gilgamesh begins after the editors' note and credits
+        return pos >= 14 && !/^\d+$/.test(words());
+      case 'm3-04':
+        return !el.closest('.stage-content > strong:first-child');
+      case 'm4-03': // Canto I follows a separate assignment reminder
+        return pos >= 6;
+      case 'circle2':
+        return !el.closest('.poem-col-label,.poem-col-translator,.section-label,.annot-head,' +
+          '.figures-heading,.fig-name,.fig-origin,.fig-tag,.chain-era,.chain-name,.chain-group-title,.type-legend');
+      case 'm5-03': // Keep the introduction, dedications, poems and narrative.
+        if (!el.closest('.chapter') || el.closest('table,p.right')) return false;
+        if (el.closest('p.center')) return /^“Forse altro cantera/.test(words());
+        if (el.closest('p.poem') && /^(SONNET|EPITAPH|ANTONIO[’']S BALLAD|THE LAY OF CHRYSOSTOM|GLOSS)$/.test(words())) return false;
+        return !(pos >= 1738 && pos <= 1740) && pos !== 14065;
+      case 'm6-03':
+      case 'm7-02': // Opening plate captions in the older, unclassed markup
+        return pos !== 4;
+      case 'm6-04': // Iliad credits, plates and end label
+        return !el.closest('p.text-center');
+      case 'm7-03': // Gita title pages, speakers, chapter colophons and dividers
+        return pos > 56 && !/^HERE END(?:ETH|S)\b/.test(el.closest('p')?.textContent.trimStart() || '') &&
+          !/^(?:(?:Krishna|Arjuna|Sanjaya|Dhritirashtra)[.:](?:\[FN#\d+\])?|[.\s]+\[FN#\d+\])$/.test(words());
+      case 'm8-02':
+        return pos !== 171 && pos !== 176;
+      case 'm8-03': // Hall's verse lines, not the alternating marginal summaries
+        return !!el.closest('div[id^="L."]');
+      case 'm9-03':
+        return pos > 3 && !/^[IVXLC]+$/.test(words());
+      case 'm10-03': // Hamlet's centered scene headings and locations
+        return !el.closest('table[cellspacing="0"]') && words() !== 'THE END';
+      case 'm11-04': // Medea, first stage direction through final exit
+        return pos >= 39 && pos < 2069 &&
+          !/^(?:NURSE|TUTOR|MEDEA|CHORUS(?: LEADER)?|CREON|JASON|AEGEUS|MESSENGER|(?:FIRST |SECOND )?CHILD)$/.test(words());
+      case 'm11-06': // Manuscript plate caption
+        return pos !== 2;
+      case 'm13-03': // Chaucer's four short rubrics
+        return pos > 4 && !el.closest('em > strong,strong > em');
+      case 'm14-03':
+        return !!el.closest('blockquote') && !el.closest('p.center') && !/^[.\s]+$/.test(words());
+      case 'm15-04': // Calendar reminder above the essay instructions
+        return pos !== 3;
+      case 'm15-05': // Component headings are list items in this assignment.
+        return ![20,22,25,30].includes(pos);
+      default:
+        return true;
+    }
+  }
+
   const edition = citationBoundaries();
   const math = key === 'mathematics', circle = key === 'circle2', home = key === 'opening';
   const main = document.querySelector('main');
@@ -27,9 +99,9 @@
     'a.dark{color:#c1b49c}a:hover,a:focus-visible,a[aria-current]{color:#8b0000;',
     'text-decoration:underline;text-underline-offset:2px}',
     'a.dark:hover,a.dark:focus-visible,a.dark[aria-current]{color:#ffda78}',
-    'a.continued{font-style:italic}a[data-selected]{font-weight:bold;color:#8b0000}a.dark[data-selected]{color:#ffda78} @media print{a{color:#444}}'
+    'a[data-selected]{font-weight:bold;color:#8b0000}a.dark[data-selected]{color:#ffda78} @media print{a{color:#444}}'
   ].join('');
-  let lines = [], chunks = [], groups = [], current = null, pending = 0, ticking = false;
+  let lines = [], originalLines = [], chunks = [], groups = [], current = null, pending = 0, ticking = false;
   let printing = false, jumping = false, desiredHash = '';
   const range = document.createRange();
   const middle = r => r.top + r.height / 2;
@@ -134,7 +206,13 @@
       }
     }
     if (map && (index!==map.spans.length || left || map.total!==records.length-1 || hash!==map.tag)) return false;
-    lines=records.slice(1);
+    originalLines=records.slice(1);
+    // The physical rows below are only for positioning. Never count them.
+    lines=[];
+    for (const line of originalLines) {
+      line.legacy=line.n;
+      line.n=isBody(line) ? lines.push(line) : 0;
+    }
     return true;
   }
 
@@ -164,7 +242,8 @@
       }
       if (!p.line.anchor) {
         p.line.anchor=row;
-        row.starts.push(p.line);
+        // Only the first fragment of each fifth body line gets a label.
+        if (p.line.n && p.line.n % labelInterval === 0) row.starts.push(p.line);
       }
     }
     if (group.el!==main && group.rows.length &&
@@ -181,9 +260,10 @@
     return lo;
   }
   function resolve(hash,reveal) {
-    const match=/^#L(\d+)(?:-C(\d+))?$/.exec(hash);
+    const old=/^#L(\d+)(?:-C(\d+))?$/.exec(hash);
+    const match=old || /^#line-(\d+)$/.exec(hash);
     if (!match) return null;
-    let line=lines[Number(match[1])-1];
+    let line=(old ? originalLines : lines)[Number(match[1])-1];
     // Preserve links from the former visual-row implementation when the
     // URL also stored the source character that the reader selected.
     if (match[2] && chunks.length) {
@@ -256,15 +336,15 @@
   }
   function navigate() {
     desiredHash=location.hash;
-    jumping=/^#L\d+/.test(desiredHash);
+    jumping=/^#(?:L|line-)\d+/.test(desiredHash);
     current=resolve(desiredHash,true);
     if (current?.anchor) jump(current.anchor);
     hovered=null;
     paint();
   }
   function labelsFor(row) {
-    const g=row.group, labels=[], here=row.starts.length>0;
-    const starts=here ? row.starts.sort((a,b)=>a.n-b.n) : [row.first];
+    const g=row.group, labels=[];
+    const starts=row.starts.sort((a,b)=>a.n-b.n);
     const edge=Math.min(g.indent,row.left);
     const room=Math.max(6,edge-g.boundary);
     const gap=room>=62?18:room>=36?8:room>=22?4:2;
@@ -278,10 +358,10 @@
     let right=edge-g.x-gap;
     for (let j=count-1;j>=0;j--) {
       const line=starts[j], a=document.createElement('a');
-      a.className='line'+(g.dark?' dark':'')+(here?'':' continued');
-      a.href='#L'+line.n;
+      a.className='line'+(g.dark?' dark':'');
+      a.href='#line-'+line.n;
       a.textContent=String(line.n);
-      a.title=(here?'Line ':'Continuation of line ')+line.n+' · Select to highlight this passage and link to it';
+      a.title='Line '+line.n+' · Select to highlight this passage and link to it';
       a.setAttribute('aria-label',a.title);
       a.tabIndex=-1;
       const s=a.style, digits=a.textContent.length;
@@ -297,7 +377,7 @@
       s.width=width+'px';
       if (!stack && scale<.68) {
         // Set long numbers lengthwise in the existing phone margin.
-        const length=Math.min(29,stride-2);
+        const length=Math.max(12,Math.min(29,stride-2));
         s.fontSize=Math.max(7,Math.min(10,room-1,length/(digits*.57)))+'px';
         s.lineHeight=Math.min(13,room)+'px';
         s.textAlign='center';
@@ -340,6 +420,7 @@
       const {links,shadow}=g.parent;
       for (let i=start;i<end;i++) {
         const row=g.rows[i];
+        if (!row.starts.length) continue;
         needed.add(row);
         let labels=links.get(row);
         if (!labels) {
@@ -375,7 +456,7 @@
       for (const labels of layer.links.values()) for (const {a} of labels) a.remove();
       layer.links.clear();
     }
-    chunks=[];lines=[];groups=sections().map(groupFor);
+    chunks=[];lines=[];originalLines=[];groups=sections().map(groupFor);
     if (!assign()) {
       // Do not silently attach a stale citation index to a revised text.
       page.host.removeAttribute('data-ready');
@@ -403,7 +484,7 @@
     page=layer(document.body);
     if (track) poem=layer(track);
     desiredHash=location.hash;
-    jumping=/^#L\d+/.test(desiredHash);
+    jumping=/^#(?:L|line-)\d+/.test(desiredHash);
     refresh();
     // An image can change size before the observer's first delivery.
     const sizes = new WeakMap();
