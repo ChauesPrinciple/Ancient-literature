@@ -9,6 +9,10 @@
   const unnumbered = ['opening','m1-02','instructor','gallery','m10-04','m11-05',
     'glossary','references','mathematics'].includes(key);
   if (unnumbered && !/^#L\d+(?:-C\d+)?$/.test(location.hash)) return;
+  // Both assignment templates include a response prompt. Keep shared
+  // passage links working there, but never draw numbers beside the task.
+  const assignment = !!document.querySelector('main .prompt-requirement, main .discussion-prompt');
+  if (assignment && !/^#(?:L\d+(?:-C\d+)?|line-\d+)$/.test(location.hash)) return;
   const labelInterval = 5;
   const furniture = [
     'header','footer','nav','h1','h2','h3','h4','h5','h6','[role="heading"]',
@@ -243,7 +247,7 @@
       if (!p.line.anchor) {
         p.line.anchor=row;
         // Only the first fragment of each fifth body line gets a label.
-        if (p.line.n && p.line.n % labelInterval === 0) row.starts.push(p.line);
+        if (!assignment && p.line.n && p.line.n % labelInterval === 0) row.starts.push(p.line);
       }
     }
     if (group.el!==main && group.rows.length &&
