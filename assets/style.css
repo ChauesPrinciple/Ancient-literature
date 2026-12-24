@@ -1564,3 +1564,102 @@ textarea:focus-visible {
     border-top: 1px solid #ccc;
     padding-top: 1rem;
 }
+
+/* Sidebar controls, added 2026-12-24. Content Impact: NONE.
+   glossary.js turns the site name into a button (.has-switch) and marks
+   the sidebar once the Menu button exists (.has-toggle). */
+.sidebar .brand.has-switch {
+    cursor: default;
+}
+
+.site-switch {
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    text-align: inherit;
+    line-height: inherit;
+    background: none;
+    border: 0;
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
+}
+
+/* Closed unless the button opened it; hover and focus no longer open it. */
+.sidebar .brand.has-switch:not(.open) .dropdown-menu {
+    display: none;
+}
+
+/* Open: the list sits in the column and pushes the links down. */
+.sidebar .brand.has-switch.open .dropdown-menu {
+    display: flex;
+    position: static;
+    width: 100%;
+    box-shadow: none;
+    margin: -1rem 0 1.5rem;
+}
+
+.sidebar .brand.has-switch:hover h1::after {
+    transform: none;
+}
+
+.sidebar .brand.has-switch.open h1::after {
+    transform: rotate(180deg);
+}
+
+@media (max-width: 768px) {
+    html {
+        scroll-padding-top: 4.5rem;
+    }
+
+    /* One slim bar that stays in view: site name on the left, Menu on the right. */
+    .sidebar.has-toggle {
+        position: sticky;
+        top: 0;
+        z-index: 1500;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        max-height: 100vh;
+        overflow-y: auto;
+    }
+
+    .sidebar.has-toggle .brand {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .sidebar.has-toggle .brand.open {
+        flex-basis: 100%;
+    }
+
+    .sidebar.has-toggle .brand h1 {
+        font-size: 1.05rem;
+        text-align: left;
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    .sidebar.has-toggle .brand.has-switch.open .dropdown-menu {
+        margin: 0.5rem 0 0;
+    }
+
+    .sidebar.has-toggle .nav-toggle {
+        flex: 0 0 auto;
+        width: auto;
+        margin-top: 0;
+    }
+
+    .sidebar.has-toggle nav {
+        flex: 1 0 100%;
+        display: none;
+    }
+
+    .sidebar.has-toggle.expanded nav {
+        display: block;
+    }
+}

@@ -329,4 +329,4 @@ Examples of good commit messages:
 1. Repeated selectors in `style.css` (listed above)
 2. Don Quixote text: the Doré illustrations from the Project Gutenberg edition (366 files) are not in the repository. The `img` and `a` markup is kept and hidden by a `<style>` block in the page head until the files are added to `modules/module-5-don-quixote/images/`.
 3. Beowulf text: cantos VI to IX, XVI to XVIII, XXV to XXX, and XL to XLII are not on the page (the Brightspace export is the same). Index entries that pointed into those cantos are plain text.
-4. The brand dropdown opens on hover and focus; it has no ARIA state. The home accordion carries `aria-expanded` and `aria-controls`; glossary terms carry `aria-label`.
+4. On sidebar pages `glossary.js` turns the site name into a button (`.site-switch`, with `aria-expanded` and `aria-controls`) that opens the site list on click and closes it on Escape or a click elsewhere; without the script the list opens on hover and focus. The home page's top-bar dropdown still opens on hover and focus and has no ARIA state. The home accordion carries `aria-expanded` and `aria-controls`; glossary terms carry `aria-label`.

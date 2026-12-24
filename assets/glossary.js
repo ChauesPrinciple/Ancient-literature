@@ -227,14 +227,9 @@ document.addEventListener('DOMContentLoaded', function() {
     
     if (!brand || !sidebar) return; // Graceful degradation if elements don't exist
     
-    // Toggle sidebar on mobile when brand is clicked
-    brand.addEventListener('click', function(e) {
-        if (window.innerWidth <= 768) {
-            sidebar.classList.toggle('expanded');
-            e.stopPropagation();
-        }
-    });
-    
+    // The site name no longer opens the menu (changed 2026-12-24): the
+    // Menu button is the one control for it.
+
     // Close sidebar when clicking outside on mobile
     document.addEventListener('click', function(e) {
         if (window.innerWidth <= 768 && 
@@ -276,12 +271,74 @@ document.addEventListener('DOMContentLoaded', function () {
         toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
     });
 
+    // Marks that the Menu button exists, so the phone layout can hide the
+    // links behind it and keep the bar in view while scrolling.
+    sidebar.classList.add('has-toggle');
+
+    // Escape closes the menu and returns focus to the button.
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && sidebar.classList.contains('expanded')) {
+            sidebar.classList.remove('expanded');
+            toggle.focus();
+        }
+    });
+
     // Keep aria state in sync if other handlers collapse the sidebar
     const observer = new MutationObserver(function () {
         toggle.setAttribute('aria-expanded',
             sidebar.classList.contains('expanded') ? 'true' : 'false');
     });
     observer.observe(sidebar, { attributes: true, attributeFilter: ['class'] });
+});
+
+// ============================================
+// SITE SWITCHER BUTTON
+// Added: 2026-12-24
+// Purpose: The site name becomes a real button that opens the list of
+// sites on click, and closes on Escape or a click elsewhere. Without this
+// script the list still opens on hover and focus, as before.
+// Content Impact: NONE (the name and links are the page's own)
+// ============================================
+document.addEventListener('DOMContentLoaded', function () {
+    const brand = document.querySelector('.sidebar .brand');
+    const title = brand ? brand.querySelector('h1') : null;
+    const menu = brand ? brand.querySelector('.dropdown-menu') : null;
+    if (!brand || !title || !menu) return;
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'site-switch';
+    button.setAttribute('aria-expanded', 'false');
+    if (!menu.id) menu.id = 'site-switcher';
+    button.setAttribute('aria-controls', menu.id);
+    // The name is split by a line break, so read its words with a space.
+    const words = Array.from(title.childNodes)
+        .map(function (n) { return n.textContent.trim(); })
+        .filter(Boolean).join(' ');
+    button.setAttribute('aria-label', words + ', switch site');
+    while (title.firstChild) button.appendChild(title.firstChild);
+    title.appendChild(button);
+
+    brand.removeAttribute('tabindex');
+    brand.classList.add('has-switch');
+
+    function setOpen(open) {
+        brand.classList.toggle('open', open);
+        button.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    button.addEventListener('click', function () {
+        setOpen(!brand.classList.contains('open'));
+    });
+    document.addEventListener('click', function (e) {
+        if (!brand.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && brand.classList.contains('open')) {
+            setOpen(false);
+            button.focus();
+            e.stopPropagation();
+        }
+    });
 });
 
 // ============================================

@@ -345,3 +345,11 @@ Markup and CSS only, on the 69 pages that have a sidebar. No prose changed.
 - The Resources divider's inline style moved to `.current-module.nav-resources` in `style.css`.
 - Still open (phases 2 and 3): site switcher and phone menu controls; module-to-module links; one naming pattern for chapter introductions and discussions; a way back into the course from the home, Circle 2 and Sacred Mathematics pages.
 - The text proofread of the same date is in `.textbook-agent/reports/proofread-2026-12-24.md`; none of its fixes are applied.
+
+### Sidebar controls, phase 2 (2026-12-24; backup in `backups/2026-12-24_sidebar-phase2`)
+Only `assets/glossary.js` and `assets/style.css` changed; no page was edited.
+- Site switcher: the site name is now a button. It opens the list on click, closes on Escape or a click elsewhere, and the open list sits in the column and pushes the links down. Hover and focus no longer open it.
+- Phone menu: tapping the site name no longer opens the menu; the Menu button is the one control. Escape closes the menu and returns focus to the button.
+- Phone bar: the sidebar is a slim bar (57 px) that stays at the top while scrolling, with the site name on the left and Menu on the right. "Course Home" is now inside the menu on phones. `scroll-padding-top` keeps `#line-N` targets below the bar.
+- Without JavaScript the sidebar behaves as it did before this change.
+- Phase 3 is not started and waits for his decisions.
