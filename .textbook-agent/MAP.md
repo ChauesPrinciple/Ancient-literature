@@ -335,3 +335,13 @@ Only `assets/citations/reader.js` changed; no page text was touched.
 - Medea, open: the margin matches the printed numbers from 10 to 1570. The page has eleven verse lines between the printed 1570 and 1580, so from 1580 to 1690 the margin is one higher than the printed number. The translator's own page could not be reached to see which line he does not count (host suspended, mirror timed out).
 - Song of Roland (`m9-03`): the refrain mark "AOI." is no longer counted (171 marks). The poem now runs 1 to 4003.
 - Old `#L<n>` links to Hamlet and Medea would point at different lines now; no page in the site uses one.
+
+### Sidebar repairs, phase 1 (2026-12-24; backup in `backups/2026-12-24_sidebar-phase1`)
+Markup and CSS only, on the 69 pages that have a sidebar. No prose changed.
+- Current-page highlight added on the two Song of Roland pages that lacked it (text and discussion).
+- Module label capitalized on the Iliad, Gita and City of Ladies text pages; the chapter introduction pages in Modules 1, 6 and 11 now carry their module's label ("Module 1: Foundations", "Module 6: The Iliad", "Module 11: Medea").
+- The current link carries `aria-current="page"`; the sidebar `<nav>` carries `aria-label="Course"`.
+- Label grey changed from #888 to #666 (contrast 3.1 to 5.1 against the sidebar).
+- The Resources divider's inline style moved to `.current-module.nav-resources` in `style.css`.
+- Still open (phases 2 and 3): site switcher and phone menu controls; module-to-module links; one naming pattern for chapter introductions and discussions; a way back into the course from the home, Circle 2 and Sacred Mathematics pages.
+- The text proofread of the same date is in `.textbook-agent/reports/proofread-2026-12-24.md`; none of its fixes are applied.

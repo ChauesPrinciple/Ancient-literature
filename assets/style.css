@@ -323,7 +323,7 @@ a:hover {
     font-size: 0.85rem;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    color: #888;
+    color: #666;
     margin-bottom: 0.5rem;
     margin-top: 1.5rem;
 }
@@ -1555,4 +1555,12 @@ textarea:focus-visible {
 /* Preformatted primary texts (Gutenberg front matter) wrap on narrow screens */
 .prose pre {
     white-space: pre-wrap;
+}
+
+/* Sidebar repairs, added 2026-12-24. Content Impact: NONE.
+   The Resources divider was an inline style on 67 pages. */
+.current-module.nav-resources {
+    margin-top: 2rem;
+    border-top: 1px solid #ccc;
+    padding-top: 1rem;
 }
