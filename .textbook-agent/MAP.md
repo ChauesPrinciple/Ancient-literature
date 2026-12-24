@@ -353,3 +353,10 @@ Only `assets/glossary.js` and `assets/style.css` changed; no page was edited.
 - Phone bar: the sidebar is a slim bar (57 px) that stays at the top while scrolling, with the site name on the left and Menu on the right. "Course Home" is now inside the menu on phones. `scroll-padding-top` keeps `#line-N` targets below the bar.
 - Without JavaScript the sidebar behaves as it did before this change.
 - Phase 3 is not started and waits for his decisions.
+
+### Sidebar navigation, phase 3 (2026-12-24; backup in `backups/2026-12-24_sidebar-phase3`)
+His four decisions, applied.
+- Previous and next module links (`.module-nav.module-step`) sit under each module's page list on all 66 module pages and open the first page of the neighbouring module. Module 1 has only a next link, Module 15 only a previous one. Module 15's own sidebar label is still "The Final Chapter"; the link to it reads "Module 15: The Final Chapter", as on the home page.
+- Chapter introductions are named one way in the sidebar, matching their page headings: "Chapter Two Introduction: The Warrior" (Module 6) and "Chapter Three Introduction: The Women" (Module 11). Module 1 already read that way.
+- Three page headings changed to the pattern the other modules use: "Creation and Cosmos Quick Take" is now "Cosmogonies: Creation and Cosmos" (m2-07); "Song of Roland: Discussion" is now "Song of Roland: Demonization and Propaganda" (m9-05); "Background" is now "Wife of Bath: Background and Summary" (m13-02). The page titles, descriptions and prev/next labels that named the first two follow. The line-number index entries for the three pages were rebuilt (first span and checksum only; totals unchanged). File names are unchanged.
+- Sacred Mathematics has a "← Course Home" link at the start of its contents bar. The Circle 2 page already had "← Ancient Literature" in its top bar, so it was left alone. No course page links to Circle 2 yet.

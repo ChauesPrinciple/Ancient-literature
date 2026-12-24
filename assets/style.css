@@ -1663,3 +1663,15 @@ textarea:focus-visible {
         display: block;
     }
 }
+
+/* Previous and next module links in the sidebar, added 2026-12-24.
+   Content Impact: NONE. */
+.module-nav.module-step {
+    margin-top: 1.25rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.module-nav.module-step a {
+    font-size: 0.85rem;
+}
