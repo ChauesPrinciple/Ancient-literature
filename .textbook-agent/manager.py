@@ -385,7 +385,120 @@ def check_site() -> Report:
         if p.name not in linked and p.name != "index.html":
             r.warnings.append(f"{p.name}: no page in the site links to it")
     r.checked.append("root pages are reachable from at least one link")
+
+    # 9. Line-number index matches each page's text
+    index = _citation_index()
+    tested = 0
+    for p in pages:
+        m = re.search(r'citations/reader\.js"[^>]*data-section="([^"]+)"', p.read_text(encoding="utf-8", errors="replace"))
+        if not m or m.group(1) in _CIT_SPECIAL:
+            continue
+        key = m.group(1)
+        if key not in index:
+            r.errors.append(f"{_rel(p)}: reader.js has no line-number index for '{key}'")
+            continue
+        tested += 1
+        if _citation_fingerprint(p) != index[key]:
+            r.errors.append(f"{_rel(p)}: text no longer matches the line-number index for '{key}'; margin numbers and #line links are off on this page until the entry in assets/citations/reader.js is rebuilt")
+    r.checked.append(f"line-number index in reader.js matches the text of {tested} pages (home, video gallery and circle2 use other rules and are not tested)")
     return r
+
+
+# ---------------------------------------------------------------------------
+# Line-number index (assets/citations/reader.js)
+# ---------------------------------------------------------------------------
+# reader.js numbers a page only when the page's text matches the frozen
+# character counts and checksum stored for it. Any edit to a page's visible
+# text therefore switches its margin numbers off until the index entry is
+# rebuilt. This mirrors the script's walk over <main> so `check` can say so.
+
+_CIT_VOID = set("area base br col embed hr img input link meta param source track wbr".split())
+_CIT_OMIT_TAG = {"script", "style", "template", "noscript", "svg", "canvas", "textarea",
+                 "iframe", "input", "select"}
+_CIT_OMIT_CLS = {"page-nav", "note-area", "search-container", "no-results", "video-wrapper",
+                 "glossary-tooltip", "mg-mark", "mg-panel", "mg-toggle", "mg-annotate",
+                 "sr-only", "hero-buttons", "verse-num", "sl-row", "dim-row", "tab-nav",
+                 "nav-toggle"}
+_CIT_SPACE = set(" \t\n\r\f\v\u00a0\u1680\u2028\u2029\u202f\u205f\u3000\ufeff") | {chr(c) for c in range(0x2000, 0x200B)}
+_CIT_SPECIAL = {"opening", "circle2", "mathematics", "gallery"}  # walked by other rules in reader.js
+_CIT_P_STOP = {"div", "td", "th", "li", "blockquote", "article", "section", "main", "body",
+               "table", "dd", "dt"}
+
+
+class _MainText(HTMLParser):
+    """Text inside <main> that reader.js counts, in document order."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.stack: list[tuple[str, bool]] = []
+        self.omit = 0
+        self.inmain = 0
+        self.texts: list[str] = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in _CIT_VOID:
+            return
+        d = dict(attrs)
+        cls = set((d.get("class") or "").split())
+        om = (tag in _CIT_OMIT_TAG or bool(cls & _CIT_OMIT_CLS)
+              or (tag == "button" and "accordion" not in cls)
+              or d.get("aria-hidden") == "true" or "data-line-margin" in d
+              or (tag == "footer" and "site-footer" in cls))
+        if tag == "p":  # an open <p> closes when the next one starts
+            for i in range(len(self.stack) - 1, -1, -1):
+                if self.stack[i][0] == "p":
+                    self._pop(i)
+                    break
+                if self.stack[i][0] in _CIT_P_STOP:
+                    break
+        self.stack.append((tag, om))
+        self.inmain += tag == "main"
+        self.omit += om
+
+    def _pop(self, i):
+        while len(self.stack) > i:
+            tag, om = self.stack.pop()
+            self.omit -= om
+            self.inmain -= tag == "main"
+
+    def handle_endtag(self, tag):
+        for i in range(len(self.stack) - 1, -1, -1):
+            if self.stack[i][0] == tag:
+                self._pop(i)
+                return
+
+    def handle_data(self, data):
+        if self.inmain and not self.omit:
+            self.texts.append(data)
+
+
+def _citation_index() -> dict[str, tuple[int, int]]:
+    """page key -> (characters the index expects, checksum) from reader.js."""
+    js = (ROOT / "assets" / "citations" / "reader.js").read_text(encoding="utf-8")
+    out = {}
+    for m in re.finditer(r'^\s*"([\w-]+)":\{"total":\d+,"tag":(\d+),"spans":\[(.*)\]\},?\s*$', js, re.M):
+        need = 0
+        for pair, single in re.findall(r"\[\d+,(\d+)\]|(-?\d+)", m.group(3)):
+            need += int(pair) if pair else abs(int(single))
+        out[m.group(1)] = (need, int(m.group(2)))
+    return out
+
+
+def _citation_fingerprint(path: Path) -> tuple[int, int]:
+    w = _MainText()
+    w.feed(path.read_text(encoding="utf-8").lstrip("\ufeff"))
+    w.close()
+    count = tag = 0
+    for text in w.texts:
+        raw = text.encode("utf-16-le")
+        for i in range(0, len(raw), 2):
+            unit = raw[i] | (raw[i + 1] << 8)
+            if chr(unit) in _CIT_SPACE:
+                continue
+            tag = (tag * 31 + unit) & 0xFFFFFFFF
+            count += 1
+    return count, tag
+
 
 
 # ---------------------------------------------------------------------------
