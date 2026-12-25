@@ -1675,3 +1675,17 @@ textarea:focus-visible {
 .module-nav.module-step a {
     font-size: 0.85rem;
 }
+
+/* --- Class Work: link from a module to its class work, and group headings on the home page --- */
+.classwork-link {
+    margin-top: 3rem;
+    padding: 1rem 1.5rem;
+    border-left: 4px solid var(--border-color);
+    font-family: 'Lato', sans-serif;
+}
+
+.classwork-group {
+    font-family: 'Cinzel', serif;
+    text-align: center;
+    margin: 2.5rem 0 0;
+}

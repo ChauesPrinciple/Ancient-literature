@@ -248,7 +248,13 @@ def _scan(path: Path) -> _Scan:
 def _site_pages() -> list[Path]:
     pages = [p for p in ROOT.glob("*.html")]
     pages += [p for p in (ROOT / "modules").rglob("*.html")]
+    pages += [p for p in (ROOT / "classwork").glob("*.html")]
     return sorted(pages)
+
+
+def _is_forward(p: Path) -> bool:
+    """A page left at an old address that only forwards to its new home in classwork/."""
+    return 'http-equiv="refresh"' in p.read_text(encoding="utf-8", errors="replace")[:1500]
 
 
 def _rel(p: Path) -> str:
@@ -270,7 +276,7 @@ def check_site() -> Report:
 
     # 1. glossary.js on every non-standalone page, with correct relative path
     for p in pages:
-        if p.name in STANDALONE:
+        if p.name in STANDALONE or _is_forward(p):
             continue
         depth = len(p.relative_to(ROOT).parts) - 1
         want = "../" * depth + "assets/glossary.js"
@@ -351,7 +357,7 @@ def check_site() -> Report:
 
     # 5. prev/next footer on module pages
     for p in pages:
-        if _rel(p).startswith("modules/") and 'class="page-nav"' not in p.read_text(encoding="utf-8", errors="replace"):
+        if _rel(p).startswith(("modules/", "classwork/")) and not _is_forward(p) and 'class="page-nav"' not in p.read_text(encoding="utf-8", errors="replace"):
             r.warnings.append(f"{_rel(p)}: no page-nav (prev/next) footer")
     r.checked.append("page-nav footer present on module pages")
 
@@ -418,7 +424,7 @@ _CIT_OMIT_TAG = {"script", "style", "template", "noscript", "svg", "canvas", "te
 _CIT_OMIT_CLS = {"page-nav", "note-area", "search-container", "no-results", "video-wrapper",
                  "glossary-tooltip", "mg-mark", "mg-panel", "mg-toggle", "mg-annotate",
                  "sr-only", "hero-buttons", "verse-num", "sl-row", "dim-row", "tab-nav",
-                 "nav-toggle"}
+                 "nav-toggle", "classwork-link"}
 _CIT_SPACE = set(" \t\n\r\f\v\u00a0\u1680\u2028\u2029\u202f\u205f\u3000\ufeff") | {chr(c) for c in range(0x2000, 0x200B)}
 _CIT_SPECIAL = {"opening", "circle2", "mathematics", "gallery"}  # walked by other rules in reader.js
 _CIT_P_STOP = {"div", "td", "th", "li", "blockquote", "article", "section", "main", "body",

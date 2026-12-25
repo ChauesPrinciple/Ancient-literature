@@ -33,6 +33,7 @@ A complete online academic textbook for **ENGL-2310: Early World Literature**, t
 │   ├── glossary.js                    ← auto-highlights 66 terms; also runs the mobile menu toggle, reading progress bar, back-to-top button, and image lazy-loading
 │   ├── margins.js                     ← social annotation layer for primary-text pages (see "The Margin" below)
 │   └── media/                         ← hero images and media
+├── classwork/                         ← 20 class-work pages (16 discussions + 4 Final Work pages), one shared layout
 └── modules/
     ├── module-1-introductions/        ← 3 files
     ├── module-2-cosmogonies/          ← 5 files
@@ -82,13 +83,15 @@ A complete online academic textbook for **ENGL-2310: Early World Literature**, t
 - Module 14: The Book of the City of Ladies
 - Module 15: Final Work
 
-### Standard Module Pattern (most modules have 4 pages)
+### Standard Module Pattern (most modules have 3 pages)
 1. Background & Summary: historical context, author bio
 2. Text: primary reading (often full text)
 3. Professor's Analysis: philosophical lens applied to the text
-4. Discussion: reflection questions, assessments
 
-Exceptions: Module 1 has 3 pages; Module 2 has 5 (two primary texts and a Quick Take); Module 6 has 6 (Chapter Two introduction and Betrayal and Rage); Module 10 has 5 (the Olivier film page); Module 11 has 7 (Chapter Three introduction, the Oxford performance, and Credit to the Women).
+Exceptions: Module 1 has 2 pages; Module 2 has 4 (two primary texts); Module 6 has 4 (Chapter Two introduction); Module 10 has 4 (the Olivier film page); Module 11 has 5 (Chapter Three introduction and the Oxford performance).
+
+### Class Work (moved out of the textbook on 2026-12-25)
+All discussions and the Final Work assignments live in `classwork/` and are listed under the "Class Work" tab on the home page, below Chapter III. The textbook no longer links them from module sidebars or previous/next chains; the last page of each module carries one `aside.classwork-link` to its class work (the numbering script and the project check skip that element). Each old address under `modules/` is a short forwarding page (`meta http-equiv="refresh"`), kept so links already in Brightspace still work: do not delete them. `modules/module-15-final-work/` holds forwarding pages only. Class-work pages keep their original `data-section` keys (for example `m8-05`).
 
 ---
 
