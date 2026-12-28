@@ -1,0 +1,328 @@
+/* The Warrior · gilt medallions, ledgers, and scenes */
+.lesson .warrior-miniature {
+    display: flow-root;
+    clear: both;
+    margin-block: 1.5em 1em;
+    text-indent: 0;
+    text-align: start;
+}
+.lesson .warrior-seal {
+    width: clamp(4.9rem, 16%, 7rem);
+    height: auto;
+    float: right;
+    margin: .12em 0 .45em 1.15em;
+    shape-outside: circle(50%);
+    shape-margin: .6em;
+    break-after: avoid;
+    print-color-adjust: exact;
+}
+.lesson :is(.warrior-turn,.warrior-inquiry,.warrior-conclusion,.warrior-highlight,.warrior-dates) {
+    display: block;
+    text-indent: 0;
+    text-align: center;
+    font: 400 1.1em/1.68 var(--font-heading);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+    margin-block: 1.4em;
+    padding: .9em clamp(.35rem,3%,1.8rem);
+    color: var(--rubric);
+    border-block: 1px solid #c2a673;
+    background: linear-gradient(90deg,transparent,var(--wash) 50%,transparent);
+    break-inside: avoid;
+}
+.lesson :is(.warrior-conclusion,.warrior-highlight,.warrior-dates) strong {color: var(--ink-blue);}
+.lesson .warrior-inquiry {font-style: italic; color: var(--ink-blue); margin-block: 1em;}
+.lesson .warrior-years {
+    display: block;
+    font: 700 1.05em/1.55 var(--font-display);
+    text-indent: 0;
+    color: var(--rubric);
+    margin: 1em 0 .3em;
+}
+.lesson :is(.warrior-cycle,.warrior-cast,.warrior-yoga,.warrior-queens,.warrior-annals,.warrior-lineage,.warrior-register,.warrior-paths,.warrior-mind,.warrior-herbarium,.warrior-gloss,.warrior-steps) {
+    max-width: 75ch;
+    container: martial / inline-size;
+    padding: 0;
+    list-style: none;
+    margin: 1.4em 0 2em;
+    text-align: start;
+    overflow-wrap: anywhere;
+    border-block: 3px double #b89b66;
+}
+.lesson :is(.warrior-cycle,.warrior-cast,.warrior-yoga,.warrior-queens) > li {
+    display: grid;
+    grid-template-columns: 11em 1fr;
+    gap: .15em 1.4em;
+    align-items: baseline;
+    padding: .85em .9em;
+    margin: 0;
+    border-bottom: 1px solid #e6d9c2;
+    line-height: 1.6;
+    break-inside: avoid;
+}
+.lesson :is(.warrior-cycle,.warrior-cast,.warrior-yoga,.warrior-queens) li > strong {
+    font: 700 .96em/1.65 var(--font-heading);
+    color: var(--ink-blue);
+}
+.lesson .warrior-cycle li {padding-block: .58em; position: relative; padding-inline-start: 2.3em;}
+.lesson .warrior-cycle li::before {
+    content: "";
+    position: absolute;
+    left: .96em;
+    width: 1px;
+    height: 100%;
+    top: 0;
+    background: #bd995b;
+}
+.lesson .warrior-cycle li::after {
+    content: "";
+    width: .48em;
+    height: .48em;
+    transform: rotate(45deg);
+    position: absolute;
+    top: 1.15em;
+    left: .72em;
+    box-shadow: 0 0 0 3px var(--bg-parchment);
+    background: #986d2d;
+}
+.lesson .warrior-cycle li:nth-child(2) {background: #f7ecd4;}
+.lesson .warrior-cycle li:nth-child(2) strong {color: var(--rubric);}
+.lesson .warrior-cycle li:nth-child(2)::after {background: var(--rubric);outline: 1px solid #a77e3d;outline-offset: 3px;}
+.lesson .warrior-cast li:nth-child(4n+1), .lesson .warrior-cast li:nth-child(4n+2) {background: var(--wash);}
+.lesson .warrior-queens {display: grid;grid-template-columns: repeat(auto-fit,minmax(min(17em,100%),1fr));}
+.lesson .warrior-queens li {display:block; padding: 1em;}
+.lesson .warrior-queens li strong {display:block;text-align:center; margin-block-end:.6em;}
+.lesson .warrior-queens li:last-child {background: var(--wash);}
+.lesson .warrior-queens li:last-child strong {color:var(--rubric);}
+@container martial (width < 35rem) {
+    .lesson :is(.warrior-cycle,.warrior-cast,.warrior-yoga,.warrior-queens) > li {grid-template-columns:minmax(0,1fr);padding-inline-end:.45rem;}
+}
+
+/* Gita · lamp, chariot wheel, lotus */
+.lesson .warrior-path {display:flow-root;padding-block:1.3em;}
+.lesson .warrior-path + .warrior-path {border-top: 1px solid #c6ae82;}
+.lesson .warrior-path h3 {font: 700 1.22em/1.4 var(--font-heading);margin:0 0 .4em;color:var(--rubric);}
+.lesson .warrior-path > p {margin:0 0 .7em;color:var(--ink-blue);font-style:italic;}
+.lesson .warrior-path li {line-height: 1.55; margin-block:.45em;}
+.lesson .warrior-path li::marker,.lesson .warrior-mind li::marker {color:var(--gilt);}
+.lesson .warrior-yoga li {align-items:start;padding-block:1.1em;}
+.lesson .warrior-yoga li strong {color:var(--rubric);}
+.lesson .warrior-testimony {
+    display:block;
+    font: italic .98em/1.75 var(--font-heading);
+    color:var(--ink-blue);
+    border-inline-start:3px double var(--gilt);
+    margin:1em 0 1em 1em;
+    padding-inline-start:1.2em;
+    text-align:start;
+    text-indent:0;
+}
+
+/* A rubric beside the testimony and the close reading. */
+.lesson .warrior-register > strong:first-child {
+    display:block;
+    color:var(--rubric);
+    font:700 1.14em/1.5 var(--font-display);
+    padding:.7em 0 .4em;
+}
+.lesson .warrior-register > ul {list-style:none;padding:0;}
+.lesson :is(.warrior-register > ul,.warrior-annals,.warrior-lineage,.warrior-steps) > li {
+    margin:0;
+    padding:.72em .35em .72em 2em;
+    position:relative;
+    border-top:1px solid #e6d9c2;
+    line-height:1.58;
+}
+.lesson :is(.warrior-register > ul,.warrior-annals,.warrior-lineage) > li::before {
+    content:"";
+    position:absolute;
+    left:.55em;
+    top:1.3em;
+    width:.45em;height:.45em;
+    background:var(--rubric);
+    outline:1px solid #b39050;
+    outline-offset:2px;
+    transform:rotate(45deg);
+}
+.lesson .warrior-register .warrior-steps {border:0;margin:.75em 0;}
+.lesson .warrior-steps > li {padding:.88em .5em .88em 3em;}
+.lesson .warrior-steps > li::before {
+    content:counter(list-item,upper-roman);
+    position:absolute;
+    left:.1em;
+    top:1.1em;
+    width:2.15em;
+    height:2.15em;
+    display:grid;
+    place-items:center;
+    color:#fff1cd;
+    background:#193f54;
+    font:700 .84em/1 var(--font-display);
+    box-shadow:inset 0 0 0 2px #193f54,inset 0 0 0 3px #d2af65;
+    border-radius:50%;
+}
+.lesson .warrior-steps strong,.lesson .warrior-lineage > li span {color:var(--rubric);font-weight:700;}
+.lesson .warrior-dates span, .lesson .warrior-dates strong {white-space:normal;font-weight:700;}
+.lesson .warrior-thesis {
+    margin:1.5em 0;
+    padding:1.05em 1.25em;
+    background:var(--wash);
+    border-left:4px double var(--gilt);
+    line-height:1.7;
+}
+.lesson .warrior-thesis strong:first-child {font-family:var(--font-display); color:var(--rubric);}
+.lesson blockquote.warrior-source, .lesson blockquote.warrior-lament {
+    color:var(--ink-blue);
+    background:linear-gradient(100deg,#b9a06414,transparent);
+    margin:1.75em 0;
+    padding:1.05em clamp(.8rem,4%,2.2rem);
+    font:italic .98em/1.75 var(--font-heading);
+    border:0;
+    border-inline-start:4px double #b89451;
+    border-radius:0;
+    text-indent:0;
+    overflow-wrap:anywhere;
+    text-align:start;
+}
+.lesson blockquote.warrior-lament {text-align:center;border:0;border-block:3px double #b89451;}
+.lesson .warrior-source p {font:inherit; color:inherit; text-align:start;}
+.lesson :is(.warrior-source,.warrior-lament) footer {
+    display:block;
+    margin-top:.9em;
+    color:#6b4734;
+    font:normal .94em/1.6 var(--font-body);
+}
+
+
+/* Beowulf · historical and action strands rendered in two inks. */
+.lesson :is(.warrior-weave,.warrior-parallels) {max-width:75ch; container: weave / inline-size; margin-block:1.5em;}
+.lesson :is(.warrior-weave,.warrior-parallels) table {
+    width:100%;
+    margin:0;
+    table-layout:fixed;
+    border-collapse:collapse;
+    font-size:1em;
+    border-block:3px double #ad8a4d;
+}
+.lesson :is(.warrior-weave,.warrior-parallels) :is(td,th) {
+    width:50%;
+    padding:1em;
+    vertical-align:top;
+    overflow-wrap:anywhere;
+    text-align:start;
+    line-height:1.55;
+    border:1px solid #d7c8a8;
+}
+.lesson .warrior-weave th {font:700 .98em/1.6 var(--font-heading);color:#fff6dd;background:#163b50;}
+.lesson .warrior-weave th:last-child {background:#712e26;}
+.lesson :is(.warrior-weave,.warrior-parallels) td:last-child {background:var(--wash);}
+.lesson .warrior-weave ol, .lesson .warrior-parallels ul {list-style:none;margin:0;padding:0;}
+.lesson .warrior-weave ol > li {position:relative;padding-inline-start:2.2em;}
+.lesson .warrior-weave ol ul {padding-left:1.15em;margin:.45em 0 0;font-style:italic;}
+.warrior-weave li > span {position:absolute;left:0;font-weight:bold;color:var(--ink-blue);}
+.warrior-weave td:last-child span {color:var(--rubric);}
+.lesson :is(.warrior-parallels,.warrior-weave) li + li {margin-top:.7em;padding-top:.65em;border-top:1px solid #ddcfae;}
+.lesson .warrior-parallels td p {color:var(--ink-blue);font:700 1em/1.6 var(--font-heading);margin-bottom:.75em;}
+.lesson .warrior-parallels td:last-child p {color:var(--rubric);}
+@container weave (width < 35rem) {
+    .lesson .warrior-parallels :is(table,tbody,tr,td) {display:block; width:100%;}
+    .lesson .warrior-weave table {display:grid;grid-template-columns:minmax(0,1fr);}
+    .lesson .warrior-weave :is(thead,tbody,tr) {display:contents;}
+    .lesson .warrior-weave :is(td,th) {width:100%;padding:.8em;}
+    .lesson .warrior-weave th:last-child {grid-row:3;}
+}
+.lesson .warrior-gloss {background:var(--wash);padding:.3em 1.2em;}
+.lesson .warrior-gloss p {margin:.8em 0;line-height:1.6;}
+.lesson .warrior-gloss em,.lesson .warrior-lexeme {color:var(--rubric);font:italic 700 1em/1.5 var(--font-heading);}
+
+/* Hamlet · three voices of the mind and Ophelia’s herbarium */
+.lesson .warrior-mind h4 {
+    background:var(--wash);
+    padding:.8em;
+    color:var(--ink-blue);
+    font:700 1em/1.5 var(--font-heading);
+    margin:0 0 .8em;
+}
+.lesson .warrior-mind h4 span {color:var(--rubric);font:700 1.2em/1.5 var(--font-display);}
+.lesson .warrior-mind ul {padding-left:1.5em;}
+.lesson .warrior-mind ul ul {margin:.4em 0;}
+.lesson .warrior-herbarium dl {
+    margin:0;
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    background:linear-gradient(90deg,#ede3c658,transparent);
+}
+.lesson .warrior-herbarium dt {
+    position:relative;
+    font:700 1.02em/1.5 var(--font-heading);
+    color:var(--rubric);
+    padding:1.05rem .45rem .4rem 6.7rem;
+}
+.lesson .warrior-herbarium dd {
+    margin:0;
+    padding:0 .6rem 1.15rem 6.7rem;
+    line-height:1.61;
+    border-bottom:1px solid #d9c7a8;
+    min-height:5.8rem;
+}
+.warrior-herb {width:4.7rem;position:absolute;top:1.1rem;left:.8rem;height:auto;}
+.warrior-symbol {position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden;}
+@container martial (width < 27rem) {
+    .lesson .warrior-herbarium :is(dt,dd) {padding-inline-start:4rem;}
+    .warrior-herb {width:3.2rem;left:.3rem;}
+}
+@media (max-width:460px) {
+    .lesson .warrior-seal {width:4.35rem;margin-inline-start:.75rem;}
+    .lesson .warrior-path h3 {font-size:1.05em;}
+}
+@media print {
+    .lesson .warrior-herbarium dt {break-after:avoid;}
+    .lesson .warrior-herbarium dd, .lesson .warrior-steps li {break-inside:avoid;}
+    .lesson .warrior-weave th, .lesson .warrior-steps > li::before {print-color-adjust:exact;}
+}
+
+
+/* Allegiances at Troy and the reciprocal obligations of the comitatus */
+.lesson .warrior-olympus, .lesson .warrior-pact {
+    container: allegiance / inline-size;
+    margin-block: 1.55em;
+    text-indent: 0;
+    text-align: start;
+    overflow-wrap: anywhere;
+}
+.lesson .warrior-olympus {text-align:center;text-wrap:balance;}
+.warrior-olympus .warrior-ranks, .warrior-pact .warrior-bonds {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 4.2em minmax(0,1fr);
+    align-items:center;
+    text-align:center;
+    border-block:3px double #b89759;
+    gap: .55em;
+    margin-block:.85em;
+    padding:1em .65em;
+    background:linear-gradient(100deg,#2149610d,transparent 48%,#913e2010);
+    text-wrap:balance;
+    break-inside:avoid;
+}
+.warrior-ranks strong,.warrior-bonds > span,.warrior-miniature .warrior-gods {
+    color:var(--ink-blue);
+    font:700 .95em/1.6 var(--font-heading);
+}
+.warrior-ranks > span:last-child strong,.warrior-bonds > span:last-child,.warrior-miniature .warrior-gods[lang] {color:#81372b;}
+.warrior-ranks > span > span {display:block;margin-top:.35em;}
+.warrior-ranks > em {font:italic 1em/1.5 var(--font-heading);color:#755223;}
+.warrior-bonds > span {font-weight:400;}
+.warrior-bonds::before {
+    content:"";
+    grid-area:1/2;
+    width:4.2em;
+    height:3em;
+    background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 54' fill='none' stroke='%23986925' stroke-width='7'%3E%3Ccircle cx='26' cy='27' r='20'/%3E%3Ccircle cx='26' cy='27' r='20' stroke='%23f7d67a' stroke-width='3'/%3E%3Ccircle cx='54' cy='27' r='20'/%3E%3Ccircle cx='54' cy='27' r='20' stroke='%23f7d67a' stroke-width='3'/%3E%3Cpath d='M26 7A20 20 0 0 1 46 27'/%3E%3Cpath d='M26 7A20 20 0 0 1 46 27' stroke='%23f7d67a' stroke-width='3'/%3E%3C/svg%3E");
+}
+@container allegiance (width < 35rem) {
+    .warrior-olympus .warrior-ranks,.warrior-pact .warrior-bonds {
+        grid-template-columns:minmax(0,1fr);
+        background:linear-gradient(#2149610d,transparent 48%,#913e2010);
+    }
+    .warrior-bonds::before {grid-area:2/1;justify-self:center;width:3.5em;height:2.4em;}
+}\n

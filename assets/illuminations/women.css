@@ -1,0 +1,312 @@
+/* Chapter III · narrative miniatures, paired texts and illuminated questions */
+.lesson :is(.women-image,.women-voyage,.women-nights,.women-afterword,.women-transmission) {
+    display: flow-root;
+    max-width: 75ch;
+    margin-block: 1.4em;
+    container: miniature / inline-size;
+}
+.lesson .women-miniature {
+    float: right;
+    width: clamp(5rem, 21%, 8.5rem);
+    margin: .1em 0 .2em .95em;
+    height: auto;
+    break-after: avoid;
+}
+.lesson :is(.women-image,.women-voyage,.women-nights,.women-afterword,.women-transmission,.women-theatre,.women-romances,.women-translators,.women-verbs) p {
+    margin: 0;
+    overflow-wrap: anywhere;
+    text-indent: 0;
+    text-align: start;
+}
+.lesson :is(.women-port,.women-term,.women-date) {
+    font-family: var(--font-heading);
+    color: var(--rubric);
+    font-weight: 700;
+    font-size: .94em;
+}
+.lesson .women-date {font-variant-numeric: oldstyle-nums;}
+.lesson .women-speech {color: var(--ink-blue);font: italic 1em/1.6 var(--font-heading);}
+@container miniature (width < 21rem) {
+    .lesson .women-miniature {width: 4.5rem; margin: 0 0 .2rem .6rem;}
+}
+
+/* The Argo’s journey and Galland’s manuscripts. */
+.lesson :is(.women-voyage,.women-transmission) {
+    border-block: 3px double var(--gilt);
+    padding-block: 1em;
+}
+.lesson :is(.women-voyage,.women-transmission) p + p {margin-block-start: .8em; text-indent: 1.5em;}
+.lesson .women-voyage p + p {text-indent: 0;}
+.lesson .women-voyage p + p::before {
+    content: "";
+    display: inline-block;
+    width: 1.95em;
+    height: .9em;
+    margin-inline-end: .55em;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 20'%3E%3Cpath fill='%232d6064' d='M0 15Q10 15 13 7Q18 -3 26 5C17 4 23 15 12 15Q25 15 28 7Q33 -3 41 5C32 4 38 15 27 15Q39 15 49 10Q35 19 0 15Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Kristeva's three tiers. A gilt Roman numeral marks each step. */
+.lesson .women-three {
+    list-style: none;
+    margin: 1.3em 0 1.7em;
+    padding: 0;
+    counter-reset: tier;
+    background: linear-gradient(90deg, var(--wash), transparent);
+    border-block: 3px double var(--gilt);
+}
+.lesson .women-three li {
+    margin: 0;
+    padding: .85em .55em .85em 3.8em;
+    counter-increment: tier;
+    position: relative;
+    break-inside: avoid;
+    overflow-wrap: anywhere;
+}
+.lesson .women-three li + li {border-top: 1px solid #d5c29f;}
+.lesson .women-three li::before {
+    content: counter(tier,upper-roman);
+    position: absolute;
+    inset: 50% auto auto .62em;
+    transform: translateY(-50%);
+    width: 2em;
+    text-align: center;
+    background: var(--rubric);
+    color: #ffe5aa;
+    border: 3px double #d8b471;
+    border-radius: 50%;
+    font: 700 .94em/2 var(--font-display);
+}
+.lesson .women-three li:nth-child(2)::before {background: var(--ink-blue);}
+
+/* Comedy and tragedy, two published editions, two romances. */
+.lesson :is(.women-theatre,.women-romances,.women-translators) {
+    margin: 1.4em 0;
+    container: paired / inline-size;
+}
+.lesson .women-pair {
+    margin-block-start: .95em;
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    border-block: 3px double var(--gilt);
+    background: linear-gradient(90deg, var(--wash), transparent 49%, #3855730b);
+}
+.lesson .women-pair p {padding: 1em 1.1em;}
+.lesson .women-pair p + p {border-inline-start: 1px solid #cbb688;}
+.lesson .women-theatre .women-pair p .women-poets,
+.lesson .women-romances .women-pair em:first-of-type {
+    color: var(--rubric);
+    font-weight: 700;
+}
+.lesson .women-theatre .women-pair p + p .women-poets,
+.lesson .women-romances .women-pair p + p em:first-of-type,
+.lesson .women-translators .women-pair p + p .women-term {color: var(--ink-blue);}
+.lesson .women-translators .women-pair p {text-align: center; text-wrap: balance;}
+@container paired (width < 34rem) {
+    .lesson .women-pair {display: block; background: linear-gradient(var(--wash), transparent 49%, #3855730b);}
+    .lesson .women-pair p {padding: .8em .65em;}
+    .lesson .women-pair p + p {border-inline-start: 0; border-block-start: 1px solid #cbb688;}
+}
+
+/* Nights. The reader can follow each successive tale one level inward. */
+.lesson .women-nights .women-miniature {float: left; margin: 0 1.2em .2em 0;}
+.lesson .women-fold {
+    display: block;
+    clear: both;
+    padding: .42em .65em .42em 1.3em;
+    position: relative;
+    background: linear-gradient(90deg, #1a405217,transparent);
+    border-inline-start: 1px solid #20606b;
+}
+.lesson .women-fold::before {
+    position: absolute;
+    content: "";
+    inset: .95em auto auto -.26em;
+    width: .46em;
+    height: .46em;
+    background: #b58335;
+    transform: rotate(45deg);
+}
+.lesson .women-nights strong + .women-fold {margin-top: 1em;}
+.lesson .women-fold + .women-fold {margin-inline-start: 7%;}
+.lesson .women-fold + .women-fold + .women-fold {margin: 0 0 1em 14%;}
+.lesson .women-tale {font: 700 .97em/1.5 var(--font-heading); color: var(--ink-blue);}
+.lesson .women-progress {margin: 1.35em 0;}
+.lesson .women-progress p {
+    position: relative;
+    border-inline-start: 1px solid #c7aa6e;
+    padding: 0 .1em 1em 1.4em;
+    margin: 0 0 0 .55em;
+}
+.lesson .women-progress p:last-child {padding-bottom: 0;}
+.lesson .women-progress p::before {
+    content: "";
+    position: absolute;
+    inset: .25em auto auto -.56em;
+    border-radius: 50%;
+    width: 1em; height: 1em;
+    background: #183855;
+    border: 1px solid #a57a34;
+    box-shadow: inset .26em 0 #f7cf79;
+}
+.lesson .women-progress p:nth-child(2)::before {box-shadow: inset .53em 0 #f7cf79;}
+.lesson .women-progress p:last-child::before {background: #f7cf79;}
+.lesson .women-afterword {border-block: 1px solid #bda06f; padding: .8em 0;}
+.lesson .women-afterword p {font: italic 1em/1.7 var(--font-heading); color: var(--ink-blue);}
+.lesson .women-afterword .women-miniature {max-width: 5.8rem;}
+
+/* Four devices for feudalism, comitatus, chivalric code and courtly love. */
+.lesson .women-heraldry {margin-block: 1.65em;}
+.lesson .women-heraldry p {
+    margin: 0;
+    padding: 1em 0;
+    display: flow-root;
+    border-block-start: 1px solid #d9c8ac;
+}
+.lesson .women-heraldry p:last-of-type {border-bottom: 1px solid #d9c8ac;}
+.lesson .women-heraldry svg {
+    width: clamp(2.5rem,9%,4.25rem);
+    margin: .12rem 1rem .28rem 0;
+    float: left;
+    color: var(--rubric);
+}
+.lesson .women-heraldry p:nth-child(even) svg {color: var(--ink-blue);}
+.lesson .women-heraldry strong {color: var(--rubric);}
+.lesson :is(.women-question,.women-turn) {
+    display: block;
+    color: var(--rubric);
+    font: italic 1.06em/1.65 var(--font-heading);
+    text-align: center;
+    text-indent: 0;
+    text-wrap: balance;
+    max-width: 54ch;
+    margin: 1.25em auto;
+    padding: .85em .65em;
+    break-inside: avoid;
+    background:
+        radial-gradient(ellipse at center, var(--wash), transparent 72%),
+        linear-gradient(90deg,transparent,var(--gilt),transparent) top center / 88% 1px no-repeat,
+        linear-gradient(90deg,transparent,var(--gilt),transparent) bottom center / 88% 1px no-repeat;
+}
+.lesson .women-theatre .women-question {margin-bottom: 0; padding-block: .2em; background: none;}
+.lesson .women-turn {color: var(--ink-blue);}
+.lesson .prose blockquote.women-verse {
+    border: 0;
+    border-block: 1px solid var(--gilt);
+    margin: 1.2em 0;
+    text-align: center;
+    font-size: 1.01em;
+    color: var(--rubric);
+    background: transparent;
+}
+
+/* The Rose, Pizan’s correspondence and the contrasted sets of verbs. */
+.lesson .prose blockquote:is(.women-letter,.women-rose) {
+    border: 0;
+    border-block: 3px double var(--gilt);
+    background: linear-gradient(110deg, var(--wash), transparent);
+    color: #422a20;
+    border-radius: 0;
+    font: italic 1em/1.68 var(--font-heading);
+    padding: 1.15em 1.35em;
+    margin: 1.55em 0;
+}
+.lesson .prose blockquote.women-rose {
+    display: flex;
+    align-items: center;
+    gap: 1.12em;
+    color: var(--rubric);
+}
+.lesson .women-rose .women-miniature {width: clamp(3.5rem,12%,6rem); margin: 0; flex-shrink: 0;}
+.lesson .women-letter p {margin: 0;}
+.lesson .women-signature {
+    display: block;
+    margin-block-start: .55em;
+    color: var(--rubric);
+    text-align: end;
+    font: 700 .86em/1.6 var(--font-body);
+}
+.lesson .women-verbs {
+    border-block: 3px double var(--gilt);
+    margin-block: 1.6em;
+    padding-block: 1em 0;
+    break-inside: avoid;
+}
+.lesson .women-verb-list {
+    display: block;
+    text-align: center;
+    text-wrap: balance;
+    padding: .72em .1em .9em;
+    font: italic 1.07em/1.5 var(--font-heading);
+    color: var(--rubric);
+}
+.lesson .women-verb-list:last-child {color: var(--ink-blue);}
+.lesson .women-verb-list:first-child {border-bottom: 1px solid #d9c8ac; margin-bottom: 1em;}
+@media print {
+    .lesson :is(.women-miniature,.women-heraldry svg), .lesson .women-three li::before {print-color-adjust: exact;}
+}
+
+/* Keep Said's attribution in the same frame as the critique. */
+.lesson .women-frame {
+    margin-block: 1.4em;
+    padding: 1em clamp(.8em, 4%, 1.65em);
+    border: 3px double var(--gilt);
+    background:
+        radial-gradient(ellipse at 50% 50%, transparent 45%, var(--wash)),
+        #fffcf5;
+}
+.lesson .women-frame p {
+    margin: 0;
+    text-indent: 0;
+    overflow-wrap: anywhere;
+}
+.lesson .women-painted {
+    display: block;
+    margin-block: .65em;
+    color: var(--ink-blue);
+    font: italic 1.04em/1.65 var(--font-heading);
+}
+.lesson .women-framing {font-weight: bold; color: var(--rubric);}
+
+/* The three architects appear in the same order as on the city page. */
+.lesson .women-arcade {
+    container: city / inline-size;
+    margin-block: 1.4em;
+}
+.lesson .women-arcade p {margin: 0; text-indent: 0; overflow-wrap: anywhere;}
+.lesson .women-architects {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    margin: .95em auto;
+    padding-block-end: .85em;
+    border-block-end: 3px double var(--gilt);
+    font: bold 1em/1.5 var(--font-display);
+    color: var(--rubric);
+    text-align: center;
+    text-wrap: balance;
+    break-inside: avoid;
+}
+.lesson .women-architects > span {
+    padding-inline: .3em;
+    background: linear-gradient(transparent calc(4.65rem - 1px), var(--gilt) calc(4.65rem - 1px) 4.65rem, transparent 4.65rem);
+}
+.lesson .women-architects > span:nth-child(2) {color: var(--ink-blue);}
+.lesson .women-tower {
+    display: block;
+    height: 5rem;
+    width: auto;
+    margin: 0 auto .25em;
+}
+@container city (width < 35rem) {
+    .lesson .women-architects {grid-template-columns: minmax(0,1fr); border-top: 3px double var(--gilt); padding-block: .45em;}
+    .lesson .women-architects > span {
+        display: flex;
+        align-items: center;
+        gap: .8em;
+        background: none;
+        text-align: start;
+        padding: .32em;
+    }
+    .lesson .women-architects > span + span {border-block-start: 1px solid var(--hair);}
+    .lesson .women-tower {height: 2.7rem; margin: 0; flex-shrink: 0;}
+}\n

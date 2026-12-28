@@ -1,0 +1,469 @@
+/* The chapter opening and the smaller corresponding seals in each lesson */
+.lesson[data-book] {
+    --gilt: #a37b3f;
+    --ink-blue: #204962;
+    --hair: #d8c6a1;
+    --fillet: #e4c27c;
+    --flourish: url("flourish.svg");
+}
+.lesson[data-book="drive"] {
+    --rubric: #842e21;
+    --binding: #5c201f;
+    --lowlight: #351516;
+    --wash: #fbf0df;
+    --device: url("drive.svg");
+    --vine: url("drive-spray.svg");
+    --plate: url("../media/module-2-analysis-popol-vuh.png") 1% 20%;
+}
+.lesson[data-book="warrior"] {
+    --rubric: #1d4760;
+    --binding: #183e57;
+    --lowlight: #0c2235;
+    --wash: #edf3f4;
+    --device: url("warrior.svg");
+    --vine: url("warrior-spray.svg");
+    --plate: url("../media/Iliad%20Background%20and%20Summary_image_20230724202437.png") 75% 30%;
+}
+.lesson[data-book="women"] {
+    --rubric: #72274b;
+    --binding: #512641;
+    --lowlight: #301831;
+    --wash: #f9eef1;
+    --device: url("women.svg");
+    --vine: url("women-spray.svg");
+    --plate: url("../../OER%20Images/Christine%20in%20her%20studies.jpg") 50% 31%;
+}
+.lesson[data-book] > .page-header {
+    container: front / inline-size;
+    max-width: 75ch;
+    font-size: 1.125rem;
+    margin-bottom: 1.65em;
+}
+.lesson[data-book] > .page-header h2 {
+    display: block;
+    border: none;
+    padding: 0;
+    margin: 0;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+}
+.chapter-leaflet > .page-header {
+    border-bottom: 3px double #b79965;
+    padding-block-end: 1.05em;
+    background: linear-gradient(90deg, var(--rubric) 0 12%, transparent 12%) left bottom / 100% 2px no-repeat;
+}
+.lesson.chapter-leaflet > .page-header h2 {
+    font-size: clamp(1.45rem, 4.45cqi, 2.15rem);
+    padding-inline-start: calc(clamp(3.35rem, 11.5cqi, 5.6rem) + .46em);
+    background: var(--device) left center / clamp(3.35rem, 11.5cqi, 5.6rem) auto no-repeat;
+}
+.chapter-leaflet > .page-header h2 span:last-child {
+    display: block;
+    font: italic clamp(1rem, 2.9cqi, 1.23rem)/1.5 var(--font-heading);
+    margin-block-start: .22em;
+    color: var(--rubric);
+}
+
+/* Manuscript frontispieces. The three pictures also appear in the course guide. */
+.chapter-front > .page-header {
+    position: relative;
+    display: grid;
+    grid-template-columns: 59% 41%;
+    isolation: isolate;
+    border: 4px double #f3dca0;
+    outline: 1px solid var(--lowlight);
+    background:
+        radial-gradient(ellipse at 32% 30%, #fbcb7c0d, transparent 57%),
+        repeating-linear-gradient(115deg, #fff1b805 0 1px, transparent 1px 5px),
+        linear-gradient(146deg, var(--binding) 28%, var(--lowlight));
+    box-shadow: 0 .32em .6em #36160718;
+    break-inside: avoid;
+}
+.chapter-front > .page-header::before, .chapter-front > .page-header::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: .28em;
+    background: var(--vine) top left / 23% auto no-repeat;
+    z-index: -1;
+}
+.chapter-front > .page-header::after {transform: rotate(180deg);}
+.lesson.chapter-front > .page-header h2 {
+    min-height: 35cqi;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #fff8e9;
+    margin: 0 0 0 6cqi;
+    font-size: clamp(1.6rem, 6.2cqi, 3.1rem);
+    text-shadow: 0 2px .15em #0004;
+}
+.chapter-front > .page-header h2::before {
+    content: "";
+    display: block;
+    height: 10cqi;
+    width: 10cqi;
+    background: var(--device) center / contain no-repeat;
+    margin: 1.8cqi 0 1.6cqi;
+}
+.chapter-front > .page-header h2 span:first-child {
+    color: #f6d796;
+    font: 700 clamp(.8rem,2.08cqi,1.08rem)/1.5 var(--font-display);
+    letter-spacing: .056em;
+    margin-bottom: .28em;
+}
+.chapter-front > .page-header h2::after {
+    content: "";
+    display: block;
+    width: 39cqi;
+    height: 3cqi;
+    background: var(--flourish) center / contain no-repeat;
+    filter: brightness(1.55);
+    margin: 2cqi 0 3cqi;
+}
+.chapter-front .chapter-window {
+    position: relative;
+    align-self: center;
+    justify-self: start;
+    margin: 3.2cqi 0 3.2cqi 1.5cqi;
+    width: 29.5cqi;
+    height: 29.5cqi;
+    background: var(--plate) / cover no-repeat;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 2px #e9bd6c, inset 0 0 0 5px #35140665, inset 0 0 1.4em #230b08a4, 0 0 0 2px #361d0f;
+}
+.chapter-window::before, .chapter-window::after {
+    position: absolute;
+    content: "";
+    border-radius: inherit;
+    inset: -.54cqi;
+    border: 1px solid var(--fillet);
+}
+.chapter-window::after {inset: -1.2cqi; border: 2px dotted var(--fillet);}
+.chapter-front[data-book="warrior"] .chapter-window {border-radius: 48% 48% 9% 9% / 40% 40% 8% 8%;}
+.chapter-front[data-book="women"] .chapter-window {border-radius: 40% 40% 40% 40% / 49% 49% 25% 25%; width: 27cqi; margin-left: 2.6cqi;}
+@container front (width < 33rem) {
+    .lesson.chapter-front > .page-header h2 {min-height: 43cqi; font-size: 6.3cqi;}
+    .chapter-front > .page-header h2 span:first-child {font-size: max(.68rem, 2.4cqi); letter-spacing: .02em;}
+    .chapter-front > .page-header h2::before {width: 10.5cqi; height: 10.5cqi; margin-top: 3.5cqi;}
+    .chapter-front .chapter-window {width: 32cqi; height: 32cqi;}
+    .chapter-window::after {border-width: 1px;}
+    .chapter-front > .page-header::before, .chapter-front > .page-header::after {background-size: 18% auto;}
+}
+.lesson.chapter-front > .page-header + .classwork-link {
+    max-width: 75ch;
+    margin: -1em 0 1.85em;
+    padding: .6em .15em 1em;
+    border: 0;
+    border-bottom: 1px solid var(--hair);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .35em;
+    line-height: 1.55;
+    font-size: 1.125rem;
+}
+.chapter-front .classwork-link a {color: var(--rubric); text-decoration: underline; text-underline-offset: .22em;}
+.chapter-front .drop-cap {
+    display: grid;
+    place-items: center;
+    height: 1.38em;
+    min-width: 1.38em;
+    margin: .08em .22em .06em .04em;
+    padding: .07em .04em 0;
+    font: 700 clamp(2.8rem, 6vw, 3.75rem)/1 var(--font-display);
+    color: #fff0ba;
+    background: var(--vine) left top / 55% auto no-repeat,
+        radial-gradient(ellipse at bottom right, var(--binding) 30%, var(--lowlight));
+    border: 3px double #f3d48b;
+    outline: 1px solid var(--binding);
+    text-shadow: 1px 1px 2px #240e09;
+}
+.chapter-front .prose {container: discourse / inline-size;}
+.chapter-front .prose > h3 {
+    display: flex;
+    align-items: center;
+    gap: .7em;
+    font-size: clamp(1.3rem, 3.6cqi, 1.68rem);
+    line-height: 1.35;
+    color: var(--rubric);
+    margin-block: 1.8em .67em;
+    scroll-margin-top: 6rem;
+}
+.chapter-front .prose > h3::after {
+    content: "";
+    min-width: 1.6em;
+    flex: 1 1 auto;
+    height: .4em;
+    background: linear-gradient(45deg,transparent 25%,#a57a40 25% 75%,transparent 75%) left center / .35em .35em no-repeat,
+        linear-gradient(90deg,#ba9255,transparent) center / 100% 1px no-repeat;
+}
+.chapter-front .prose .callout, .chapter-front .honor-lineage {
+    background: linear-gradient(110deg, var(--wash), transparent);
+    border: 0;
+    border-block: 3px double var(--hair);
+    padding: 1.2em clamp(.6em, 3cqi, 1.5em);
+    margin-block: 1.75em;
+    border-radius: 0;
+    box-shadow: none;
+    text-indent: 0;
+}
+.chapter-front .prose .callout > strong:first-child, .chapter-front .prose .theorist > strong {
+    display: block;
+    color: var(--rubric);
+    font: 700 1.15em/1.45 var(--font-display);
+    margin-block-end: .5em;
+    text-wrap: balance;
+}
+.chapter-front :is(.callout,.honor-lineage,.quixote-echo) p {margin-bottom: .8em;}
+.chapter-front :is(.callout,.honor-lineage,.quixote-echo) > :last-child {margin-bottom: 0;}
+.chapter-front .highlight-box, .chapter-front .prose .core-question, .chapter-front .prose .public-honor {
+    color: var(--binding);
+    font: italic clamp(1.08rem, 2.75cqi, 1.32rem)/1.72 var(--font-heading);
+    border: 0;
+    margin: 1.7em auto;
+    text-align: center;
+    text-wrap: pretty;
+    padding: 1.1em 3cqi;
+    background: var(--flourish) center top / 12em .84em no-repeat,
+                var(--flourish) center bottom / 12em .84em no-repeat;
+    max-width: 55ch;
+}
+.chapter-front .prose blockquote {
+    margin: 1.45em 0;
+    padding: .75em 1.15em;
+    font-size: 1.03em;
+    line-height: 1.7;
+    background-color: #fcf8ee;
+    color: var(--lowlight);
+    border-left: 3px solid var(--gilt);
+}
+.chapter-front .prose .chapter-resources {background: none; border-bottom: none; padding-inline: 0;}
+.chapter-front .chapter-resources ul {
+    display: grid;
+    gap: .32em;
+    list-style: none;
+    padding: 0;
+    margin-bottom: 1em;
+}
+.chapter-front .chapter-resources li {padding: .32em .4em .32em 1.5em; margin: 0; position: relative;}
+.chapter-resources li::before {position: absolute; left: .25em; top: .94em; content: ""; width: .44em; height: .44em; background: var(--gilt); transform: rotate(45deg);}
+.chapter-resources li a {color: var(--rubric); text-underline-offset: .2em; text-decoration: underline;}
+
+/* The Drive. Cultural accounts of meaning and the judges' recommendations. */
+.chapter-front .human-hopes {list-style: none; padding: 0; margin: 1.25em 0;}
+.human-hopes > li {
+    padding: .75em .25em .75em 2.8em;
+    position: relative;
+    margin: 0;
+    border-bottom: 1px solid var(--hair);
+}
+.human-hopes > li::before {
+    content: "";
+    position: absolute;
+    left: .25em;
+    top: .78em;
+    width: 1.42em;
+    aspect-ratio: 1;
+    border: 1px solid #743621;
+    border-radius: 50%;
+    background: #c49643;
+    box-shadow: inset 0 0 0 .15em var(--bg-parchment);
+}
+.human-hopes > li:nth-child(1)::before {background: linear-gradient(90deg,#c49643 50%,#68241b 50%);}
+.human-hopes > li:nth-child(2)::before {background: radial-gradient(ellipse at 20% 50%,#c49643 49%,#68241b 51%);}
+.human-hopes > li:nth-child(4)::before {background: radial-gradient(ellipse at 80% 50%,#c49643 49%,#68241b 51%);}
+.human-hopes > li > ul {margin: .6em 0 .1em; padding-left: 1.25em;}
+.human-hopes li::marker {color: var(--rubric);}
+.chapter-front .woodland {display: flow-root; margin: 1.5em 0; color: #1d4439;}
+.chapter-front .woodland svg, .chapter-front .quixote-echo svg, .chapter-front .theorist svg {
+    width: clamp(4em, 15cqi, 7em);
+    height: auto;
+    float: right;
+    margin: 0 0 .26em 1em;
+    shape-outside: circle(49%);
+    shape-margin: .55em;
+}
+.chapter-front .bonds {
+    margin-top: 1.2em;
+    border-top: 1px solid var(--hair);
+}
+.bonds > span {display: block; padding-top: .8em;}
+.bonds strong {font: 700 1.1em var(--font-heading); color: var(--rubric);}
+.bonds > span::after {
+    content: "";
+    display: block;
+    height: .78em;
+    margin: .45em 0 .25em;
+    background: linear-gradient(to right, var(--rubric) var(--amount), #efe4ce var(--amount));
+}
+.bonds > span:first-child {--amount: 100%;}
+.bonds > span:last-child {--amount: calc(50 / 455 * 100%); --rubric: var(--ink-blue);}
+
+
+/* The Warrior. Conscience, reputation, lineage and deeds. */
+.chapter-front .prose .conscience, .chapter-front .honor-lineage {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    column-gap: 3cqi;
+    text-align: start;
+}
+.conscience > *, .honor-lineage > * {grid-column: 1 / -1;}
+.conscience > strong, .chapter-front .honor-lineage p:first-child {
+    text-align: center;
+    font: 700 1.16em/1.5 var(--font-heading);
+    color: var(--rubric);
+    text-wrap: balance;
+}
+.chapter-front .conscience > p:nth-of-type(-n + 2), .chapter-front .honor-lineage > p:nth-of-type(n + 3) {
+    grid-column: span 1;
+    padding: .85em 0;
+    border-block: 1px solid var(--hair);
+    margin: .25em 0 1em;
+}
+.chapter-front .honor-lineage > p:nth-of-type(n + 3) {margin-bottom: 0; border-bottom: 0;}
+.chapter-front .conscience p > strong {
+    display: block;
+    font: 700 1.05em/1.4 var(--font-heading);
+    margin: .2em 0;
+    color: var(--rubric);
+}
+.chapter-front .conscience p:nth-of-type(2) > strong {color: #832d1b;}
+.honor-lineage svg {display: block; margin: .25em auto .7em; width: 4em; height: auto;}
+.chapter-front .prose .public-honor {text-align: start; font-size: 1em; padding-block: 1.6em;}
+.chapter-front .shay-topics {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.15em;
+    padding: .8em 0 0;
+    text-align: center;
+    color: var(--rubric);
+    font: 700 1em/1.5 var(--font-heading);
+}
+.shay-topics li {
+    position: relative;
+    padding: 1.25em .3em .2em;
+    border-top: 1px solid #b38b4e;
+    text-wrap: balance;
+}
+.shay-topics li::before {
+    content: "";
+    position: absolute;
+    top: -.56em;
+    left: calc(50% - .45em);
+    width: .9em;
+    height: 1.2em;
+    border-radius: 0 0 50% 50%;
+    background: var(--binding);
+    border: 2px solid var(--gilt);
+    box-shadow: 0 0 0 .3em var(--bg-parchment);
+}
+.shay-topics li:nth-child(2)::before {background: #803029;}
+.chapter-front .comrades span {
+    display: block;
+    margin: 1.5em 0 .65em;
+    color: var(--rubric);
+    font: italic 1.16em/1.6 var(--font-heading);
+    text-indent: 0;
+}
+.chapter-front .street-respect ul {padding-left: 1.25em;}
+.street-respect li {padding-left: .25em;}
+.street-respect li::marker {color: var(--gilt);}
+@container discourse (width < 35rem) {
+    .chapter-front .prose .conscience, .chapter-front .honor-lineage, .chapter-front .shay-topics {display: block;}
+    .chapter-front .conscience > p:first-of-type {border-bottom: 0; margin-bottom: 0;}
+    .honor-lineage svg {float: left; margin: 0 .6em .3em 0; width: 3em;}
+    .chapter-front .shay-topics li {margin: 0 0 1em; padding: .8em 0 .4em;}
+}
+
+/* The Women. The two aspects of the sign, Bakhtin's links, and Roland's horn. */
+.chapter-front .prose .first-question {font-size: clamp(1.45rem, 4.5cqi, 2rem); color: var(--rubric);}
+.chapter-front .theorist > strong > svg {font-size: 1.125rem;}
+.chapter-front .prose .theorist {display: flow-root; border-bottom: 0; margin-block: 1.35em; padding-bottom: .5em;}
+.chapter-front .prose .theorist + .theorist {background: linear-gradient(135deg, #e9f1eb, transparent);}
+.chapter-front .prose .theorist + .theorist > strong {color: #23554b;}
+.chapter-front .theorist ul {
+    list-style: none;
+    clear: both;
+    display: flex;
+    flex-wrap: wrap;
+    margin: 1em 0;
+    padding: 0;
+    text-align: center;
+    font: italic 1.05em/1.6 var(--font-heading);
+    color: var(--rubric);
+    border-block: 1px solid var(--hair);
+}
+.chapter-front .theorist li {flex: 1 1 13em; padding: .7em .5em; margin: 0;}
+.theorist li:last-child {color: #1d5946; background: #ede9d966;}
+.chapter-front .quixote-echo {
+    display: flow-root;
+    padding: 1.25em 0;
+    margin: 1.6em 0;
+    border-block: 1px solid var(--hair);
+}
+.quixote-echo p em {color: var(--rubric);}
+.chapter-front .quixote-echo p:last-child {color: #254738; font: 1em/1.72 var(--font-heading);}
+
+@media print, (forced-colors: active) {
+    .lesson.chapter-front > .page-header, .lesson.chapter-front .drop-cap {
+        background: none;
+        border: 0;
+        outline: none;
+        box-shadow: none;
+        display: block;
+    }
+    .lesson.chapter-front > .page-header h2, .lesson.chapter-front > .page-header h2 span,
+    .lesson.chapter-front .drop-cap {
+        color: CanvasText;
+        margin: 0;
+        text-shadow: none;
+        min-height: 0;
+    }
+    .lesson.chapter-front .drop-cap {min-width: 0; margin-right: .15em;}
+    .lesson.chapter-front > .page-header h2::before, .lesson.chapter-front .chapter-window,
+    .lesson.chapter-front > .page-header::before, .lesson.chapter-front > .page-header::after {display: none;}
+    .lesson.chapter-leaflet > .page-header h2 {padding-left: 0; background: none;}
+}
+
+/* On narrow pages the two destination links already stack. Give each a full row. */
+@media (max-width: 768px) {
+    .lesson[data-book] .page-nav .nav-btn {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* Reproduce the existing plates at their original proportions. */
+.chapter-leaflet :is(figure, p) > img[src*="assets/media/"] {
+    box-shadow: 0 0 0 3px var(--bg-parchment), 0 0 0 4px #bda06a, 0 .5rem 1rem #3616071a;
+    margin-block: .3rem;
+    vertical-align: middle;
+}
+.chapter-leaflet p:has(> img[src*="assets/media/"]) {margin-bottom: .7rem;}
+.chapter-leaflet .prose .caption, .chapter-leaflet figcaption {
+    font: italic .9rem/1.6 var(--font-heading);
+    color: #5f4936;
+    text-wrap: balance;
+    margin-inline: auto;
+    max-width: 62ch;
+}
+.chapter-leaflet .gita-plates {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr));
+    align-items: center;
+    gap: 1.75rem;
+    max-width: 75ch;
+    margin: 2.2rem auto 2.4rem 0;
+}
+.gita-plates figure {margin: 0; break-inside: avoid;}
+.gita-plates figure img {max-height: 20rem;}
+
+@media (min-width: 769px) and (max-width: 1060px) {
+    .lesson[data-book] .page-nav .nav-btn {padding-inline: .75rem; overflow-wrap: anywhere;}
+}\n
