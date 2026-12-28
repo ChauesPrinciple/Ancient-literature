@@ -1,0 +1,76 @@
+/* The glossary activity uses the textbook's type, palette and navigation. */
+#main-content.gl-page {max-width:1030px;padding:clamp(1rem,4vw,3.5rem) clamp(1rem,5vw,4rem)}
+#gl-work {--green:#256454;--paper:#fffefa;line-height:1.6;overflow-wrap:anywhere;font:1.06rem/1.6 var(--font-body)}
+#gl-work [hidden]{display:none}
+#gl-work * {box-sizing:border-box}
+#gl-work a {color:var(--accent-red);text-decoration:underline;text-underline-offset:3px}
+#gl-work :focus-visible {outline:3px solid #286783;outline-offset:4px}
+#gl-work :is(h2,h3,h4,legend){text-align:left;line-height:1.35;letter-spacing:normal;text-wrap:pretty;font-family:var(--font-heading);margin:0 0 .75rem;color:var(--text-primary);border:0;padding:0;text-transform:none}
+#gl-work h2 {font-size:clamp(1.55rem,3vw,2.25rem);scroll-margin-top:5rem;color:var(--accent-red)}
+#gl-work h3 {font-size:clamp(1.2rem,2vw,1.48rem)}
+#gl-work h4 {font-size:1.05rem;margin-top:1.6rem}
+#gl-work p {margin:0 0 .95rem;text-indent:0;text-align:left;line-height:1.62}
+#gl-work .gl-fine,#gl-work .gl-colophon,#gl-saved,#gl-msg {font-size:.95rem;color:var(--text-secondary)}
+#gl-work .gl-lede {font:1.04rem/1.8 var(--font-heading);margin:0 0 1.75rem;max-width:64ch}
+#gl-work .gl-overline {font-size:.8rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#705327;margin:0 0 .45rem}
+#gl-work .gl-crumbs,#gl-work .gl-row {display:flex;flex-wrap:wrap;align-items:center;gap:.65rem 1rem}
+#gl-work .gl-crumbs {font-size:.96rem;padding-bottom:1rem;margin:0 0 2rem;border-bottom:1px solid var(--border-color)}
+#gl-work .gl-row {margin:.8rem 0}
+#gl-work .gl-next {justify-content:space-between;margin-top:2rem}
+#gl-work :is(button,.gl-action) {display:inline-flex;align-items:center;justify-content:center;min-height:44px;font:700 1rem/1.45 var(--font-body);border-radius:4px;padding:.62rem 1rem;text-decoration:none;border:1px solid var(--accent-red);background:transparent;color:var(--accent-red);cursor:pointer}
+#gl-work .gl-action.gl-primary,#gl-work button.gl-primary {color:white;background:var(--accent-red)}
+#gl-work :is(button,.gl-action):hover {color:white;background:var(--accent-red-hover)}
+#gl-work button.gl-link {font-weight:400;text-decoration:underline;text-underline-offset:3px;padding:.45rem 0;text-align:left;border:0;color:var(--accent-red);background:transparent}
+.gl-chapter,.gl-result {display:grid;grid-template-columns:1.38fr 1fr;align-items:center;gap:1.2rem;border-top:1px solid var(--border-color);padding:1.6rem 0}
+#gl-work .gl-chapter .gl-row {margin-bottom:0;gap:.6rem}
+#gl-work .gl-chart {width:100%;margin:0;font-size:.95rem;font-variant-numeric:tabular-nums}
+#gl-work .gl-bar {display:grid;grid-template-columns:3.3rem minmax(30px,1fr) 4.1rem;align-items:center;gap:.4rem;line-height:2}
+.gl-bar strong {text-align:right}
+.gl-track {height:13px;border-radius:2px;overflow:hidden;background:#e6e0d6;position:relative}
+.gl-track i {display:block;height:100%;background:#855d31}
+.gl-track::after {position:absolute;content:"";inset:0;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(20% - 2px),var(--bg-parchment) calc(20% - 2px),var(--bg-parchment) 20%)}
+.gl-bar.after i {background:var(--green)}
+#gl-work .gl-delta {text-align:right;font-size:.94rem;font-weight:700;margin:.35rem 0 0;color:var(--green)}
+.gl-question,.gl-send {background:var(--paper);border:1px solid var(--border-color);border-top:3px solid var(--accent-red);padding:clamp(.85rem,2.4vw,1.75rem);margin:1.45rem 0 2rem}
+#gl-work .gl-meter {display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 1.3rem;font-weight:700;color:var(--accent-red);font-size:.95rem}
+#gl-work progress {height:10px;width:30%;accent-color:var(--accent-red)}
+#gl-work fieldset {margin:0;padding:0;min-inline-size:0;border:none}
+#gl-work legend {max-width:100%;display:block;white-space:normal;font:1.1rem/1.68 var(--font-heading);scroll-margin-top:7rem}
+.gl-choice {display:flex;align-items:baseline;gap:.8rem;min-height:48px;line-height:1.48;margin:.65rem 0;padding:.8rem 1rem;cursor:pointer;border:1px solid var(--border-color);border-radius:4px}
+.gl-choice:has(:checked),.gl-choice:hover {background:#f8eee5;border-color:var(--accent-red)}
+#gl-work [type=radio]{flex:none;width:1.1rem;height:1.1rem;margin:0;accent-color:var(--accent-red);align-self:flex-start;position:relative;top:.2rem}
+#gl-work details {border-block:1px solid var(--border-color);padding:.9rem 0}
+#gl-work summary {cursor:pointer;font-weight:700;color:var(--accent-red);line-height:1.55}
+#gl-work details[open] summary {margin-bottom:1rem}
+.gl-review section+section {border-top:1px solid var(--border-color)}
+#gl-work .gl-notes {margin:2.3rem 0}
+#gl-work blockquote {margin:1.1rem 0;padding:.75rem 1.1rem;border-left:3px solid #92764a;background:var(--bg-sidebar);white-space:pre-wrap}
+.gl-field {margin:1.2rem 0}
+#gl-work :is(.gl-field,#gl-code-form) label {display:block;font-weight:700;margin-bottom:.35rem}
+#gl-work :is([type=text],select,textarea) {padding:.62rem .75rem;font:1rem/1.5 var(--font-body);color:var(--text-primary);background:var(--paper);border:1px solid #887f72;border-radius:4px;width:100%;max-width:100%;min-width:0}
+#gl-work textarea {resize:vertical;display:block}
+#gl-work #gl-new-code {max-width:15rem}
+#gl-work #gl-code {font-family:monospace;letter-spacing:.07em}
+#gl-storage:not(:empty) {border-left:3px solid var(--accent-red);padding:.5rem 1rem;background:var(--bg-sidebar);margin:1rem 0}
+#gl-work #gl-tools {margin:2rem 0 1rem}
+#gl-work iframe {display:block;width:100%;border:0;height:clamp(550px,82vh,1050px);background:#fff}
+@media(max-width:1090px) {
+  #gl-work .gl-chapter,#gl-work .gl-result {grid-template-columns:minmax(0,1fr);gap:1rem}
+  #gl-work .gl-chart {max-width:30rem}
+}
+@media(max-width:500px) {
+  #gl-work .gl-crumbs {gap:.4rem .9rem;margin-bottom:1.35rem}
+  #gl-work .gl-choice {padding:.7rem;gap:.6rem}
+  #gl-work .gl-action {font-size:.95rem;padding:.55rem .7rem}
+  #gl-work .gl-send {padding:.9rem 0;background:transparent;border-inline:0}
+  #gl-work legend {font-size:1.01rem}
+}
+@media print {
+ .sidebar,#gl-work .gl-crumbs,#gl-work .gl-row,#gl-work button,#gl-tools,.gl-send,.gl-colophon,.site-footer {display:none}
+ #gl-work .gl-chart {print-color-adjust:exact}
+ #gl-work .gl-field {break-inside:avoid}
+}
+.gl-targets {height:0;scroll-margin-top:5rem}
+.gl-targets span {display:block;height:0;scroll-margin-top:5rem}
+#gl-work .gl-question .gl-row {margin-bottom:0}
+#gl-work .gl-question legend:focus,#gl-work h2:focus {outline-offset:6px}

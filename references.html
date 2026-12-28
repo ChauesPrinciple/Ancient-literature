@@ -47,6 +47,13 @@
             <nav aria-label="Course">
                 <a href="index.html" class="home-link">← Course Home</a>
 
+                <div class="current-module">
+                    <p class="nav-label">Assignments</p>
+                </div>
+                <div class="module-nav">
+                    <a href="classwork/bibliography.html">MLA 9 Bibliography</a>
+                </div>
+
                 <div class="current-module nav-resources">
                     <p class="nav-label">Resources</p>
                 </div>
@@ -65,12 +72,16 @@
 
             <article class="prose">
                 <p>The following texts, videos, and scholarly works are referenced throughout this course.</p>
+                <p class="biblio-link"><a href="classwork/bibliography.html">MLA 9 Bibliography of Sources Cited</a></p>
 
                 <h3>Primary Texts</h3>
 
                 <div class="citation">
                     <p class="hanging-indent">Alighieri, Dante. <em>The Divine Comedy: Inferno</em>. Translated by Henry
                         Wadsworth Longfellow, 1867. <em>Project Gutenberg</em>.</p>
+                </div>
+                <div class="citation" id="inferno-mandelbaum">
+                    <p class="hanging-indent">Alighieri, Dante. <em>Inferno</em>. Translated by Allen Mandelbaum, Bantam Books, 1982.</p>
                 </div>
                 <div class="citation">
                     <p class="hanging-indent">Anonymous. <em>Beowulf</em>. Translated by Lesslie Hall, D.C. Heath &
@@ -80,12 +91,10 @@
                     <p class="hanging-indent">Anonymous. <em>Beowulf: A New Verse Translation</em>. Translated by Seamus Heaney, Farrar, Straus and Giroux, 2000.</p>
                 </div>
                 <div class="citation">
-                    <p class="hanging-indent">Anonymous. <em>The Epic of Gilgamesh</em>. Translated by William
-                        Muss-Arnolt, University of Pennsylvania Press, 1901.</p>
+                    <p class="hanging-indent">“The Epic of Gilgamesh.” Translated by R. Campbell Thompson and William Muss-Arnolt, edited by Laura J. Getty. <em>World Literature I: Beginnings to 1650</em>, edited by Laura Getty et al., pt. 1, U of North Georgia P, 2015. <em>GALILEO Open Learning Materials</em>, <a href="https://oer.galileo.usg.edu/english-textbooks/6/">oer.galileo.usg.edu/english-textbooks/6/</a>.</p>
                 </div>
                 <div class="citation">
-                    <p class="hanging-indent">Anonymous. <em>The One Thousand and One Nights</em>. Various Translations.
-                    </p>
+                    <p class="hanging-indent"><em>One Thousand and One Nights</em>. See the translations by <a href="classwork/bibliography.html#burton">Richard F. Burton</a> and <a href="classwork/bibliography.html#lane">Edward William Lane</a>.</p>
                 </div>
                 <div class="citation">
                     <p class="hanging-indent">Anonymous. <em>The Popol Vuh</em>. Translated by Lewis Spence, David Nutt,
@@ -96,7 +105,7 @@
                         Moncrieff, Chapman & Hall, 1919. <em>Project Gutenberg</em>.</p>
                 </div>
                 <div class="citation">
-                    <p class="hanging-indent">Burton, Richard F., translator. <em>The Book of the Thousand Nights and a Night</em>. Kama Shastra Society, 1885-88.</p>
+                    <p class="hanging-indent"><em>The Book of the Thousand Nights and a Night</em>. Translated by Richard F. Burton, Kamashastra Society, 1885. 10 vols.</p>
                 </div>
                 <div class="citation">
                     <p class="hanging-indent">Cervantes, Miguel de. <em>Don Quixote</em>. Translated by John Ormsby,
@@ -131,11 +140,13 @@
                     <p class="hanging-indent">Saxo Grammaticus. <em>The History of the Danes</em>. Translated by Peter Fisher, edited by Hilda Ellis Davidson, vol. 1, D. S. Brewer, 1979.</p>
                 </div>
                 <div class="citation">
-                    <p class="hanging-indent">Shakespeare, William. <em>Hamlet</em>. The First Folio, 1623.</p>
+                    <p class="hanging-indent">Shakespeare, William. <em>The Tragedy of Hamlet, Prince of Denmark</em>. <em>Open Source Shakespeare</em>, George Mason University, <a href="https://www.opensourceshakespeare.org/views/plays/play_view.php?Scope=entire&amp;WorkID=hamlet">www.opensourceshakespeare.org/views/plays/play_view.php?Scope=entire&amp;WorkID=hamlet</a>.</p>
                 </div>
                 <div class="citation">
-                    <p class="hanging-indent"><em>The Bhagavad Gita</em>. Translated by Edwin Arnold, 1885. <em>Project
-                            Gutenberg</em>.</p>
+                    <p class="hanging-indent"><em>The Song Celestial; or, Bhagavad-Gita</em>. Translated by Edwin Arnold, Truslove, Hanson &amp; Comba, 1900. <em>Project Gutenberg</em>, 1 Nov. 2000, <a href="https://www.gutenberg.org/ebooks/2388">www.gutenberg.org/ebooks/2388</a>.</p>
+                </div>
+                <div class="citation" id="gita-easwaran">
+                    <p class="hanging-indent"><em>The Bhagavad Gita</em>. Introduced and translated by Eknath Easwaran, chapter introductions by Diane Morrison, 2nd ed., Nilgiri Press, 2007.</p>
                 </div>
 
                 <hr>
@@ -184,7 +195,7 @@
                     <p class="hanging-indent">Chance, Jane. <em>Woman as Hero in Old English Literature</em>. Syracuse UP, 1986.</p>
                 </div>
                 <div class="citation">
-                    <p class="hanging-indent">Clinton-Lisell, Virginia. "Social Annotation: Student Perceptions and Grades." <em>Research in Learning Technology</em>, 2023.</p>
+                    <p class="hanging-indent">Clinton-Lisell, Virginia. “<a href="https://doi.org/10.25304/rlt.v31.3050">Social annotation: what are students’ perceptions and how does social annotation relate to grades?</a>” <em>Research in Learning Technology</em>, vol. 31, 2023, article 3050.</p>
                 </div>
                 <div class="citation">
                     <p class="hanging-indent">Enright, Michael J. &ldquo;Lady with a Mead-Cup: Ritual, Group Cohesion and Hierarchy in the Germanic Warband.&rdquo; <em>Fr&uuml;hmittelalterliche Studien</em>, vol. 22, 1988, pp. 170-203.</p>
@@ -279,120 +290,94 @@
                 <h3>Video Resources</h3>
 
                 <div class="citation">
-                    <p class="hanging-indent">Abu Sarah, Christiane-Marie. "How Do Daily Habits Lead to Political Violence?" <em>YouTube</em>, uploaded by TED, www.youtube.com/watch?v=B1fkNcmDrlM.</p>
+                    <p class="hanging-indent">Abu Sarah, Christiane-Marie. “How Do Daily Habits Lead to Political Violence?” <em>YouTube</em>, uploaded by TED, 18 Sept. 2020, <a href="https://www.youtube.com/watch?v=B1fkNcmDrlM">www.youtube.com/watch?v=B1fkNcmDrlM</a>.</p>
                 </div>
                 <div class="citation">
-                    <p class="hanging-indent">Adichie, Chimamanda Ngozi. "The Danger of a Single Story."
-                        <em>YouTube</em>, uploaded by TED,
-                        7 Oct. 2009, www.youtube.com/watch?v=D9Ihs241zeg.
-                    </p>
+                    <p class="hanging-indent">Adichie, Chimamanda Ngozi. “The Danger of a Single Story.” <em>YouTube</em>, uploaded by TED, 7 Oct. 2009, <a href="https://www.youtube.com/watch?v=D9Ihs241zeg">www.youtube.com/watch?v=D9Ihs241zeg</a>.</p>
                 </div>
                 <div class="citation">
-                    <p class="hanging-indent">Anderson, Chantelle. "Saving Yourself the Cost of Insecurity."
-                        <em>YouTube</em>, uploaded by TEDx Talks, 19 Dec. 2017, www.youtube.com/watch?v=P-Y3o96_hP4.
-                    </p>
+                    <p class="hanging-indent">Anderson, Chantelle. “Saving Yourself the Cost of Insecurity.” <em>YouTube</em>, uploaded by TEDx Talks, 19 Dec. 2017, <a href="https://www.youtube.com/watch?v=ts9GazDNkuY">www.youtube.com/watch?v=ts9GazDNkuY</a>.</p>
                 </div>
                 <div class="citation">
-                    <p class="hanging-indent">"Beowulf - Thug Notes Summary and Analysis." <em>YouTube</em>, uploaded by
-                        Wisecrack, 1 Oct. 2013, www.youtube.com/watch?v=_qs6-W0PqKg.</p>
+                    <p class="hanging-indent">“Beowulf – Thug Notes Summary and Analysis.” <em>YouTube</em>, uploaded by Wisecrack, 24 Sept. 2013, <a href="https://www.youtube.com/watch?v=Xh8akuq-MDI">www.youtube.com/watch?v=Xh8akuq-MDI</a>.</p>
                 </div>
                 <div class="citation">
-                    <p class="hanging-indent">"Classics Summarized: Beowulf." <em>YouTube</em>, uploaded by Overly
-                        Sarcastic Productions, 27 Nov. 2013, www.youtube.com/watch?v=DcqMp_D5pdE.</p>
+                    <p class="hanging-indent">“Classics Summarized: Beowulf.” <em>YouTube</em>, uploaded by Overly Sarcastic Productions, 28 Aug. 2015, <a href="https://www.youtube.com/watch?v=DcqMp_D5pdE">www.youtube.com/watch?v=DcqMp_D5pdE</a>.</p>
                 </div>
                 <div class="citation">
-                    <p class="hanging-indent">"Crash Course Literature: Don Quixote." <em>YouTube</em>, uploaded by
-                        CrashCourse, www.youtube.com/watch?v=jdVLAG_ptQM.</p>
+                    <p class="hanging-indent">“Crash Course Navigating Digital Information Preview.” <em>YouTube</em>, uploaded by CrashCourse, 18 Dec. 2018, <a href="https://www.youtube.com/watch?v=L4aNmdL3Hr0">www.youtube.com/watch?v=L4aNmdL3Hr0</a>.</p>
                 </div>
                 <div class="citation">
-                    <p class="hanging-indent">"Crash Course Literature: The Odyssey." <em>YouTube</em>, uploaded by
-                        CrashCourse, www.youtube.com/watch?v=MSYw502dJNY.</p>
+                    <p class="hanging-indent">“The Crusades – Pilgrimage or Holy War?: Crash Course World History #15.” <em>YouTube</em>, uploaded by CrashCourse, 3 May 2012, <a href="https://www.youtube.com/watch?v=X0zudTQelzI">www.youtube.com/watch?v=X0zudTQelzI</a>.</p>
                 </div>
                 <div class="citation">
-                    <p class="hanging-indent">"Crash Course World History: The Crusades." <em>YouTube</em>, uploaded by
-                        CrashCourse, www.youtube.com/watch?v=X0zudTQelzI.</p>
+                    <p class="hanging-indent">“Dante's Inferno – Thug Notes Summary and Analysis.” <em>YouTube</em>, uploaded by Wisecrack, 26 Nov. 2013, <a href="https://www.youtube.com/watch?v=4LYC7Huhp7Q">www.youtube.com/watch?v=4LYC7Huhp7Q</a>.</p>
                 </div>
                 <div class="citation">
-                    <p class="hanging-indent">"Crash Course World History: The Dark Ages." <em>YouTube</em>, uploaded by
-                        CrashCourse, www.youtube.com/watch?v=rNCw2MOfnLQ.</p>
+                    <p class="hanging-indent">“Don Quixote – Thug Notes Summary &amp; Analysis.” <em>YouTube</em>, uploaded by Wisecrack, 29 Sept. 2015, <a href="https://www.youtube.com/watch?v=PVkzxDJo9-Y">www.youtube.com/watch?v=PVkzxDJo9-Y</a>.</p>
                 </div>
                 <div class="citation">
-                    <p class="hanging-indent">"Dante's Inferno - Thug Notes Summary and Analysis." <em>YouTube</em>,
-                        uploaded by Wisecrack, 26 Nov. 2013, www.youtube.com/watch?v=4LYC7Huhp7Q.</p>
+                    <p class="hanging-indent">“Edward Said on Orientalism.” <em>YouTube</em>, uploaded by Palestine Diary, 28 Oct. 2012, <a href="https://www.youtube.com/watch?v=fVC8EYd_Z_g">www.youtube.com/watch?v=fVC8EYd_Z_g</a>.</p>
                 </div>
                 <div class="citation">
-                    <p class="hanging-indent">"Edward Said On Orientalism." <em>YouTube</em>, uploaded by Sut Jhally,
-                        www.youtube.com/watch?v=fVC8EYd_Z_g.</p>
+                    <p class="hanging-indent">“The Epic of Gilgamesh: Crash Course World Mythology #26.” <em>YouTube</em>, uploaded by CrashCourse, 8 Sept. 2017, <a href="https://www.youtube.com/watch?v=sWppk7-Mti4">www.youtube.com/watch?v=sWppk7-Mti4</a>.</p>
                 </div>
                 <div class="citation">
-                    <p class="hanging-indent">"Epic of Gilgamesh - Thug Notes Summary & Analysis." <em>YouTube</em>,
-                        uploaded by Wisecrack, www.youtube.com/watch?v=sWppk7-Mti4.</p>
+                    <p class="hanging-indent">“Ghosts, Murder, and More Murder – Hamlet Part 1: Crash Course Literature 203.” <em>YouTube</em>, uploaded by CrashCourse, 13 Mar. 2014, <a href="https://www.youtube.com/watch?v=My14mZa-eq8">www.youtube.com/watch?v=My14mZa-eq8</a>.</p>
                 </div>
                 <div class="citation">
-                    <p class="hanging-indent">"Ghosts, Murder, and More Murder - Hamlet Part I: Crash Course Literature
-                        203." <em>YouTube</em>, uploaded by CrashCourse, www.youtube.com/watch?v=My14mZa-eq8.</p>
+                    <p class="hanging-indent">Horsburgh, Shane. “Redefining Masculinity.” <em>YouTube</em>, uploaded by TEDx Talks, 28 Oct. 2014, <a href="https://www.youtube.com/watch?v=4SK0XQN6_do">www.youtube.com/watch?v=4SK0XQN6_do</a>.</p>
                 </div>
                 <div class="citation">
-                    <p class="hanging-indent">"Hamlet Part 2: Crash Course Literature 204." <em>YouTube</em>, uploaded
-                        by CrashCourse, www.youtube.com/watch?v=nDCohlKUufs.</p>
+                    <p class="hanging-indent">“How and Why We Read: Crash Course English Literature #1.” <em>YouTube</em>, uploaded by CrashCourse, 15 Nov. 2012, <a href="https://www.youtube.com/watch?v=MSYw502dJNY">www.youtube.com/watch?v=MSYw502dJNY</a>.</p>
                 </div>
                 <div class="citation">
-                    <p class="hanging-indent">Horsburgh, Shane. "Redefining Masculinity." <em>YouTube</em>, uploaded by TEDx Talks, www.youtube.com/watch?v=4SK0XQN6_do.</p>
+                    <p class="hanging-indent">“Medieval Europe: Crash Course European History #1.” <em>YouTube</em>, uploaded by CrashCourse, 12 Apr. 2019, <a href="https://www.youtube.com/watch?v=rNCw2MOfnLQ">www.youtube.com/watch?v=rNCw2MOfnLQ</a>.</p>
                 </div>
                 <div class="citation">
-                    <p class="hanging-indent">"Mwindo Epic: Crash Course World Mythology #29." <em>YouTube</em>,
-                        uploaded by CrashCourse, www.youtube.com/watch?v=Kcfww2-y2K8.</p>
+                    <p class="hanging-indent">“The Mwindo Epic: Crash Course World Mythology #29.” <em>YouTube</em>, uploaded by CrashCourse, 7 Oct. 2017, <a href="https://www.youtube.com/watch?v=Kcfww2-y2K8">www.youtube.com/watch?v=Kcfww2-y2K8</a>.</p>
                 </div>
                 <div class="citation">
-                    <p class="hanging-indent">"Mythology and the Popol Vuh: Crash Course World Mythology #2."
-                        <em>YouTube</em>, uploaded by CrashCourse, www.youtube.com/watch?v=HeX6CX5LEj0.
-                    </p>
+                    <p class="hanging-indent">“Noah's Ark and Floods in the Ancient Near East: Crash Course World Mythology #16.” <em>YouTube</em>, uploaded by CrashCourse, 16 June 2017, <a href="https://www.youtube.com/watch?v=VA3j5_vKQfc">www.youtube.com/watch?v=VA3j5_vKQfc</a>.</p>
                 </div>
                 <div class="citation">
-                    <p class="hanging-indent">"Navigating Digital Information." <em>YouTube</em>, uploaded by
-                        CrashCourse, www.youtube.com/watch?v=L4aNmdL3Hr0.</p>
+                    <p class="hanging-indent">“Ophelia, Gertrude, and Regicide – Hamlet Part 2: Crash Course Literature 204.” <em>YouTube</em>, uploaded by CrashCourse, 20 Mar. 2014, <a href="https://www.youtube.com/watch?v=nDCohlKUufs">www.youtube.com/watch?v=nDCohlKUufs</a>.</p>
                 </div>
                 <div class="citation">
-                    <p class="hanging-indent">&ldquo;Perfect Game.&rdquo; <em>Attack on Titan</em>, season 3, episode 16, Wit Studio, 2019.</p>
+                    <p class="hanging-indent">“Perfect Game.” <em>Attack on Titan</em>, season 3, episode 16, Wit Studio, 2019.</p>
                 </div>
                 <div class="citation">
-                    <p class="hanging-indent">"Psychoanalysis &amp; Freudian Personality Structure; Id, Ego, &amp; Superego (Intro Psych Tutorial #129)." <em>YouTube</em>, uploaded by PsychExamReview, www.youtube.com/watch?v=tRDUlxc6VDw.</p>
+                    <p class="hanging-indent">“Psychoanalysis &amp; Freudian Personality Structure; Id, Ego, &amp; Superego (Intro Psych Tutorial #129).” <em>YouTube</em>, uploaded by PsychExamReview, 11 July 2017, <a href="https://www.youtube.com/watch?v=tRDUlxc6VDw">www.youtube.com/watch?v=tRDUlxc6VDw</a>.</p>
                 </div>
                 <div class="citation">
-                    <p class="hanging-indent">Sinek, Simon. "Simon Sinek on Why to Live a More Generous and Sincere Life." <em>YouTube</em>, uploaded by Capture Your Flag, www.youtube.com/watch?v=xFEfo8w7Qwg.</p>
+                    <p class="hanging-indent">“The Risks of Overpopulation.” <em>YouTube</em>, uploaded by SciShow, 11 Mar. 2012, <a href="https://www.youtube.com/watch?v=dD-yN2G5BY0">www.youtube.com/watch?v=dD-yN2G5BY0</a>.</p>
                 </div>
                 <div class="citation">
-                    <p class="hanging-indent">"The Epic of Gilgamesh: Crash Course World Mythology #26."
-                        <em>YouTube</em>, uploaded by CrashCourse, www.youtube.com/watch?v=2p5AdCUBCPI.
-                    </p>
+                    <p class="hanging-indent">Sinek, Simon. “Simon Sinek on Why to Live a More Generous and Sincere Life.” <em>YouTube</em>, uploaded by Capture Your Flag, 9 Jan. 2014, <a href="https://www.youtube.com/watch?v=xFEfo8w7Qwg">www.youtube.com/watch?v=xFEfo8w7Qwg</a>.</p>
                 </div>
                 <div class="citation">
-                    <p class="hanging-indent">"Social Interaction & Performance: Crash Course Sociology #15."
-                        <em>YouTube</em>, uploaded by CrashCourse, 18 June 2017, www.youtube.com/watch?v=UUukBV82P9A.
-                    </p>
+                    <p class="hanging-indent">“Social Interaction &amp; Performance: Crash Course Sociology #15.” <em>YouTube</em>, uploaded by CrashCourse, 26 June 2017, <a href="https://www.youtube.com/watch?v=UUukBV82P9A">www.youtube.com/watch?v=UUukBV82P9A</a>.</p>
                 </div>
                 <div class="citation">
-                    <p class="hanging-indent">"The Great Flood: Crash Course World Mythology #18." <em>YouTube</em>,
-                        uploaded by CrashCourse, www.youtube.com/watch?v=VA3j5_vKQfc.</p>
+                    <p class="hanging-indent">“Troy Story: The Odyssey (2/2).” <em>YouTube</em>, uploaded by OpenLearn from The Open University, 4 Aug. 2017, <a href="https://www.youtube.com/watch?v=BBGO0T-JE8A">www.youtube.com/watch?v=BBGO0T-JE8A</a>.</p>
                 </div>
                 <div class="citation">
-                    <p class="hanging-indent">"The Science of Overpopulation." <em>YouTube</em>, uploaded by SciShow,
-                        www.youtube.com/watch?v=dD-yN2G5BY0.</p>
+                    <p class="hanging-indent">“War and Civilization: Crash Course World History 205.” <em>YouTube</em>, uploaded by CrashCourse, 9 Aug. 2014, <a href="https://www.youtube.com/watch?v=jdVLAG_ptQM">www.youtube.com/watch?v=jdVLAG_ptQM</a>.</p>
                 </div>
                 <div class="citation">
-                    <p class="hanging-indent">"The Uses of Envy." <em>YouTube</em>, uploaded by The School of Life, 2
-                        Mar. 2016, www.youtube.com/watch?v=Oqp8gvkD9gg.</p>
+                    <p class="hanging-indent">“War &amp; Human Nature: Crash Course World History 204.” <em>YouTube</em>, uploaded by CrashCourse, 31 July 2014, <a href="https://www.youtube.com/watch?v=2NIgqS47m5k">www.youtube.com/watch?v=2NIgqS47m5k</a>.</p>
                 </div>
                 <div class="citation">
-                    <p class="hanging-indent">"War & Human Nature: Crash Course World History 205." <em>YouTube</em>,
-                        uploaded by CrashCourse, www.youtube.com/watch?v=2NIgqS47m5k.</p>
+                    <p class="hanging-indent">“What Happened Before History? Human Origins.” <em>YouTube</em>, uploaded by Kurzgesagt – In a Nutshell, 23 June 2016, <a href="https://www.youtube.com/watch?v=dGiQaabX3_o">www.youtube.com/watch?v=dGiQaabX3_o</a>.</p>
                 </div>
                 <div class="citation">
-                    <p class="hanging-indent">"What Happened Before History? Human Origins." <em>YouTube</em>, uploaded
-                        by Kurzgesagt – In a Nutshell, www.youtube.com/watch?v=dGiQaabX3_o.</p>
+                    <p class="hanging-indent">“What Is Myth? Crash Course World Mythology #1.” <em>YouTube</em>, uploaded by CrashCourse, 24 Feb. 2017, <a href="https://www.youtube.com/watch?v=HeX6CX5LEj0">www.youtube.com/watch?v=HeX6CX5LEj0</a>.</p>
                 </div>
                 <div class="citation">
-                    <p class="hanging-indent">"What Quality Do the Most Successful People Share? True Grit." <em>YouTube</em>, uploaded by PBS NewsHour, www.youtube.com/watch?v=hXwznUSwqyM.</p>
+                    <p class="hanging-indent">“What Is the Psychology of Envy? [Interview].” <em>YouTube</em>, uploaded by Psych2Go, 9 Dec. 2017, <a href="https://www.youtube.com/watch?v=Oqp8gvkD9gg">www.youtube.com/watch?v=Oqp8gvkD9gg</a>.</p>
+                </div>
+                <div class="citation">
+                    <p class="hanging-indent">“What Quality Do the Most Successful People Share? True Grit.” <em>YouTube</em>, uploaded by PBS NewsHour, 12 May 2016, <a href="https://www.youtube.com/watch?v=hXwznUSwqyM">www.youtube.com/watch?v=hXwznUSwqyM</a>.</p>
                 </div>
 
                 <hr>

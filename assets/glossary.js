@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', function () {
         "Aristeia": "‘aristeia’ comes from the Greek adjective, ‘aristos,’ meaning ‘best.’ Similarly, ‘aristeuo’ means ‘to be the best.’ Following this etymology, ‘aristeia’ would mean ‘the moment of being the best,’ or ‘moment of glory.’",
         "Canto": "A major division of an epic or other long narrative poem. An Italian term, derived from the Latin cantus (“song”), it probably originally indicated a portion of a poem that could be sung or chanted by a minstrel at one sitting.",
         "Catharsis": "meaning “cleansing” in Greek, refers to a literary theory first developed by the philosopher Aristotle, who believed that cleansing our emotions was the purpose of a good story, especially a tragedy. Catharsis applies to any form of art or media that makes us feel strong negative emotions, but that we are nonetheless drawn to – we may seek out art that creates these emotions because the experience purges the emotions from our system. We can feel something intense, then walk out of the theater feeling better afterwards. Catharsis is roughly synonymous with the idea of “blowing off steam.”",
+        "Chevalier": "A knight. The French word recalls the knight’s role as a warrior on horseback.",
         "Chivalric": "or the chivalric code, is a code of conduct associated with the medieval institution of knighthood. Chivalry arose from an idealized German custom. It developed first in the north of France among horse soldiers who served in Charlemagne’s heavy cavalry. It was originally conceived of as an aristocratic warrior code (the term derives from the French term chevalerie, meaning horse soldiery) involving gallantry, individual training, and service to others.",
         "Climax": "the highest point of tension or drama in a narrative’s plot. Often, climax is also when the main problem of the story is faced and solved by the main character or protagonist.",
         "Comitatus": "a relationship that benefited both noblemen and freemen. According to the comitatus relationship, noblemen provided the freemen with land in exchange for protection and loyalty. For freemen, it was an opportunity to rise in social status while the nobility gained protection and loyalty. Eventually, the freemen became known as thanes. The thane must agree to defend the king or nobleman to his death if necessary. In return, the nobility shared their wealth and provided weapons. Perhaps more important is the mutual respect, friendship, and honor that the nobility and thanes shared.",
@@ -29,6 +30,7 @@ document.addEventListener('DOMContentLoaded', function () {
         "Figure Fulfillment": "When one figure, image, or event acts as a stand-in for, or a promise of, a later figure, image, or event, which will fulfill the promise of the former.",
         "Foreshadowing": "gives the audience hints or signs about the future. It suggests what is to come through imagery, language, and/or symbolism. It does not directly give away the outcome, but rather, suggests it.",
         "Frame Narrative": "a story that an author encloses around the central narrative to provide background information and context. This is typically referred to as a “story within a story” or a “tale within a tale.” Frame stories are usually located in a distinct place and time from the narratives they surround. Examples of stories with frame narratives include Canterbury Tales, Frankenstein, and Paradise Lost.",
+        "Hauberk": "A coat of armor made of interlocking metal rings, worn to protect the torso and often the arms and thighs.",
         "Hero": "A person, typically a man, who is admired or idealized for courage, outstanding achievements, or noble qualities.",
         "Heroic System": "a theory of human behavior based on the premise that the fear of death is the motivating principle of human behavior. Becker's \"ideal-real\" social science combined psychology with a mythico-religious perspective to provide a model that would ensure the fullest liberation of man.",
         "Hubris": "the sort of pride that is so inflated that it blinds, even destroys a character, even an entire people. Many characters in classical literature and Shakespeare's plays are so prideful that it destroys them; so is Satan in Milton's Paradise Lost.",
@@ -40,6 +42,7 @@ document.addEventListener('DOMContentLoaded', function () {
         "Juxtaposition": "is the placement of two or more things side by side, often to bring out their differences. Imagine a man walking a well-groomed dog on a pink leash on one hand and a rough Rottweiler on a spiked collar on the other hand. The juxtaposition could be shocking, humorous, or just plain strange. Regardless, this literary term calls attention to two distinctly different things by placing them right beside one another or juxtaposing them.",
         "Karma": "(in Hinduism and Buddhism) the sum of a person's actions in this and previous states of existence, viewed as deciding their fate in future existences.",
         "Kenning": "is a figure of speech in which two words are combined to form a poetic expression that refers to a person or a thing.",
+        "Largesse": "Generosity in giving gifts, or the gifts themselves. A ruler might show largesse by rewarding a loyal follower.",
         "MacGuffin": "an object or device in a movie or a book that serves merely as a trigger for the plot.",
         "Metafiction": "fiction in which the author self-consciously alludes to the artificiality or literariness of a work by parodying or departing from novelistic conventions (especially naturalism) and traditional narrative techniques.",
         "Metaphor": "a figure of speech that refers to one thing by another in order to identify similarities between the two (and therefore define each in relation to one another).",
@@ -65,6 +68,7 @@ document.addEventListener('DOMContentLoaded', function () {
         "Syncretic": "of or relating to the tendency to combine or attempt to combine the characteristic teachings, beliefs, or practices of differing systems of religion or philosophy. Another definition of syncretic is of or relating to the historical tendency of languages to reduce their use of inflection, as in the development of Old English with all its case endings into Modern English.",
         "Syndesis": "the state of being bound, linked, or connected.",
         "Themis": "(Greek: “Order”) in Greek religion, personification of justice, goddess of wisdom and good counsel, and the interpreter of the gods' will.",
+        "Vassal": "A person bound to a lord by a pledge of loyalty and service. In heroic verse the word can also praise a warrior’s courage.",
         "Verisimilitude": "means ‘the quality of resembling reality.’ A work of art, or any part of a work of art, has verisimilitude if it seems realistic. The word verisimilitude is derived from the Latin words verum and similis meaning “truth” and “similar.”",
         "Wergild": "In ancient Germanic law, the amount of compensation paid by a person committing an offense to the injured party or, in case of death, to his family.",
         "Zero Sum": "relating to or denoting a situation in which whatever is gained by one side is lost by the other. \"Altruism is not a zero-sum game.\""
@@ -88,7 +92,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     if (excludeTags.includes(node.parentElement.tagName)) {
                         return NodeFilter.FILTER_REJECT;
                     }
-                    if (node.parentElement.closest('.glossary-term')) {
+                    if (node.parentElement.closest('.glossary-term, #gl-work')) {
                         return NodeFilter.FILTER_REJECT;
                     }
                     // Filter out empty or whitespace-only nodes

@@ -1689,3 +1689,200 @@ textarea:focus-visible {
     text-align: center;
     margin: 2.5rem 0 0;
 }
+
+/* Teaching pages. Keep the initial inset off captions, drop caps and verse. */
+.lesson > p,
+.lesson > :is(ul, ol, dl, .lesson-epigraph, .lesson-verse),
+.lesson :is(.lesson-section, .prose) > p {
+    max-width: 75ch;
+    overflow-wrap: break-word;
+}
+
+.lesson > p:not([class], [style], :has(img, .drop-cap)),
+.lesson :is(.lesson-section, .prose) > p:not([class], [style], :has(img, .drop-cap)) {
+    text-indent: 1.5em;
+    margin-block: 0 0.85em;
+    orphans: 3;
+    widows: 3;
+}
+
+.lesson p:has(> .drop-cap) {
+    margin-bottom: 0.85em;
+}
+
+.lesson > :is(ul, ol) {
+    padding-inline-start: 1.6em;
+    margin-block: 1em;
+}
+
+.lesson :is(h3, h4) {
+    break-after: avoid;
+    text-wrap: balance;
+}
+
+.lesson .prose > h2:not(:first-child),
+.lesson .lesson-heading {
+    margin-top: 1.75em;
+    margin-bottom: 0.65em;
+}
+
+.lesson .lesson-heading {
+    line-height: 1.35;
+    color: var(--accent-red);
+}
+
+.lesson h4.lesson-heading {
+    color: var(--text-primary);
+    font-size: 1.16rem;
+}
+
+.lesson .lesson-parts {
+    padding-inline-start: 1.5em;
+    margin-bottom: 1em;
+}
+
+.lesson .lesson-parts p {
+    margin: 0;
+}
+
+.lesson .lesson-verse,
+.lesson .lesson-epigraph {
+    margin-block: 1.5em;
+    border-inline-start: 3px solid var(--accent-gold);
+    padding: .35em 0 .35em clamp(.8rem, 3vw, 1.6rem);
+    font-family: var(--font-heading);
+}
+
+.lesson .lesson-verse p {
+    margin: 0;
+    padding-inline-start: 1.25em;
+    text-indent: -1.25em;
+    line-height: 1.55;
+}
+
+.lesson .lesson-epigraph {
+    font-style: italic;
+}
+
+/* Excerpts from outside the selection and notes on the assigned edition. */
+.content-area .reading-note {
+    max-width: 75ch;
+    margin: 1.5rem 0 1.8rem;
+    padding: 1rem clamp(.85rem, 3vw, 1.4rem);
+    border-inline-start: .2rem solid #a77c2d;
+    background: #f6f1e6;
+    color: var(--text-primary);
+    font: 1.05rem/1.6 var(--font-body);
+    overflow-wrap: anywhere;
+    text-align: left;
+    text-indent: 0;
+    clear: both;
+}
+
+.content-area .reading-note p {
+    margin: 0 0 .7em;
+    text-indent: 0;
+}
+
+.content-area .reading-note :last-child {
+    margin-bottom: 0;
+}
+
+.content-area .reading-note :is(strong:first-child, summary) {
+    color: #741d13;
+    font-family: var(--font-heading);
+    font-weight: 700;
+}
+
+.content-area .reading-note blockquote {
+    background: transparent;
+    border: 0;
+    padding: 0 0 0 clamp(.5rem, 2vw, 1.25rem);
+    margin: .8em 0;
+    font: 1.06em/1.55 var(--font-heading);
+    color: #352b20;
+}
+
+.content-area .reading-note a {
+    text-underline-offset: .16em;
+    text-decoration: underline;
+}
+
+.content-area .edition-notes summary {
+    cursor: pointer;
+}
+
+.content-area .edition-notes[open] summary {
+    margin-bottom: .75em;
+}
+
+.content-area .edition-notes :is(ol, ul) {
+    padding-inline-start: 1.5em;
+    margin-bottom: 0;
+}
+
+.content-area .edition-notes :target {
+    scroll-margin-top: 4rem;
+    background-color: #fce6ac;
+    outline: 2px solid #a77c2d;
+    outline-offset: .2em;
+}
+
+@media (max-width: 600px) {
+    .lesson .prose blockquote:not(.reading-note blockquote) {
+        padding-inline: .85rem;
+        overflow-wrap: anywhere;
+    }
+
+    .content-area .reading-note {
+        font-size: 1rem;
+    }
+}
+
+/* Assignment bibliography */
+.biblio-link {
+    margin: 1rem auto 2.25rem;
+    text-align: center;
+    font-size: 1.15rem;
+}
+.biblio-link a {
+    text-underline-offset: .25em;
+    text-decoration: underline;
+}
+#mla { max-width: 1050px; padding-inline: clamp(1.3rem, 5vw, 5.25rem); }
+#mla .page-header {margin-bottom: 1.7rem;}
+#mla .page-header h2 {text-wrap:balance;font-size: clamp(1.5rem, 3.2vw, 2.4rem); line-height: 1.34;}
+#mla .kicker {color: var(--accent-red);font: bold .8rem/1.4 var(--font-body);text-transform: uppercase;letter-spacing: .13em;margin: 0 0 .9rem;}
+#mla .bib-tools {display:flex;align-items:flex-end;flex-wrap:wrap;gap:1rem;padding:1.15rem 0;border-top:1px solid var(--border-color);border-bottom:1px solid var(--border-color);}
+#mla .bib-tools label {display:flex;flex-direction:column;gap:.38rem;text-transform:none;font:bold .9rem var(--font-body);min-width:0}
+#mla .bib-tools label:first-child {flex:1 1 15rem;}
+#mla .bib-tools :is(input, select, button) {font:1rem var(--font-body);padding:.6rem .85rem;min-height:2.8rem;background-color:#fff;border:1px solid #b4aa98;color:#372a24;border-radius:.2rem;min-width:0;}
+#mla .bib-tools button {cursor:pointer;border-color:var(--accent-red);color:var(--accent-red)}
+#mla .bib-tools button:last-child {background:var(--accent-red);color:white}
+#mla .bib-tools button:hover {background:#f3eee6;color:#601809;}
+#mla .bib-count {font: .91rem/1.5 var(--font-body);margin:1rem 0 1.7rem;color:#5f524a;}
+#mla [hidden] {display:none}
+#mla .bib-index{display:flex;flex-wrap:wrap;gap:2px;margin-bottom:.9rem;}
+#mla .bib-index a {padding:.2rem .46rem;text-decoration:underline;text-underline-offset:.2rem}
+#mla .bib-entries {font:1.15rem/2 Georgia,serif;list-style:none;padding:0;max-width:74ch;}
+#mla .bib-entries li {padding-left:2.4rem;text-indent:-2.4rem;margin:0;scroll-margin-top:6.5rem;overflow-wrap:anywhere;}
+#mla .bib-entries li:target {background-color:#fff0c9;outline:4px solid #fff0c9;}
+#mla .bib-entries a {text-decoration:underline;text-underline-offset:.15em;text-decoration-thickness:1px;}
+#mla .back {font:.92rem var(--font-body);margin:2em 0}
+@media(max-width:650px) {
+    #mla .bib-entries{font-size:1.045rem}
+    #mla .bib-entries li{padding-left:1.5rem;text-indent:-1.5rem}
+    #mla .bib-tools {gap:.75em}
+    #mla .bib-tools label:first-child {flex-basis:100%}
+    #mla .bib-tools label:nth-child(2) {flex:auto}
+}
+@media print {
+    body.works,body.works .layout,body.works #mla {display:block;margin:0;padding:0;max-width:none;background:white;color:black;}
+    .works :is(.sidebar,.skip-link,.site-footer,.page-nav,.bib-tools,.bib-index,.kicker,.back,.bib-count,.progress-bar),#mla .bib-tools {display:none!important}
+    #mla .bib-entries,#mla .page-header h2 {font:12pt/2 "Times New Roman",serif;color:black;border:0;padding:0;max-width:none;}
+    #mla .page-header{margin:0;text-align:center;}
+    #mla .bib-entries li {break-inside:avoid;padding-left:.5in;text-indent:-.5in;background:none;outline:0;}
+    #mla .bib-entries a {color:black;text-decoration:none;}
+}
+
+.content-area .source-credit {font-size:.96rem;padding:.45rem .95rem;margin:1rem 0 1.5rem;}
