@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <clipPath id="field"><circle cx="80" cy="80" r="69"/></clipPath>
+  <g id="tower">
+    <path d="M42 41V22L26 28L42 32" fill="#b62e43" stroke="#ffda83"/>
+    <path d="M23 65L42 36L61 65Z" fill="#285a86"/>
+    <path d="M42 37L37 63M42 37L47 63" stroke="#e5bc60"/>
+    <path d="M27 65H57V99H27Z" fill="#ffce89"/>
+    <path d="M22 62H62V67H22Z" fill="#d58c55"/>
+    <path d="M31 95V80Q31 73 42 68Q53 73 53 80V95Z" fill="#4b2948"/>
+  </g>
+  <g id="dame">
+    <path d="M-9 9Q-9-11 0-10Q9-11 9 9Z" fill="#ffefcb"/>
+    <path d="M-11 18Q-11 7 0 6Q11 7 11 18Z"/>
+    <path d="M-5 8L0 13L5 8" fill="#ffefcb" stroke="#fbd074"/>
+    <path d="M-5-2L0-5L5-2Q5 6 0 6Q-5 6-5-2Z" fill="#edac80" stroke-width="1"/>
+    <path d="M-2 0h.5M2 0h-.5M-1 3h2" stroke-width="1"/>
+  </g>
+  <pattern id="tiles" width="14" height="14" patternUnits="userSpaceOnUse">
+    <rect width="14" height="14" fill="#953847"/>
+    <path d="M0 0L14 14M14 0L0 14" stroke="#c8504b"/>
+    <circle cx="7" cy="7" r="1.5" fill="#efcb76"/>
+  </pattern>
+</defs>
+<circle cx="80" cy="80" r="78" stroke="#f1cf80" stroke-width="2" fill="#512641"/>
+<circle cx="80" cy="80" r="74" stroke="#ba8b48"/>
+<circle cx="80" cy="80" r="72" stroke="#f5d78a" stroke-width="1.5" stroke-dasharray=".1 4.61239"/>
+<g clip-path="url(#field)" stroke="#361d34" stroke-width="1.45">
+  <path d="M10 10H150V150H10Z" fill="url(#tiles)" stroke="none"/>
+  <path d="M79 22V10L95 15L79 20" fill="#cd3844" stroke="#fcd376"/>
+  <path d="M52 61V50Q74 31 79 17Q85 31 106 50V61Z" fill="#315e8b"/>
+  <path d="M79 22L64 50M79 22V50M79 22L94 50" stroke="#f6db8e"/>
+  <path d="M55 52H105V110H55Z" fill="#e9a967"/>
+  <path d="M50 47H110V53H50Z" fill="#d58447"/>
+  <path d="M53 50H107M57 58H103" stroke="#ffde8b"/>
+  <path d="M65 90V67Q67 56 80 51Q93 56 95 67V90Z" fill="#812949"/>
+  <use href="#tower"/><use href="#tower" transform="translate(160) scale(-1 1)"/>
+  <use href="#dame" transform="translate(42 77)" fill="#b03a49"/>
+  <use href="#dame" transform="translate(118 77)" fill="#1c795d"/>
+  <use href="#dame" transform="translate(80 67) scale(1.08)" fill="#335d91"/>
+  <path d="M71 61L69 52L75 55L80 48L85 55L91 52L89 61Z" fill="#ffc856"/>
+  <path d="M73 58H87" stroke="#b3502b"/>
+  <path d="M43 88L48 91M117 88L112 91" stroke="#fcd176"/>
+  <path d="M18 92H142V145H18Z" fill="#f2be83"/>
+  <path d="M16 105H144M20 114H140M25 123H135M32 132H128M41 105V114M119 105V114M49 114V123M111 114V123M42 123V132M118 123V132" stroke-width="1" stroke="#bd7347"/>
+  <path d="M16 88H32V95H42V88H56V95H104V88H118V95H128V88H144V103H16Z" fill="#e4a666"/>
+  <path d="M14 99H146" stroke="#ffdd97"/>
+  <path d="M54 88H106V150H54Z" fill="#c67b4d"/>
+  <path d="M50 80H61V86H68V80H76V86H84V80H92V86H99V80H110V93H50Z" fill="#ffd186"/>
+  <path d="M62 149V117Q62 102 80 96Q98 102 98 117V149Z" fill="#ffd07f"/>
+  <path d="M68 149V117Q68 106 80 102Q92 106 92 117V149Z" fill="#652442"/>
+  <path d="M68 136L78 122H82L92 136V150H68Z" fill="#efcc89"/>
+  <path d="M68 119H92M69 115H91M75 108V122M85 108V122M80 104V122" stroke="#d49948"/>
+  <path d="M10 117Q43 118 69 144L54 151H10ZM150 117Q117 118 91 144L106 151H150Z" fill="#267965" stroke="#f9d077"/>
+  <path d="M29 123Q43 127 58 141M131 123Q117 127 102 141M42 129l-1-6m6 10 1-6m70 2 1-6m-6 10-1-6" stroke="#ecc365" stroke-width="1.15"/>
+</g>
+<circle cx="80" cy="80" r="69" stroke="#f1cf80" stroke-width="1.5"/>
+</svg>

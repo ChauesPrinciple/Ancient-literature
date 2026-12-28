@@ -1,0 +1,439 @@
+/* The title leaf belongs to the work, the binding to its chapter.
+   No inserted content or decorative floats inside a line of the edition. */
+.reading-leaf {
+    --accent-red: var(--rubric);
+    --accent-red-hover: var(--shade);
+    --rule: 3px double var(--gilt);
+    --gold-rule: linear-gradient(90deg,transparent,var(--gilt),transparent);
+}
+.reading-leaf[data-work="popol-vuh"] {--miniature: url("roundels/popol-vuh.svg");}
+.reading-leaf[data-work="works-and-days"] {--miniature: url("roundels/works-and-days.svg");}
+.reading-leaf[data-work="gilgamesh"] {--miniature: url("roundels/gilgamesh.svg");}
+.reading-leaf[data-work="inferno"] {--miniature: url("roundels/inferno.svg");}
+.reading-leaf[data-work="don-quixote"] {--miniature: url("roundels/don-quixote.svg");}
+.reading-leaf[data-work="iliad"] {--miniature: url("roundels/iliad.svg");}
+.reading-leaf[data-work="bhagavad-gita"] {--miniature: url("roundels/bhagavad-gita.svg");}
+.reading-leaf[data-work="beowulf"] {--miniature: url("roundels/beowulf.svg");}
+.reading-leaf[data-work="song-of-roland"] {--miniature: url("roundels/song-of-roland.svg");}
+.reading-leaf[data-work="hamlet"] {--miniature: url("roundels/hamlet.svg");}
+.reading-leaf[data-work="medea"] {--miniature: url("roundels/medea.svg");}
+.reading-leaf[data-work="one-thousand-nights"] {--miniature: url("roundels/one-thousand-nights.svg");}
+.reading-leaf[data-work="wife-of-bath"] {--miniature: url("roundels/wife-of-bath.svg");}
+.reading-leaf[data-work="city-of-ladies"] {--miniature: url("roundels/city-of-ladies.svg");}
+
+/* Retain the reading measure at the tablet breakpoint as well. On small
+   tablets the note drawer overlays the leaf instead of crushing the verse. */
+@media screen and (min-width: 769px) and (max-width: 1080px) {
+    .reading-leaf.illuminated main.content-area {padding-inline: 6rem;}
+}
+@media screen and (min-width: 761px) and (max-width: 1160px) {
+    .reading-leaf.mg-panel-open main.content-area {margin-right: auto;}
+}
+@media screen {
+    .reading-leaf main > .page-header {margin-bottom: 1.65em;}
+    .reading-leaf main > .page-header h2 {
+        --stamp: clamp(5.6rem,20cqi,9.65rem);
+        padding: 1em 10cqi 1em calc(var(--stamp) + 8.5cqi);
+        min-height: calc(var(--stamp) + 2.6rem);
+        font: 700 clamp(1.48rem,4.85cqi,2.6rem)/1.3 var(--font-heading);
+        text-align: center;
+        letter-spacing: -.025em;
+        text-shadow: 0 2px 3px #170f0d4a;
+        background:
+            var(--vine) .23em .2em / 12% auto no-repeat,
+            url("diaper.svg") center / 66px auto,
+            radial-gradient(ellipse at 37% 0%,#e3b44912,transparent 80%),
+            linear-gradient(110deg,var(--shade),var(--binding) 49%,var(--shade));
+    }
+    .reading-leaf main > .page-header h2::before {
+        background-image: var(--miniature);
+        filter: drop-shadow(0 .08em .1em #160d0a80);
+        z-index: 1;
+        pointer-events: none;
+    }
+    .reading-leaf main > .page-header h2::after {
+        transform: rotate(180deg);
+        background-size: 15% auto;
+    }
+    @container heading (width < 32rem) {
+        .reading-leaf main > .page-header h2 {
+            --stamp: clamp(5.4rem,24cqi,7rem);
+            min-height: 0;
+            padding: calc(var(--stamp) + 1.55rem) 6cqi 1.15rem;
+            font-size: clamp(1.33rem,6.05cqi,1.84rem);
+            background-size: 24% auto,54px auto,cover,cover;
+        }
+        .reading-leaf main > .page-header h2::before {
+            top: .9rem;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .reading-leaf main > .page-header h2::after {
+            background-size: 24% auto;
+            transform: scaleX(-1);
+        }
+    }
+    .reading-leaf .prose::after {
+        content: "";
+        display: block;
+        height: 3.3em;
+        margin: 2.35em auto 0;
+        background:
+            var(--device) center / contain no-repeat,
+            var(--gold-rule) center / min(100%,24em) 1px no-repeat;
+    }
+    .reading-leaf .page-nav {margin-top: 1.5em; border: 0; padding-top: 0;}
+    .reading-leaf .mg-toggle {
+        background: linear-gradient(120deg,var(--binding),var(--shade));
+        color: #fff9eb;
+        border-radius: .28em;
+        box-shadow: inset 0 0 0 2px var(--binding), inset 0 0 0 3px var(--fillet), 0 .18em .55em #3123102b;
+    }
+    .reading-leaf .mg-toggle:hover {background: var(--rubric);}
+    .reading-leaf .mg-panel {
+        background: linear-gradient(180deg,var(--wash),#fffef9 9rem);
+        border-left: var(--rule);
+    }
+    .reading-leaf .mg-title, .reading-leaf .mg-target small {color: var(--rubric);}
+    .reading-leaf .mg-target {border-color: var(--gilt);}
+    .reading-leaf .back-to-top {background-color: var(--binding); border: 1px solid var(--fillet);}
+    @media (max-width: 768px) {
+        .reading-leaf .mg-toggle {right: 4.65rem; bottom: 1rem;}
+        .reading-leaf .back-to-top {right: 1rem; bottom: .8rem;}
+        .reading-leaf .prose :is([id],a[name]) {scroll-margin-top: 5rem;}
+    }
+}
+
+/* Rubrics and imprint. Keep font metrics, breaks and indentation of verse
+   and dialogue independent of the styling of the surrounding furniture. */
+.reading-leaf .prose {color: #302a24;}
+.reading-leaf .prose .mg-block:hover {background: #e8f4f2;}
+.reading-leaf .prose .mg-block.mg-sel {background: #d6ece8;}
+.reading-leaf .prose a[href] {text-decoration: underline; text-underline-offset: .16em; text-decoration-color: var(--gilt);}
+.reading-leaf .prose a[href]:hover {text-decoration-color: currentColor;}
+.reading-leaf .prose :is(h2,h3,h4,h5) {
+    color: var(--rubric);
+    text-wrap: balance;
+    line-height: 1.42;
+    break-after: avoid;
+    scroll-margin-top: 2rem;
+}
+.reading-leaf main .prose h2 {
+    width: auto;
+    text-align: center;
+    font: 700 clamp(1.35rem,2.3vw,1.7rem)/1.4 var(--font-display);
+    letter-spacing: .022em;
+    border: none;
+    padding-bottom: 1.32em;
+    margin: 1.5em auto .65em;
+    background: var(--flourish) center bottom / min(12em,92%) auto no-repeat;
+}
+.reading-leaf .prose h3 {font-size: 1.3em;}
+.reading-leaf .prose :is(h3,h4):has(> a[href]) a {color: inherit;}
+.reading-leaf .prose hr {
+    height: 1.5em;
+    border: 0;
+    margin: 1.4em auto;
+    background: var(--flourish) center / min(15em,90%) auto no-repeat;
+}
+.reading-leaf main .reading-note {
+    background: linear-gradient(105deg,var(--wash),#fff9eb6b);
+    border: 0;
+    border-block: var(--rule);
+    border-radius: 0;
+}
+.reading-leaf .reading-note :is(summary,strong:first-child), .reading-leaf .edition-notes li::marker {color: var(--rubric);}
+.reading-leaf .edition-notes li {padding: .5em .35em;}
+.reading-leaf .edition-notes li + li {border-top: 1px solid var(--hair);}
+.reading-leaf .prose :is(img.img-magnify,.fig img) {
+    border-radius: 0;
+    outline: 1px solid var(--gilt);
+    outline-offset: 3px;
+    box-shadow: 0 .25em .5em #3521081a;
+}
+.reading-leaf .prose :is(.page-number,[id^="page_"],sup) {color: var(--rubric);}
+
+/* Book, canto, scene and chapter openings. */
+.reading-leaf :is(#popol h3,.verse section h3),
+[data-work="inferno"] .prose h3,
+[data-work="don-quixote"] .chapter :is(h3,h4),
+[data-work="bhagavad-gita"] .prose h4,
+[data-work="wife-of-bath"] .verse h4,
+[data-work="beowulf"] .prose h3 {
+    padding: 1.55em .3em .38em;
+    margin: 1.7em auto .65em;
+    text-align: center;
+    color: var(--rubric);
+    font: 700 1.22em/1.48 var(--font-heading);
+    background: var(--flourish) center top / min(11em,86%) auto no-repeat;
+}
+[data-work="popol-vuh"] .prose > pre + div,
+[data-work="beowulf"] .prose > div:has(+ #contents),
+[data-work="city-of-ladies"] .prose > .center:first-child {
+    text-align: center;
+    line-height: 1.65;
+    padding: 1.2em 4%;
+    border-block: var(--rule);
+    background: linear-gradient(122deg,var(--wash),#faf6ec);
+}
+[data-work="popol-vuh"] .prose > pre + div > div > div:first-child,
+[data-work="beowulf"] .prose > div:has(+ #contents) > div:first-child,
+[data-work="city-of-ladies"] .prose > .center:first-child > p:nth-child(2) {
+    color: var(--binding);
+    font: 700 1.1em/1.5 var(--font-heading);
+    margin: 0 0 .55em;
+}
+[data-work="popol-vuh"] .prose > pre + div span {color: var(--rubric); font-weight: 700;}
+[data-work="popol-vuh"] #popol h3 {margin-top: .5em; padding-top: 0; background: none;}
+[data-work="works-and-days"] .prose h3 {text-align: center; font: italic 1.1em/1.55 var(--font-heading);}
+[data-work="works-and-days"] #text_main p:first-child {border-top: 1px solid var(--hair); padding-top: .95em;}
+[data-work="one-thousand-nights"] .prose > p:nth-child(5)::first-letter,
+[data-work="popol-vuh"] #xd26e188 > div + div > p:first-child::first-letter {
+    color: var(--rubric);
+    font: 700 1.85em/1 var(--font-heading);
+}
+[data-work="gilgamesh"] .verse header ul {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    padding: .9em 2%;
+    list-style: none;
+    border-block: 1px solid var(--hair);
+    background: linear-gradient(95deg,var(--wash),transparent);
+}
+[data-work="gilgamesh"] .verse header li {margin: 0; padding-inline: .45em;}
+[data-work="gilgamesh"] .verse header li:first-child {grid-row: span 2;}
+[data-work="gilgamesh"] .verse header img {
+    display: block;
+    width: 3.7em;
+    aspect-ratio: 1;
+    object-fit: cover;
+    background: var(--device) center / cover no-repeat;
+    margin: 0;
+    border: 3px double var(--gilt);
+    border-radius: 50%;
+}
+[data-work="gilgamesh"] .verse section > p:nth-child(2) {color: var(--rubric);}
+[data-work="gilgamesh"] .verse section h3 + p {color: var(--binding);}
+[data-work="inferno"] .prose h2 + p + p {color: var(--rubric);}
+/* Edition records and chapter registers. Style the original blocks in place. */
+:is([data-work="don-quixote"],[data-work="beowulf"]) .prose > div:first-child,
+[data-work="song-of-roland"] .prose > p:first-child {
+    border-block: var(--rule);
+    background: linear-gradient(105deg,var(--wash),#faf6eb);
+    padding: .75em .65em;
+    color: var(--binding);
+    font-family: var(--font-heading);
+    text-align: center;
+    line-height: 1.48;
+}
+:is([data-work="beowulf"],[data-work="don-quixote"]) .prose > div:nth-child(2),
+[data-work="song-of-roland"] .prose > p:nth-child(2) {
+    font-size: .95em;
+    line-height: 1.6;
+    color: #574d3e;
+}
+:is([data-work="beowulf"],[data-work="don-quixote"]) .prose > div:nth-child(n+3):nth-child(-n+8) {
+    margin: 0 !important;
+    text-indent: 0 !important;
+    padding: .54em .6em;
+    border-top: 1px solid var(--hair);
+    font-size: .95em;
+    color: var(--shade);
+}
+:is([data-work="beowulf"],[data-work="don-quixote"]) .prose > div:nth-child(8) {
+    border-bottom: var(--rule);
+    margin-bottom: 2em !important;
+}
+[data-work="don-quixote"] .prose > :is(h3,h5),
+[data-work="one-thousand-nights"] .prose .center :is(h3,h4,h5) {
+    margin: .45em 0;
+    text-align: center;
+    font: italic 1.07em/1.55 var(--font-heading);
+}
+[data-work="don-quixote"] .chapter h4 {font: 700 1.08em/1.55 var(--font-display);}
+[data-work="don-quixote"] .chapter td {
+    border: none;
+    border-bottom: 1px dotted var(--gilt);
+    line-height: 1.54;
+    padding-block: .85em;
+}
+[data-work="don-quixote"] .chapter tr:nth-child(odd) {background: var(--wash);}
+[data-work="don-quixote"] .chapter td a {text-decoration: none;}
+[data-work="don-quixote"] .chapter td a:hover {text-decoration: underline;}
+[data-work="don-quixote"] .chapter .letter {border-left: 2px solid var(--gilt); padding-left: 1em;}
+
+/* The Warrior. The original versification and source page markers stay
+   separate from the notes and the course's line links. */
+[data-work="iliad"] .container + .container {
+    margin-top: 3.25em;
+    border-top: var(--rule);
+}
+[data-work="iliad"] .container h3 {
+    color: var(--rubric);
+    font-size: 1.14em;
+    padding: .58em .78em;
+    border-left: 3px solid var(--gilt);
+    background: linear-gradient(90deg,var(--wash),transparent);
+}
+[data-work="iliad"] .container .text-center {text-align: center;}
+[data-work="iliad"] .container p.text-center {color: #524938; line-height: 1.56;}
+[data-work="iliad"] .container .font-12px {font-size: .91em; font-style: italic;}
+[data-work="iliad"] .container p:has(img) {margin-bottom: .25em;}
+[data-work="bhagavad-gita"] .prose > pre {
+    padding: 1.3em 4% 0;
+    color: var(--shade);
+    border-block: var(--rule);
+    background: linear-gradient(130deg,var(--wash),#fffaf0);
+    font: .94em/1.61 var(--font-body);
+}
+[data-work="bhagavad-gita"] .prose > pre::first-line {
+    color: var(--binding);
+    font: 700 1.06em/1.6 var(--font-heading);
+}
+[data-work="bhagavad-gita"] .prose > p:nth-child(-n+10),
+[data-work="bhagavad-gita"] .prose > p:has(+ p > a[href="#chap01"]) {
+    color: var(--rubric);
+    text-align: center;
+    font-family: var(--font-heading);
+}
+[data-work="bhagavad-gita"] .prose > p:has(> a[href="#chap01"]) {
+    border-block: var(--rule);
+    padding: 1em 3%;
+    font: 1em/2 var(--font-body);
+    color: var(--rubric);
+}
+[data-work="bhagavad-gita"] .prose > p a[href^="#chap"] {
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 1px dotted var(--gilt);
+}
+[data-work="beowulf"] #contents ul {padding-left: 0; list-style: none;}
+[data-work="beowulf"] #contents li {
+    padding: .56em .35em;
+    margin: 0;
+    border-bottom: 1px dotted var(--gilt);
+}
+[data-work="beowulf"] #contents li:first-child {text-align: right; font-style: italic; color: var(--rubric);}
+[data-work="beowulf"] #contents a[href^="#page_"] {float: right; margin-inline: .35em; font-weight: 700;}
+[data-work="beowulf"] #MAIN h3 + h3 {font: 700 1.08em/1.55 var(--font-display); margin-top: 0; padding-top: 0; background: none;}
+[data-work="beowulf"] #MAIN > div > span {color: var(--rubric); font-style: italic;}
+[data-work="beowulf"] #MAIN :is(sup,sub) {font-variant-numeric: lining-nums;}
+[data-work="song-of-roland"] .prose > hr ~ p:not(:has(br)):not(:last-child) {
+    color: var(--rubric);
+    font: 700 1.07em/1.6 var(--font-display);
+    letter-spacing: .06em;
+    padding-left: 1.32em;
+    background:
+        linear-gradient(45deg,transparent 19%,var(--gilt) 19% 81%,transparent 81%) left center / .65em .65em no-repeat,
+        linear-gradient(to right,var(--gilt),transparent) 7em center / 32% 1px no-repeat;
+}
+[data-work="song-of-roland"] .prose > p:last-child {
+    font-family: var(--font-display);
+    text-align: center;
+    color: var(--rubric);
+}
+[data-work="hamlet"] .prose table[cellspacing="10"] {margin: 0;}
+[data-work="hamlet"] .prose table[cellspacing="10"] td {border: 0; padding: 0; line-height: 1;}
+[data-work="hamlet"] .prose table[cellspacing="0"] {
+    background: linear-gradient(115deg,var(--wash),#fff9eb);
+    border-block: var(--rule);
+    margin-block: 1.65em .45em;
+}
+[data-work="hamlet"] .prose table[cellspacing="0"] td {
+    border: none;
+    vertical-align: middle;
+    padding: .9em .55em;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+[data-work="hamlet"] table[cellspacing="0"] p:first-child {
+    color: var(--rubric);
+    font: 700 1.13em/1.4 var(--font-heading);
+}
+[data-work="hamlet"] table[cellspacing="0"] td > p + p {font-style: italic;}
+[data-work="hamlet"] table[cellspacing="30"] td {border-color: transparent;}
+[data-work="hamlet"] table[cellspacing="30"] :is(strong,p) {color: var(--rubric);}
+[data-work="hamlet"] table[cellspacing="30"] li::marker {content: "◆   "; color: #99671f; font-size: .84em;}
+@media (max-width: 1160px) {
+    [data-work="hamlet"] .prose table[cellspacing="0"],
+    [data-work="hamlet"] .prose table[cellspacing="0"] tbody {display: block;}
+    [data-work="hamlet"] .prose table[cellspacing="0"] tr {
+        display: grid;
+        grid-template-columns: repeat(2,1fr);
+    }
+    [data-work="hamlet"] .prose table[cellspacing="0"] td {display: block; width: auto; padding: .45em .2em;}
+    [data-work="hamlet"] .prose table[cellspacing="0"] td:nth-child(3) {grid-area: 1 / 1 / 2 / -1;}
+    [data-work="hamlet"] .prose table[cellspacing="0"] td:is(:nth-child(2),:nth-child(4)) {display: none;}
+    [data-work="hamlet"] .prose table[cellspacing="0"] td:last-child {grid-area: 2 / 2;}
+}
+
+/* The Woman. Title leaves, dramatic cues, the tale rubrics and the city's
+   editorial bridges take their colour from the plum binding. */
+[data-work="medea"] .prose > p:first-child {
+    background: linear-gradient(120deg,var(--wash),#fffbf1);
+    border-block: var(--rule);
+    text-align: center;
+    padding: 1.15em .6em;
+    line-height: 1.46;
+}
+[data-work="medea"] .prose > p:first-child > br:nth-child(-n+3) {display: none;}
+[data-work="medea"] .prose > p:first-child > span:nth-of-type(-n+2) {
+    font: 700 1.2em/1.25 var(--font-display);
+    letter-spacing: .055em;
+    color: var(--rubric);
+}
+[data-work="medea"] .prose > p:first-child > span:nth-of-type(2) {font-size: 1.8em;}
+[data-work="medea"] .prose > p:is(:nth-child(6),:nth-child(15)) {
+    margin: .35em auto;
+    text-align: center;
+    color: var(--rubric);
+    font: 700 1.16em/1.4 var(--font-display);
+    background: var(--flourish) center top / min(10em,82%) auto no-repeat;
+    padding-top: 1.45em;
+}
+[data-work="medea"] .prose > p:nth-child(17) {
+    line-height: 1.94;
+    padding: .8em 3%;
+    border-block: 1px solid var(--hair);
+    background: linear-gradient(105deg,var(--wash),transparent);
+}
+[data-work="medea"] .prose > p:nth-child(n+19):not(:has(> span,> br,> strong)),
+[data-work="medea"] .prose > p em {color: var(--rubric);}
+[data-work="one-thousand-nights"] .prose > .center + .center h2:first-child {
+    margin-top: .25em;
+    padding-bottom: 0;
+    background: none;
+}
+[data-work="one-thousand-nights"] .prose > .center > h5 + h2 {
+    margin-top: 1.2em;
+    padding-bottom: 0;
+    font-size: 1.1em;
+    background: none;
+}
+[data-work="one-thousand-nights"] .prose > .center + p {color: var(--binding);}
+[data-work="wife-of-bath"] .verse hr + h4,
+[data-work="beowulf"] #MAIN > h2 + div > h3:first-child {
+    padding-top: .28em;
+    margin-top: .72em;
+    background: none;
+}
+[data-work="wife-of-bath"] .verse #content > div > p:nth-child(-n+2) {color: #514536;}
+[data-work="wife-of-bath"] .verse #content > div > p:first-child,
+[data-work="wife-of-bath"] .verse :is(em strong,strong em) {color: var(--rubric);}
+[data-work="city-of-ladies"] .prose > .center:first-child > p {margin-bottom: .45em;}
+[data-work="city-of-ladies"] .prose blockquote {
+    border-radius: 0;
+    color: var(--shade);
+    background: linear-gradient(98deg,var(--wash),transparent 90%);
+    border-color: var(--gilt);
+    padding-inline: clamp(.6em,3vw,1.5em);
+}
+[data-work="city-of-ladies"] .prose blockquote blockquote {border-width: 1px; color: var(--rubric);}
+[data-work="city-of-ladies"] .prose > p.center {color: var(--rubric);}
+
+@media print {
+    .reading-leaf :is(.mg-toggle,.mg-annotate,.mg-panel,.back-to-top) {display: none;}
+    .reading-leaf.mg-panel-open main.content-area {margin-right: 0;}
+    .reading-leaf .prose :is(h2,h3,h4) {background: none; padding-block: .25em; color: black;}
+}

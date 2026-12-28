@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 64" width="256" height="64" fill="none" stroke="#492924" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <g id="book">
+      <path d="M55 1H13Q5 1 5 8T13 15H55V1Z" fill="currentColor"/>
+      <path d="M53 4H26V12H53Q50 8 53 4Z" fill="#ffedbe"/>
+      <path d="M29 7H50M29 9.5H45" stroke="#bb8849" stroke-width="1"/>
+      <path d="M26 1V15M12 3Q8 8 12 13M22 3V13" stroke="#ebbf69" stroke-width="1.35"/>
+      <path d="M16 5L19 8L16 11L13 8Z" stroke="none" fill="#ffe192"/>
+      <path d="M29 2.6H51" stroke="#eab868" stroke-width=".9"/>
+    </g>
+  </defs>
+  <g>
+    <use href="#book" color="#1e485e" transform="translate(2 39)"/>
+    <use href="#book" color="#8c3027" transform="translate(2 25) scale(.91 1)"/>
+    <use href="#book" color="#175449" transform="translate(5 8) rotate(4 4 14)"/>
+    <path fill="#a23728" d="M35 47H42V60L38.5 56L35 60Z"/>
+    <path d="M37 49V54" stroke="#f1ca77" stroke-width="1"/>
+  </g>
+  <g transform="translate(64)" fill="#e7ac49">
+    <path d="M12 13H16V51H12ZM48 13H52V51H48Z"/>
+    <path d="M14 16V47M50 16V47" stroke="#ffdc88" stroke-width="1"/>
+    <path d="M10 27H18L15 32L18 37H10L13 32ZM46 27H54L51 32L54 37H46L49 32Z" fill="#8e3626"/>
+    <path d="M20 11C20 27 29 27 29 32S20 37 20 53H44C44 37 35 37 35 32S44 27 44 11Z" fill="#cfe6da" stroke="#174644"/>
+    <path d="M23 18H41C39 25 33 26 32 31C31 26 25 25 23 18ZM22 51L23 47L32 42L41 47L42 51Z" fill="#d99138" stroke="#9a5b2c" stroke-width="1.15"/>
+    <path d="M32 33V41" stroke="#9a5b2c" stroke-dasharray=".7 2.8"/>
+    <path d="M23 14Q23 20 27 23M26 40L24 44" stroke="#fffbe8" stroke-width="2"/>
+    <path d="M9 6H55V11H9ZM9 53H55V58H9Z"/>
+    <path d="M11 11H53V14H11ZM11 50H53V53H11Z" fill="#236355"/>
+    <path d="M14 8H26M38 8H50M14 56H26M38 56H50" stroke="#fff0b4" stroke-width="1.2"/>
+    <path d="M32 4L36 8L32 12L28 8ZM32 52L36 56L32 60L28 56Z" fill="#91392d"/>
+  </g>
+  <g transform="translate(128)">
+    <g transform="rotate(-8 25 32)">
+      <path d="M9 6H44V51H9Q4 51 6 47L10 14Q3 14 5 10Q5 6 9 6Z" fill="#ffedbe"/>
+      <path d="M41 6Q36 7 40 14H10L9 10H14M6 48H12" stroke="#ae7539"/>
+      <path d="M6 48Q7 44 11 44H47L45 55H11Q5 55 6 48Z" fill="#eabc71"/>
+      <path d="M44 45Q38 50 44 55M11 44Q17 47 14 51H8"/>
+      <path d="M13 18H20V25H13ZM12 34H39M12 39H38" fill="#8c3027" stroke="#8c3027"/>
+      <path d="M12 29H39M23 20H35M23 24H39" stroke="#7a5736"/>
+    </g>
+    <path d="M40 36L45 32L61 50Q62 55 55 56Z" fill="#773152"/>
+    <path d="M46 39L56 51" stroke="#da9b66"/>
+    <path d="M39 36L45 31L49 36L43 41ZM53 53L59 47L62 51L56 57Z" fill="#e2af50"/>
+    <circle cx="33" cy="23" r="17.5" fill="#d9a248"/>
+    <circle cx="33" cy="23" r="13.3" fill="#c2e2dd" stroke="#21505b"/>
+    <path d="M24 20H42M24 25H38M24 30H34" stroke="#1c544d" stroke-width="2"/>
+    <path d="M23 17Q26 12 33 12M39 28L35 32" stroke="#fff8e5" stroke-width="2.3"/>
+    <path d="M20 14Q25 6 35 8" stroke="#ffe599" stroke-width="1.45"/>
+  </g>
+  <g transform="translate(192)">
+    <g stroke-width="9">
+      <circle cx="21" cy="35" r="15.5"/>
+      <circle cx="21" cy="35" r="15.5" stroke="#cf8737" stroke-width="6"/>
+      <circle cx="21" cy="35" r="15.5" stroke="#ffe48b" stroke-width="2"/>
+      <circle cx="43" cy="29" r="15.5"/>
+      <circle cx="43" cy="29" r="15.5" stroke="#215c55" stroke-width="6"/>
+      <circle cx="43" cy="29" r="15.5" stroke="#ffe48b" stroke-width="1.7"/>
+      <path d="M34.43 27.25A15.5 15.5 0 0 1 23.69 50.26" stroke-linecap="butt"/>
+      <path d="M33.69 26.11A15.5 15.5 0 0 1 22.35 50.44" stroke="#cf8737" stroke-width="6"/>
+      <path d="M33.69 26.11A15.5 15.5 0 0 1 22.35 50.44" stroke="#ffe48b" stroke-width="2"/>
+    </g>
+    <path d="M5 31L13 36L7 43L1 38ZM59 33L51 28L57 21L63 26Z" fill="#dc9b42"/>
+    <path d="M6 34L10 36L7 40L4 38ZM58 30L54 28L57 24L60 26Z" fill="#8d2b34" stroke="none"/>
+    <path d="M17 3L19 9L25 11L19 13L17 18L15 13L9 11L15 9ZM47 61L45 55L39 53L45 51L47 46L49 51L55 53L49 55Z" stroke="#8f5b26" stroke-width="1" fill="#edb84d"/>
+  </g>
+</svg>

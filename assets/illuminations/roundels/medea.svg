@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <clipPath id="field"><circle cx="80" cy="80" r="69"/></clipPath>
+  <g id="serpent">
+    <path d="M58 144C20 136 13 104 31 98C48 92 48 117 35 114C40 122 55 115 49 99C44 84 23 93 21 74Q18 64 27 59L36 65C23 76 61 79 58 104Q58 126 42 127Q46 138 58 144Z" fill="#2c8065" stroke="#fbd36e"/>
+    <path d="M50 141C20 123 20 101 35 102M32 64Q21 79 45 86T45 123" stroke="#94c480"/>
+    <path d="M22 65Q22 52 29 50L28 39L36 50L41 46L40 56L45 64L42 68L36 65L31 60Z" fill="#237254" stroke="#f6ce65"/>
+    <circle cx="35" cy="56" r="2.3" stroke="none" fill="#fff298"/>
+    <path d="M40 67L41 73L39 75M41 73L44 75" stroke="#f67144"/>
+    <path d="M24 83L29 80M31 89L35 85M50 96L54 93M51 104L56 104M27 113L31 111M30 121L34 117" stroke="#f3d77b" stroke-width="1"/>
+  </g>
+</defs>
+<circle cx="80" cy="80" r="78" stroke="#f1cf80" stroke-width="2" fill="#512641"/>
+<circle cx="80" cy="80" r="74" stroke="#ba8b48"/>
+<circle cx="80" cy="80" r="72" stroke="#f5d78a" stroke-width="1.5" stroke-dasharray=".1 4.61239"/>
+<g clip-path="url(#field)" stroke="#361d34" stroke-width="1.45">
+  <path d="M10 10H150V150H10Z" fill="#fadb8c" stroke="none"/>
+  <g fill="#dea047" stroke="none">
+    <path d="M80 44L76 12H84ZM80 44L48 16L58 14ZM80 44L22 28L33 24ZM80 44L105 13L114 16ZM80 44L129 24L139 29Z"/>
+  </g>
+  <circle cx="80" cy="44" r="21" fill="#e8a239" stroke="#793434"/>
+  <circle cx="80" cy="44" r="17" stroke="#ffe995"/>
+  <path d="M10 67Q44 43 80 56Q116 43 150 67V154H10Z" fill="#712948"/>
+  <path d="M10 83Q44 59 80 73Q116 59 150 83" stroke="#d09d5a"/>
+  <use href="#serpent"/><use href="#serpent" transform="translate(160) scale(-1 1)"/>
+  <path d="M40 152L54 87Q80 78 106 87L120 152Z" fill="#982936" stroke="#ffc96a" stroke-width="2"/>
+  <path d="M59 95L45 140L64 125L69 147L77 103L90 133L91 111L105 135L99 96Z" fill="#c74635" stroke="none"/>
+  <path d="M52 85Q81 95 108 85L111 105Q80 116 49 105Z" fill="#d04934"/>
+  <path d="M50 100Q80 110 110 100M78 115L74 146M101 114L108 138M61 114L55 135" stroke="#f2af52"/>
+  <path d="M80 106L88 113L80 125L72 113Z" fill="#258476" stroke="#ffde7a" stroke-width="2"/>
+  <path d="M77 113L80 110" stroke="#fff8b8"/>
+  <path d="M40 88Q80 99 120 88L113 96Q80 106 47 96Z" fill="#234760" stroke="#fdce67"/>
+  <ellipse cx="80" cy="87" rx="40" ry="7" fill="#a55d32" stroke="#f6d78a"/>
+  <path d="M52 84L43 53L61 68L60 47L72 62L80 35L88 62L100 47L99 68L117 53L108 84Q80 92 52 84Z" fill="#f3b93d"/>
+  <path d="M50 68Q80 80 110 68L106 82Q80 89 54 82Z" fill="#b86a28" stroke="#ffe88c"/>
+  <path d="M51 72Q80 83 109 72M53 79Q80 88 107 79" stroke="#ffe07a" stroke-width="1"/>
+  <path d="M80 43L75 65L80 70L85 65Z" fill="#cc3a34" stroke="#ffed95"/>
+  <g fill="#31897a" stroke="#ffeb91">
+    <path d="M80 71L86 79L80 87L74 79ZM57 70L64 78L61 83L55 76ZM103 70L96 78L99 83L105 76Z"/>
+    <circle cx="68" cy="78" r="2"/><circle cx="92" cy="78" r="2"/>
+  </g>
+  <g fill="#fff1aa" stroke="#ae6231" stroke-width="1">
+    <circle cx="80" cy="35" r="3.3"/><circle cx="60" cy="47" r="2.4"/><circle cx="100" cy="47" r="2.4"/>
+    <circle cx="43" cy="53" r="2.4"/><circle cx="117" cy="53" r="2.4"/>
+  </g>
+</g>
+<circle cx="80" cy="80" r="69" stroke="#f1cf80" stroke-width="1.5"/>
+</svg>

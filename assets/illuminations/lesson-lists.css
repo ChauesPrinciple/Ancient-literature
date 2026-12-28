@@ -1,0 +1,135 @@
+/* Foundations opens outside the three chapters, with the book's green binding. */
+.course-opening .lesson > .prose {container: introduction / inline-size;}
+.course-opening .lesson .prose > h2:first-child {
+    display: block;
+    width: auto;
+    margin: 0 auto .9em;
+    padding: 0 0 1.22em;
+    background: var(--flourish) center bottom / min(11em,80%) auto no-repeat;
+    text-align: center;
+    font: 700 1.36em/1.5 var(--font-display);
+    color: var(--rubric);
+    border: none;
+}
+.course-opening .lesson .prose > h2 + p {
+    color: var(--rubric);
+    font: 700 1.1em/1.65 var(--font-heading);
+    text-indent: 0;
+}
+.course-opening .lesson .prose > h2 + p::first-letter {
+    float: left;
+    font: 700 2.13em/1 var(--font-display);
+    margin: .05em .2em .06em 0;
+    padding: .12em .09em;
+    color: #ffe5ac;
+    border: 3px double var(--fillet);
+    background: url("diaper.svg") center / 2em, var(--binding);
+}
+.course-opening .lesson .prose > h2 + p + p + p {
+    margin: 1.45em auto .7em;
+    font: italic 1.14em/1.5 var(--font-heading);
+    text-align: center;
+    color: var(--rubric);
+    text-indent: 0;
+}
+.course-opening .lesson .prose > p:has(+ ul) {
+    padding-top: 1.8em;
+    margin: 1.65em 0 .85em;
+    color: var(--binding);
+    font: 700 1.07em/1.6 var(--font-heading);
+    background: var(--flourish) top center / min(14em,82%) auto no-repeat;
+    text-indent: 0;
+    text-wrap: pretty;
+}
+.course-opening .prose > ul {
+    margin: 0 0 1.75em;
+    padding: 0;
+    list-style-type: none;
+    border-block: 3px double var(--gilt);
+    background: linear-gradient(115deg,#fbf4e4,#f8f4ed 53%,var(--wash));
+}
+.course-opening .prose > ul > li {
+    --mark: clamp(2.55em,9cqi,3.42em);
+    position: relative;
+    min-height: calc(var(--mark) + 1.5em);
+    padding: 1em 0 1em calc(var(--mark) + clamp(.6em,3cqi,1.3em));
+    align-content: center;
+    margin: 0 3.4%;
+    line-height: 1.57;
+    break-inside: avoid;
+}
+.course-opening .prose > ul > li + li {border-top: 1px dotted #c3a976;}
+.course-opening .prose > ul > li::before {
+    content: "";
+    display: block;
+    position: absolute;
+    left: 0;
+    top: calc(50% - var(--mark) / 2);
+    width: var(--mark);
+    height: var(--mark);
+    background: url("course-marks.svg") var(--mark-x,0%) center / 400% 100% no-repeat;
+}
+.course-opening .prose > ul > li:nth-child(2) {--mark-x: 33.333333%;}
+.course-opening .prose > ul > li:nth-child(3) {--mark-x: 66.666667%;}
+.course-opening .prose > ul > li:nth-child(4) {--mark-x: 100%;}
+@container introduction (width < 22rem) {
+    .course-opening .prose > ul > li {display: block; padding: .9em .24em;}
+    .course-opening .prose > ul > li::before {
+        position: static;
+        float: left;
+        margin: .2em .65em .15em 0;
+    }
+}
+
+/* Unadorned comparisons in The Warrior. Leave the numbered sequences,
+   chapters' bespoke lists and primary-text dialogue alone. */
+.lesson[data-book="warrior"] .prose > :is(ul:not([class]),ul.tragic-choices) {
+    margin: 1.05em 0 1.7em;
+    padding: .2em 3% .2em calc(3% + 1.46em);
+    background: linear-gradient(110deg,var(--wash),#fcf8ee);
+    border-block: 3px double var(--gilt);
+    list-style-type: "◆";
+}
+.lesson[data-book="warrior"] .prose > :is(ul:not([class]),ul.tragic-choices) > li {
+    margin: 0;
+    padding: .85em .1em .85em .72em;
+    line-height: 1.61;
+}
+.lesson[data-book="warrior"] .prose > :is(ul:not([class]),ul.tragic-choices) > li + li {
+    border-top: 1px solid var(--hair);
+}
+.lesson .prose > :is(ul:not([class]),ul.tragic-choices) > li::marker {color: #916321; font-size: .89em;}
+.lesson .prose .warrior-steps > li {padding-inline-start: 3.72em;}
+.lesson .tragic-choices strong {color: var(--rubric); font-family: var(--font-heading);}
+.lesson :is(.warrior-mind,.warrior-path,.street-respect,.human-hopes,.warrior-weave) ul > li {
+    padding-inline-start: .38em;
+}
+.lesson :is(.warrior-mind,.warrior-path,.street-respect,.human-hopes,.warrior-weave) ul > li::marker {
+    content: "❧  ";
+    font-family: Georgia,serif;
+    font-size: 1.08em;
+    color: var(--rubric);
+}
+.lesson .warrior-mind ul ul > li::marker {content: "◇  "; color: #856024;}
+.lesson :is(.warrior-path,.warrior-mind,.street-respect) > ul > li + li {
+    border-block-start: 1px dotted #c9b58d;
+    padding-block-start: .52em;
+}
+.lesson .warrior-parallels li {padding-left: 1.14em; position: relative;}
+.lesson .warrior-parallels li::before {
+    content: "";
+    position: absolute;
+    left: .14em;
+    top: .68em;
+    width: .39em;
+    height: .39em;
+    transform: rotate(45deg);
+    background: var(--gilt);
+}
+.lesson .warrior-parallels li + li::before {top: 1.33em;}
+@media print, (forced-colors: active) {
+    .course-opening .prose > ul {list-style: disc; padding-left: 1.5em;}
+    .course-opening .prose > ul > li {display: list-item; padding-inline-start: .36em;}
+    .course-opening .prose > ul > li::before {content: none;}
+    .course-opening .lesson .prose > h2 + p::first-letter {color: inherit; background: none;}
+}

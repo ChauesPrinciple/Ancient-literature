@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<defs>
+  <clipPath id="field"><circle cx="80" cy="80" r="69"/></clipPath>
+  <path id="star" d="M0-5 1-1 4 0 1 1 0 5-1 1-4 0-1-1Z" stroke="none" fill="#f9df90"/>
+</defs>
+<circle cx="80" cy="80" r="78" stroke="#f1cf80" stroke-width="2" fill="#183e57"/>
+<circle cx="80" cy="80" r="74" stroke="#ba8b48"/>
+<circle cx="80" cy="80" r="71.7" stroke="#f5d788" stroke-width="1.4" stroke-dasharray=".1 5.263" />
+<g clip-path="url(#field)" stroke="#281f2a" stroke-width="1.6">
+<path fill="#172f51" d="M0 0h160v160H0Z"/>
+<use href="#star" transform="translate(39 36) scale(0.75)"/><use href="#star" transform="translate(49 25) scale(0.5)"/><use href="#star" transform="translate(56 34) scale(0.65)"/><use href="#star" transform="translate(116 39) scale(1)"/><use href="#star" transform="translate(121 27) scale(0.5)"/><use href="#star" transform="translate(136 47) scale(0.8)"/><use href="#star" transform="translate(27 58) scale(1)"/><use href="#star" transform="translate(17 77) scale(0.55)"/><use href="#star" transform="translate(24 86) scale(1)"/><use href="#star" transform="translate(137 72) scale(1)"/><use href="#star" transform="translate(143 86) scale(0.65)"/><use href="#star" transform="translate(100 19) scale(0.5)"/>
+<path fill="#3d7671" d="M0 83 28 96 40 92 63 111 109 86 124 92 158 83V155H0Z"/>
+<path fill="#145664" d="M0 103H160V160H0Z"/>
+<path stroke="#79b5a3" d="M12 109h25m-11 6h22m80-6h23m-33 6h25M44 136h70m-54 5h43"/>
+<g stroke-width="1.1" stroke="#752e28">
+<g id="ray">
+<path fill="#df6636" d="M72 41Q83 33 80 19C94 29 84 32 89 44Z"/>
+<path fill="#f7cd62" d="M74 42Q85 34 82 25Q85 28 84 41Z" stroke="none"/>
+</g>
+<use href="#ray" transform="rotate(22.5 80 78)"/><use href="#ray" transform="rotate(45 80 78)"/><use href="#ray" transform="rotate(67.5 80 78)"/><use href="#ray" transform="rotate(90 80 78)"/><use href="#ray" transform="rotate(112.5 80 78)"/><use href="#ray" transform="rotate(135 80 78)"/><use href="#ray" transform="rotate(157.5 80 78)"/><use href="#ray" transform="rotate(180 80 78)"/><use href="#ray" transform="rotate(202.5 80 78)"/><use href="#ray" transform="rotate(225 80 78)"/><use href="#ray" transform="rotate(247.5 80 78)"/><use href="#ray" transform="rotate(270 80 78)"/><use href="#ray" transform="rotate(292.5 80 78)"/><use href="#ray" transform="rotate(315 80 78)"/><use href="#ray" transform="rotate(337.5 80 78)"/>
+</g>
+<circle cx="80" cy="78" r="44" fill="#ebb44f"/>
+<circle cx="80" cy="78" r="41" fill="#ac3729" stroke="#faeba9"/>
+<circle cx="80" cy="78" r="38.7" stroke="#f7ce70" stroke-width="2.4" stroke-dasharray=".1 6.3"/>
+<circle cx="80" cy="78" r="36" fill="#efb744"/>
+<circle cx="80" cy="78" r="32" fill="#1c4b71"/>
+<g id="spoke">
+<path fill="#edc260" d="M77 68 76 65 78 62 76 55 76 50 73 46H87L84 50V55L82 62 84 65 83 68Z"/>
+<path stroke="#fff1b5" d="M79 49v6m0 8v2"/>
+<path fill="#a63227" d="M80 48 83 52 80 56 77 52Z" stroke="none"/>
+<path fill="#f8d577" stroke="none" d="M84 67 86 58 91 52 91 60Z"/>
+</g>
+<use href="#spoke" transform="rotate(45 80 78)"/><use href="#spoke" transform="rotate(90 80 78)"/><use href="#spoke" transform="rotate(135 80 78)"/><use href="#spoke" transform="rotate(180 80 78)"/><use href="#spoke" transform="rotate(225 80 78)"/><use href="#spoke" transform="rotate(270 80 78)"/><use href="#spoke" transform="rotate(315 80 78)"/>
+<circle cx="80" cy="78" r="13" fill="#f5cf79"/>
+<circle cx="80" cy="78" r="9" fill="#118381"/>
+<circle cx="80" cy="78" r="6" fill="#1e425c" stroke="#68be98"/>
+<ellipse cx="78" cy="76" rx="2" ry="2.7" fill="#ffeaac" stroke="none"/>
+<g id="lotus">
+<path fill="#36786d" d="M80 134Q59 115 32 123Q50 142 80 134Z"/>
+<path d="M38 125 74 134m-19-5-6-4m12 6-5 2" stroke="#c6b962" stroke-width="1.2"/>
+<path fill="#c54737" d="M80 133Q49 138 39 111Q58 108 80 133"/>
+<path fill="#fa8759" d="M80 133Q55 129 55 104Q78 110 80 133Z"/>
+<path stroke="#fed078" d="M59 111Q63 121 72 127M46 114Q51 122 59 124"/>
+</g>
+<use href="#lotus" transform="translate(160) scale(-1 1)"/>
+<path fill="#f6b66d" d="M80 134Q60 122 80 99Q100 122 80 134Z"/>
+<path fill="#c5442c" d="M80 130Q70 122 80 107Q90 122 80 130Z" stroke="none"/>
+<path stroke="#f6d87a" d="M80 117v10"/>
+</g>
+<circle cx="80" cy="80" r="69" stroke="#f1cf80" stroke-width="1.5"/>
+</svg>
