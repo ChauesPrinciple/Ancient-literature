@@ -7,7 +7,7 @@
       {
         "term": "Simile",
         "before": {
-          "prompt": "In The Epic of Gilgamesh, the grieving king “Roared like a lioness robbed of her whelps” (line 636). Which term names the comparison?",
+          "prompt": "In The Epic of Gilgamesh, the grieving king “Roared like a lioness robbed of her whelps” (636). Which term names the comparison?",
           "options": [
             "Hyperbole",
             "Simile",
@@ -18,7 +18,7 @@
           "why": "“Like” links the king’s roar to the cry of a lioness. The detail about her lost cubs makes the roar an expression of grief."
         },
         "after": {
-          "prompt": "In Works and Days, Hesiod says of an idle man, “he is like the stingless drones who waste the labor of the bees” (line 170). Which term names the comparison?",
+          "prompt": "In Works and Days, Hesiod says of an idle man, “he is like the stingless drones who waste the labor of the bees” (170). Which term names the comparison?",
           "options": [
             "Personification",
             "Metaphor",
@@ -32,7 +32,7 @@
       {
         "term": "Diction",
         "before": {
-          "prompt": "Dante opens the Inferno with “the journey of our life” and then “I found myself within a forest dark” (lines 1–2). What does the shift from “our” to “I” invite us to do?",
+          "prompt": "Dante opens the Inferno with “the journey of our life” and then “I found myself within a forest dark” (1.1-2). What does the shift from “our” to “I” invite us to do?",
           "options": [
             "Hear two travelers taking turns telling the story.",
             "Identify the group that helped Dante find the path.",
@@ -43,7 +43,7 @@
           "why": "“Our” gives readers a place in the journey before “I” puts a single traveler in the forest. The change in pronouns lets the episode speak to both."
         },
         "after": {
-          "prompt": "In the Popol Vuh, the gods make “four perfect men” and then decide, “These men were too perfect” (lines 29–30, 35). How does adding “too” change the judgment?",
+          "prompt": "In the Popol Vuh, the gods make “four perfect men” and then decide, “These men were too perfect” (29-30, 35). How does adding “too” change the judgment?",
           "options": [
             "It makes the creators’ success a possible threat to them.",
             "It suggests that one of the four men surpassed the others.",
@@ -57,7 +57,7 @@
       {
         "term": "Heroic System",
         "before": {
-          "prompt": "A reader using Becker argues that Gilgamesh can risk death because he expects his reputation to survive him. Which phrase from his speech before the cedar expedition best supports that claim (The Epic of Gilgamesh, lines 284–94)?",
+          "prompt": "A reader using Becker argues that Gilgamesh can risk death because he expects his reputation to survive him. Which phrase from his speech before the cedar expedition best supports that claim (“Epic of Gilgamesh” 284-94)?",
           "options": [
             "“Who, O my friend, is unconquered by death?”",
             "“I’ll be your protector, marching in front of you!”",
@@ -68,7 +68,7 @@
           "why": "“Fall” allows for his death, while “forever” gives his name a future. That pairing explains why the danger of the expedition can make it worth taking."
         },
         "after": {
-          "prompt": "A reader using Becker argues that Gilgamesh wants the whole community to help preserve Enkidu’s standing after death. Which promise most directly supports that claim (The Epic of Gilgamesh, lines 640–45)?",
+          "prompt": "A reader using Becker argues that Gilgamesh wants the whole community to help preserve Enkidu’s standing after death. Which promise most directly supports that claim (“Epic of Gilgamesh” 640-45)?",
           "options": [
             "“Friend, I will give you a magnificent funeral”",
             "“I will make all the people of Uruk lament in your honor”",
@@ -82,7 +82,7 @@
       {
         "term": "Metafiction",
         "before": {
-          "prompt": "At the height of a fight in Don Quixote, the narrator says “the author of the history leaves this battle impending” because he “could find nothing more written” (lines 2582–83). What makes this interruption metafictional?",
+          "prompt": "At the height of a fight in Don Quixote, the narrator says “the author of the history leaves this battle impending” because he “could find nothing more written” (2582-83). What makes this interruption metafictional?",
           "options": [
             "The search for material to finish the story becomes part of the story.",
             "A delay in the action gives the reader time to fear for the knight.",
@@ -93,7 +93,7 @@
           "why": "The fight stops because the written account stops. By making the missing account a problem for the narrator, Cervantes draws attention to how the book gets made."
         },
         "after": {
-          "prompt": "In Don Quixote, the bachelor reports that readers find a tale “out of place” in the knight’s history. Don Quixote replies that “the author of my history was no sage” (lines 14129–33). What makes this exchange metafictional?",
+          "prompt": "In Don Quixote, the bachelor reports that readers find a tale “out of place” in the knight’s history. Don Quixote replies that “the author of my history was no sage” (14129-33). What makes this exchange metafictional?",
           "options": [
             "A second speaker gives the reader a different view of the knight.",
             "The knight insults a writer in the language of chivalric romance.",
@@ -107,7 +107,7 @@
       {
         "term": "Juxtaposition",
         "before": {
-          "prompt": "In Works and Days, Zeus arranges for the “sheer, hopeless snare” to be delivered “as a gift” (lines 27–28). Which essay claim best uses those two descriptions to examine a modern issue?",
+          "prompt": "In Works and Days, Zeus arranges for the “sheer, hopeless snare” to be delivered “as a gift” (27-28). Which essay claim best uses those two descriptions to examine a modern issue?",
           "options": [
             "The divine messenger helps explain why celebrity endorsements attract audiences to new products.",
             "The sequence of events offers a way to compare ancient gift customs with modern sales promotions.",
@@ -118,7 +118,7 @@
           "why": "The recipient sees a gift while the reader sees a trap. A free trial that renews for a fee gives the essay a specific case in which to test the gap between a promise and its cost."
         },
         "after": {
-          "prompt": "In Don Quixote, the knight sees “monstrous giants” where Sancho sees “windmills” (lines 2398–2405). Which essay claim best uses those two descriptions to examine a modern issue?",
+          "prompt": "In Don Quixote, the knight sees “monstrous giants” where Sancho sees “windmills” (2398-2405). Which essay claim best uses those two descriptions to examine a modern issue?",
           "options": [
             "The friends’ unequal status helps explain why online audiences prefer advice from well-known commentators.",
             "The competing labels show how a misleading caption can turn an ordinary video into apparent evidence of danger.",
@@ -136,7 +136,7 @@
       "work": "Works and Days",
       "author": "Hesiod",
       "quote": "The better path is to go by on the other side towards Justice; for Justice beats Outrage when she comes at length to the end of the race.",
-      "location": "Course lines 114–115, translated by Hugh G. Evelyn-White",
+      "location": "114-15, translated by Hugh G. Evelyn-White",
       "href": "modules/module-2-cosmogonies/05-hesiod-works-and-days-text.html#line-114",
       "explanation": "Hesiod gives Justice a rival and a finish line. The words “at length” leave room for Outrage to lead for much of the race. What happens to the people who need Justice while they wait?",
       "topic": "If a school overturns a suspension after a student has missed final exams, has Justice won? Use Hesiod’s race to argue what a fair appeals process owes students while they wait."
@@ -149,7 +149,7 @@
       {
         "term": "Epithet",
         "before": {
-          "prompt": "In Book I of the Iliad, “swift-footed Achilles rose and spoke” (line 44). Later, “Swift-footed Achilles spoke in reply” (line 59). How does “swift-footed” work here?",
+          "prompt": "In Book I of the Iliad, “swift-footed Achilles rose and spoke” (1.34). Later, “Swift-footed Achilles spoke in reply” (1.49). How does “swift-footed” work here?",
           "options": [
             "A simile compares his speaking pace to a race.",
             "An epithet identifies the speaker by a familiar trait.",
@@ -160,7 +160,7 @@
           "why": "The description travels with Achilles’ name even when he stands up to speak. Speed helps identify him. Neither passage describes a race."
         },
         "after": {
-          "prompt": "In the Iliad, “The goddess, bright-eyed Athene, replied” (Book I, line 128). Later, “Bright-eyed Athene departed with those words” (Book V, line 442). How does “bright-eyed” work here?",
+          "prompt": "In the Iliad, “The goddess, bright-eyed Athene, replied” (1.115). Later, “Bright-eyed Athene departed with those words” (5.415). How does “bright-eyed” work here?",
           "options": [
             "A metaphor presents Athene as a source of light.",
             "A simile compares Athene’s eyes to stars.",
@@ -174,7 +174,7 @@
       {
         "term": "Dharma",
         "before": {
-          "prompt": "In the Bhagavad Gita, Krishna says, “Let right deeds be Thy motive, not the fruit which comes from them. And live in action! Labour!” (chapter II, lines 370–372). Which choice best explains how Arjuna can fulfill his dharma?",
+          "prompt": "In the Bhagavad Gita, Krishna says, “Let right deeds be Thy motive, not the fruit which comes from them. And live in action! Labour!” (2.302-04). Which choice best explains how Arjuna can fulfill his dharma?",
           "options": [
             "Wait to act until he knows which choice will bring victory.",
             "Choose the task that earns the highest praise for his family.",
@@ -185,7 +185,7 @@
           "why": "The word “motive” directs attention to why Arjuna acts. “Labour!” rules out walking away from the task as a way to escape desire."
         },
         "after": {
-          "prompt": "In the Bhagavad Gita, Krishna says, “such earthly duty do Free from desire, and thou shalt well perform Thy heavenly purpose” (chapter III, lines 511–513). Which reading of dharma accounts for both parts of his advice?",
+          "prompt": "In the Bhagavad Gita, Krishna says, “such earthly duty do Free from desire, and thou shalt well perform Thy heavenly purpose” (3.435-37). Which reading of dharma accounts for both parts of his advice?",
           "options": [
             "Carrying out his obligations without seeking personal gain serves a larger order.",
             "Leaving earthly obligations behind allows Arjuna to pursue his spiritual aims.",
@@ -199,23 +199,23 @@
       {
         "term": "Comitatus",
         "before": {
-          "prompt": "In Beowulf, Wiglaf reminds the warriors of the lord “Who gave us these ring-treasures” (section XXXVI, line 2877). Which detail most directly shows that the bond of comitatus placed an obligation on them in return?",
+          "prompt": "In Beowulf, Wiglaf reminds the warriors of the lord “Who gave us these ring-treasures” (36.1669). Which detail most directly shows that the bond of comitatus placed an obligation on them in return?",
           "options": [
-            "“He was hot for the battle” (line 2845)",
-            "“the youthful champion might charge in the battle” (line 2865)",
-            "“We promised in the hall the lord of us all” (line 2875)",
-            "“Wiglaf uttered many a right-saying” (line 2870)"
+            "“He was hot for the battle” (36.1645)",
+            "“the youthful champion might charge in the battle” (36.1661)",
+            "“We promised in the hall the lord of us all” (36.1668)",
+            "“Wiglaf uttered many a right-saying” (36.1665)"
           ],
           "answer": 2,
           "why": "“We promised” makes the commitment collective. Wiglaf reminds the men of what they pledged to the lord who armed them. His own eagerness for battle would tell us about just one warrior."
         },
         "after": {
-          "prompt": "In Beowulf, Wiglaf points to “the liegelord who gave you the jewels” (section XXXIX, line 3214). Which detail most directly shows how the warriors failed to keep their side of the comitatus bond?",
+          "prompt": "In Beowulf, Wiglaf points to “the liegelord who gave you the jewels” (39.1891). Which detail most directly shows how the warriors failed to keep their side of the comitatus bond?",
           "options": [
-            "“The ornament-armor wherein ye are standing” (line 3215)",
-            "“Too few of protectors Came round the king at the critical moment.” (lines 3236–3237)",
-            "“He waxed the weaker when with weapon I smote on” (line 3234)",
-            "“I life-protection but little was able” (line 3229)"
+            "“The ornament-armor wherein ye are standing” (39.1892)",
+            "“Too few of protectors Came round the king at the critical moment.” (39.1906-07)",
+            "“He waxed the weaker when with weapon I smote on” (39.1904)",
+            "“I life-protection but little was able” (39.1901)"
           ],
           "answer": 1,
           "why": "The king gave the men valuables and armor. In return they owed him protection, but “Too few of protectors” came when he needed them. Wiglaf’s own limits in battle are a separate issue."
@@ -224,7 +224,7 @@
       {
         "term": "Metaphor",
         "before": {
-          "prompt": "In Hamlet, Guildenstern says he cannot play a pipe. Hamlet tells him, “You would play upon me” and “you would seem to know my stops” (3.2, lines 2262–2263). What does the pipe metaphor suggest about Guildenstern’s questions?",
+          "prompt": "In Hamlet, Guildenstern says he cannot play a pipe. Hamlet tells him, “You would play upon me” and “you would seem to know my stops” (3.2.2242-43). What does the pipe metaphor suggest about Guildenstern’s questions?",
           "options": [
             "He expects to draw out the answers he wants as a player produces notes.",
             "He wants Hamlet to teach him how to perform for the court.",
@@ -235,7 +235,7 @@
           "why": "The “stops” are openings a player controls to change the pitch. Hamlet resents the assumption that a questioner can control what comes out of him just as easily."
         },
         "after": {
-          "prompt": "In Hamlet, Rosencrantz is a sponge that “soaks up the King's countenance, his rewards, his authorities” (4.2, lines 2720–2721). Hamlet adds, “it is but squeezing you and, sponge, you shall be dry again” (lines 2724–2725). What does the metaphor suggest about court service?",
+          "prompt": "In Hamlet, Rosencrantz is a sponge that “soaks up the King's countenance, his rewards, his authorities” (4.2.2692-93). Hamlet adds, “it is but squeezing you and, sponge, you shall be dry again” (4.2.2696-97). What does the metaphor suggest about court service?",
           "options": [
             "Royal favor lets Rosencrantz hold on to influence as his duties grow.",
             "Rosencrantz absorbs the blame for decisions the king wishes to hide.",
@@ -249,7 +249,7 @@
       {
         "term": "Diction",
         "before": {
-          "prompt": "In The Song of Roland, Oliver urges Roland to sound the horn for help. Roland replies, “A fool I should be found” and “In France the Douce would perish my renown” (laisse LXXXIII, lines 1197–1198). Which essay claim best connects his diction to an athlete’s decision about reporting an injury?",
+          "prompt": "In The Song of Roland, Oliver urges Roland to sound the horn for help. Roland replies, “A fool I should be found” and “In France the Douce would perish my renown” (83.1053-54). Which essay claim best connects his diction to an athlete’s decision about reporting an injury?",
           "options": [
             "The word “fool” suggests Roland doubts his judgment, much as an athlete might misread an injury.",
             "The word “renown” makes asking for help a threat to reputation, a fear that may keep athletes quiet about injuries.",
@@ -260,7 +260,7 @@
           "why": "What Roland says would “perish” is his reputation. That gives the essay a specific reason to investigate why an athlete might conceal an injury. Evidence about athletes would still have to come from research."
         },
         "after": {
-          "prompt": "In The Song of Roland, Roland refuses to call for aid, insisting, “Never by me shall men reproach my clan” (laisse LXXXV, line 1223). Which essay claim best uses his diction to examine why a worker might hesitate to report a safety problem?",
+          "prompt": "In The Song of Roland, Roland refuses to call for aid, insisting, “Never by me shall men reproach my clan” (85.1076). Which essay claim best uses his diction to examine why a worker might hesitate to report a safety problem?",
           "options": [
             "“Never” stresses Roland’s commitment to procedure, much as workers may wait for a supervisor’s approval.",
             "The phrase “by me” suggests Roland doubts anyone will hear his warning, much as workers may distrust reporting systems.",
@@ -278,7 +278,7 @@
       "work": "The Iliad",
       "author": "Homer, translated by A. S. Kline",
       "quote": "Then Teucer would scurry back, like a child to its mother, taking shelter again behind Ajax’s shining shield.",
-      "location": "Book VIII, lines 1319–1320",
+      "location": "8.1261-62",
       "href": "modules/module-6-the-iliad/04-the-iliad.html#line-1319",
       "explanation": "Ajax moves his shield aside so Teucer can shoot. The word “again” makes shelter part of their routine. Comparing the archer to a child returning to its mother lets us see how much his skill in battle depends on the care another warrior provides.",
       "topic": "How might the image of Teucer sheltering behind Ajax help explain why a firefighter who relies on a partner’s protection can still be seen as brave?"
@@ -291,7 +291,7 @@
       {
         "term": "Simile",
         "before": {
-          "prompt": "In Medea, the Nurse describes her mistress glaring at the servants. “She’s just like a bull / or lioness with cubs” (lines 215–16). Which term best describes the Nurse’s phrasing?",
+          "prompt": "In Medea, the Nurse describes her mistress glaring at the servants. “She’s just like a bull / or lioness with cubs” (215-16). Which term best describes the Nurse’s phrasing?",
           "options": [
             "An epithet that gives Medea a lasting title",
             "A simile that lets us picture the look Medea gives them",
@@ -302,7 +302,7 @@
           "why": "“Like” asks us to see the resemblance between Medea’s glare and an animal’s warning look. The Nurse is telling us what it feels like to approach her."
         },
         "after": {
-          "prompt": "In Medea, Jason plans to haul in his sails “like a skilled helmsman on a ship” (lines 621–24). What device does the phrase in quotation marks use?",
+          "prompt": "In Medea, Jason plans to haul in his sails “like a skilled helmsman on a ship” (621-24). What device does the phrase in quotation marks use?",
           "options": [
             "An allusion to the name of the ship Jason sailed",
             "A metaphor equating Medea’s voice with a storm",
@@ -316,7 +316,7 @@
       {
         "term": "Frame Narrative",
         "before": {
-          "prompt": "In One Thousand and One Nights, the Wazir fears his daughter will meet the fate of the bull and the ass. After she asks what happened, he begins, “KNOW, O my daughter, that there was once a merchant” (lines 359–62). What does “O my daughter” tell us about the frame narrative?",
+          "prompt": "In One Thousand and One Nights, the Wazir fears his daughter will meet the fate of the bull and the ass. After she asks what happened, he begins, “KNOW, O my daughter, that there was once a merchant” (359-62). What does “O my daughter” tell us about the frame narrative?",
           "options": [
             "The merchant’s family learns why the Wazir is angry with his daughter.",
             "The daughter has taken over the telling of the animal tale.",
@@ -327,7 +327,7 @@
           "why": "The Wazir is still addressing Scheherazade when he introduces the merchant. The danger she faces in the outer story gives him a reason to tell the inner one."
         },
         "after": {
-          "prompt": "In One Thousand and One Nights, the king agrees to hear a story. Scheherazade begins, “IT hath reached me, O auspicious King, that there was a fisherman” (lines 575–80). What does the address to the king reveal about the frame narrative?",
+          "prompt": "In One Thousand and One Nights, the king agrees to hear a story. Scheherazade begins, “IT hath reached me, O auspicious King, that there was a fisherman” (575-80). What does the address to the king reveal about the frame narrative?",
           "options": [
             "Scheherazade keeps the listener in the royal chamber present as she introduces the fisherman.",
             "The fisherman is asking his ruler for permission to tell a story.",
@@ -341,7 +341,7 @@
       {
         "term": "Diction",
         "before": {
-          "prompt": "In The Wife of Bath’s Tale, a reader argues that the knight describes what women want in marriage in the language of political power. Which words from his answer at court offer the strongest evidence (lines 1043–48)?",
+          "prompt": "In The Wife of Bath’s Tale, a reader argues that the knight describes what women want in marriage in the language of political power. Which words from his answer at court offer the strongest evidence (1043-48)?",
           "options": [
             "“sovereignty” and “mastery”",
             "“husband” and “lover”",
@@ -352,7 +352,7 @@
           "why": "“Sovereignty” and “mastery” name powers a ruler might exercise. The knight applies them to the relationship between a woman and her husband or lover."
         },
         "after": {
-          "prompt": "At the end of The Wife of Bath’s Tale, the knight leaves a decision to his wife. Which pair of words from their exchange most clearly presents that choice as a transfer of authority (lines 1236–44)?",
+          "prompt": "At the end of The Wife of Bath’s Tale, the knight leaves a decision to his wife. Which pair of words from their exchange most clearly presents that choice as a transfer of authority (1236-44)?",
           "options": [
             "“lady” and “wife”",
             "“pleasant” and “honour”",
@@ -366,7 +366,7 @@
       {
         "term": "Juxtaposition",
         "before": {
-          "prompt": "In Medea, men say women live “safe and secure at home” while men go to war. Medea would rather stand “three times in battle” than “give birth once” (lines 287–91). What does placing those risks side by side allow her to challenge?",
+          "prompt": "In Medea, men say women live “safe and secure at home” while men go to war. Medea would rather stand “three times in battle” than “give birth once” (287-91). What does placing those risks side by side allow her to challenge?",
           "options": [
             "The belief that soldiers fight to keep their families safe",
             "The expectation that a mother should give birth more than once",
@@ -377,7 +377,7 @@
           "why": "Childbirth belongs to the supposedly safe life at home. By setting one birth beside three battles, Medea makes the danger left out of the men’s account hard to miss."
         },
         "after": {
-          "prompt": "In The Book of the City of Ladies, Novella lectures from her father’s chair but has a “little curtain drawn in front of her” to avoid distracting the students (lines 124–28). What tension does the juxtaposition of chair and curtain bring out?",
+          "prompt": "In The Book of the City of Ladies, Novella lectures from her father’s chair but has a “little curtain drawn in front of her” to avoid distracting the students (124-28). What tension does the juxtaposition of chair and curtain bring out?",
           "options": [
             "Her father wants her to teach a subject she would rather study privately.",
             "Her learning earns her a public role while her appearance is treated as a problem.",
@@ -391,7 +391,7 @@
       {
         "term": "Point of View",
         "before": {
-          "prompt": "The Wife of Bath asks, “Who wrote the histories, tell me who?” and imagines women writing the stories instead (Prologue, lines 698–701). Which essay claim best uses her point of view to examine a school’s current history curriculum?",
+          "prompt": "The Wife of Bath asks, “Who wrote the histories, tell me who?” and imagines women writing the stories instead (698-701). Which essay claim best uses her point of view to examine a school’s current history curriculum?",
           "options": [
             "The Wife’s interest in writers shows why a history course should teach the biographies of its textbook authors.",
             "The Wife’s question proves that women who write school histories judge men more harshly than men judge women.",
@@ -402,7 +402,7 @@
           "why": "She asks how changing the people who tell the story might change the story itself. A student could test that claim by comparing an official account with accounts by women who lived through the same event."
         },
         "after": {
-          "prompt": "In The Book of the City of Ladies, Christine cannot reconcile what she knows of women with what scholars write. She admits, “Yet I still argued vehemently against women” (lines 29–34). Which essay claim best uses her point of view to examine how a school handles reports of bias today?",
+          "prompt": "In The Book of the City of Ladies, Christine cannot reconcile what she knows of women with what scholars write. She admits, “Yet I still argued vehemently against women” (29-34). Which essay claim best uses her point of view to examine how a school handles reports of bias today?",
           "options": [
             "Christine’s self-doubt helps explain why a student might discount her own experience when respected staff repeatedly deny a pattern of bias.",
             "Christine’s admission shows that students who report bias are likely to change their accounts if questioned.",
@@ -420,7 +420,7 @@
       "work": "The Book of the City of Ladies",
       "author": "Christine de Pizan",
       "quote": "Lady Reason explains that some men who blame women do it with good intentions, though good intentions are no excuse for error.",
-      "location": "Excerpt {7}, lines 146–47",
+      "location": "Excerpt {7}, 146-47",
       "href": "modules/module-14-the-book-of-the-city-of-ladies/03-the-book-of-the-city-of-ladies.html#line-146",
       "explanation": "Christine can ask a woman named Reason to weigh what men have written about women. The verb “explains” gives Reason the role of a teacher. Here she separates a writer’s intentions from the accuracy of his claims. That distinction gives Christine a way to question a respected writer without having to prove that he meant harm.",
       "topic": "How could Lady Reason’s distinction between good intentions and errors help a school assess a well-meant recommendation letter that relies on gender stereotypes?"
