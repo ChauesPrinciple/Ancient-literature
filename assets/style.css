@@ -1736,15 +1736,185 @@ textarea:focus-visible {
     font-size: 1.16rem;
 }
 
-.lesson .lesson-parts {
-    padding-inline-start: 1.5em;
-    margin-bottom: 1em;
+/* The introduction's three linked miniatures keep one sentence in reading order. */
+.lesson .course-triptych {
+    container: course-panels / inline-size;
+    text-indent: 0;
+    text-align: center;
+    margin: 2em 0 0;
+    color: #55251e;
 }
-
-.lesson .lesson-parts p {
-    margin: 0;
+.course-invitation {
+    display: inline-block;
+    inline-size: 100%;
+    font: italic 1.12rem/1.55 var(--font-heading);
+    text-wrap: balance;
 }
-
+.course-invitation::before,
+.course-thread::after {
+    content: "";
+    display: block;
+    height: 20px;
+    margin: 0 auto 1.15rem;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24'%3E%3Cg fill='%2386622a'%3E%3Cpath d='M60 0Q61 10 70 12Q61 14 60 24Q59 14 50 12Q59 10 60 0Z'/%3E%3Cpath id='leaf' d='M53 10Q41 -3 31 6Q42 4 47 10Q31 5 22 12Q32 19 47 14Q42 20 31 18Q41 27 53 14L46 12Z M19 12L12 9L5 12L12 15Z'/%3E%3Cuse href='%23leaf' transform='translate(120 0) scale(-1 1)'/%3E%3C/g%3E%3C/svg%3E") center / 100px 20px no-repeat,
+      linear-gradient(90deg,transparent,#b29159 calc(50% - 52px),transparent calc(50% - 52px) calc(50% + 52px),#b29159 calc(50% + 52px),transparent) center / 100% 1px no-repeat;
+}
+.chapter-leaves {
+    display: inline-block;
+    width: 100%;
+    line-height: 0;
+    margin: 1.5rem 0 0;
+    font-size: 0;
+    vertical-align: top;
+}
+.chapter-leaf.drive {
+    --ink: #421814;
+    --art: url("media/module-2-analysis-popol-vuh.png");
+    --focus: 5% 0%;
+}
+.chapter-leaf.warrior {
+    --ink: #152937;
+    --art: url("media/Iliad%20Background%20and%20Summary_image_20230724202437.png");
+    --focus: 82% 0%;
+}
+.chapter-leaf.woman {
+    --ink: #352035;
+    --art: url("../OER%20Images/Christine%20in%20her%20studies.jpg");
+    --focus: 50% 0%;
+}
+.course-triptych .chapter-leaf {
+    --arch: 50% 50% 2px 2px / 15.55cqi 15.55cqi 2px 2px;
+    position: relative;
+    isolation: isolate;
+    display: inline-block;
+    width: 31.1%;
+    white-space: nowrap;
+    aspect-ratio: 4/5.7;
+    vertical-align: top;
+    padding: 34.4cqi 0 0;
+    color: #fffaeb;
+    background: var(--ink);
+    border-radius: var(--arch);
+    box-shadow: 0 0 0 1px #997638, 0 5px 10px -5px #43260e66;
+    text-decoration: none;
+    font: 400 clamp(1.05rem, 3.14cqi, 1.65rem)/1.25 var(--font-heading);
+    transition: transform .22s ease, box-shadow .22s ease;
+}
+.chapter-leaf + .prose-join + .chapter-leaf { margin-inline-start: 3.2%; }
+.chapter-leaf::before, .chapter-leaf::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    border-radius: var(--arch);
+    z-index: -1;
+}
+.chapter-leaf::before {
+    inset: 0;
+    background:
+        linear-gradient(to top, var(--ink) 15%, transparent 52%),
+        var(--art) var(--focus) / auto 90% no-repeat;
+}
+.chapter-leaf::after {
+    inset: 5px;
+    border: 1px solid #f9d993dc;
+    box-shadow: 0 0 0 1px #4227144d, inset 0 0 0 1px #42271440;
+}
+.chapter-leaf .folio {
+    position: absolute;
+    left: 50%;
+    top: 27.9cqi;
+    transform: translateX(-50%);
+    display: inline-grid;
+    place-items: center;
+    inline-size: 5.1cqi;
+    block-size: 5.1cqi;
+    margin-bottom: 1.45cqi;
+    color: #ffe5a1;
+    background: var(--ink);
+    border-radius: 50%;
+    border: 1px solid #ebc677;
+    box-shadow: 0 0 0 2px var(--ink),0 0 0 3px #dfb966;
+    font: 400 2.4cqi/1 var(--font-display);
+}
+.chapter-leaf .folio::before { content: attr(data-numeral); }
+.chapter-leaf .folio::after {
+    content: "";
+    position: absolute;
+    width: 17cqi;
+    height: 1px;
+    background: linear-gradient(90deg,transparent,#f5cb74 30%,transparent 31% 69%,#f5cb74 70%,transparent);
+}
+.chapter-leaf .leaf-title::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 2.3cqi;
+    width: 2.8cqi;
+    height: 1.3cqi;
+    margin: 1.15cqi auto 0;
+    background: #ecc575;
+    clip-path: polygon(0 44%,77% 44%,57% 0,72% 0,100% 50%,72% 100%,57% 100%,77% 56%,0 56%);
+}
+.course-triptych .chapter-leaf:is(:hover,:focus-visible) {
+    color: #ffedbc;
+    box-shadow: 0 0 0 2px #a3792d,0 9px 14px -4px #42260859;
+    transform: translateY(-4px);
+}
+.course-triptych .chapter-leaf:focus-visible {outline: 3px solid #26547d;outline-offset: 5px;}
+.lesson .course-thread {
+    text-align: center;
+    text-indent: 0;
+    text-wrap: balance;
+    font: 1.03rem/1.82 var(--font-heading);
+    margin: 1.45rem auto 1.8rem;
+    padding-inline: 0;
+}
+.course-thread strong {color: var(--accent-red);}
+.course-thread::after {margin: 1.15rem auto 0;}
+@container course-panels (max-width: 33rem) {
+    .course-triptych .chapter-leaf {
+        --arch: 3px;
+        white-space: normal;
+        width: 100%;
+        aspect-ratio: auto;
+        min-height: 6.8rem;
+        padding: 2rem .9rem .5rem 4rem;
+        text-align: left;
+        font-size: clamp(1.04rem, 5.1cqi, 1.45rem);
+    }
+    .chapter-leaf + .prose-join + .chapter-leaf {margin: .8rem 0 0;}
+    .chapter-leaf::before {
+        background: linear-gradient(to right,var(--ink) 50%, transparent 84%),
+            var(--art) 100% 32% / max(61%, 13.1rem) auto no-repeat;
+    }
+    .chapter-leaf.warrior::before {background-position: center,100% 23%;}
+    .chapter-leaf.woman::before {background-position: center,115% 24%;background-size: cover, 57% auto;}
+    .chapter-leaf .folio {width: 2rem;height: 2rem;left: 1rem;top:50%;transform:translateY(-50%);margin:0;font-size:1rem;}
+    .chapter-leaf .folio::after {content: none;}
+    .chapter-leaf .leaf-title {text-align: start;text-shadow: 0 1px 4px #150a09;}
+    .chapter-leaf .leaf-title::after {width: 1.25rem;height: .6rem;bottom: 2rem;left:4rem;transform:none;}
+}
+@media (prefers-reduced-motion: reduce) {
+    .course-triptych .chapter-leaf:is(:hover,:focus-visible) { transform: none; transition: none; }
+}
+@media print, (forced-colors: active) {
+    .lesson .course-triptych, .course-triptych .chapter-leaf, .course-invitation,
+    .course-triptych .chapter-leaves, .lesson .course-thread {
+        display: inline;
+        font: inherit;
+        color: inherit;
+        background: none;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        border: 0;
+    }
+    .lesson .course-triptych, .lesson .prose > .course-thread {display:block;text-align:start;margin:1em 0;}
+    .course-invitation::before, .course-thread::after, .course-triptych .chapter-leaf::before,
+    .course-triptych .chapter-leaf::after, .chapter-leaf .folio, .chapter-leaf .leaf-title::after {display: none;}
+}
 .lesson .lesson-verse,
 .lesson .lesson-epigraph {
     margin-block: 1.5em;
@@ -1886,3 +2056,473 @@ textarea:focus-visible {
 }
 
 .content-area .source-credit {font-size:.96rem;padding:.45rem .95rem;margin:1rem 0 1.5rem;}
+
+/* Hesiod · five ages on a single thread, from sun to anvil. */
+.lesson .hesiod-ages {
+    --seal-size: clamp(2.95rem, 10%, 4.6rem);
+    margin-block: 1.7em 2em;
+    container: ages / inline-size;
+}
+.hesiod-age {
+    display: grid;
+    grid-template-columns: var(--seal-size) minmax(0, 1fr);
+    column-gap: clamp(.7rem, 3%, 1.5rem);
+    align-items: start;
+    position: relative;
+    break-inside: avoid;
+}
+.hesiod-age:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 1.6rem;
+    bottom: -1.6rem;
+    left: calc(var(--seal-size) / 2);
+    width: 1px;
+    background: linear-gradient(#97672f, #ddc399 42%, #97672f);
+}
+.hesiod-age .age-seal {
+    display: block;
+    width: 100%;
+    height: auto;
+    position: relative;
+}
+.lesson .hesiod-age p {
+    margin: 0;
+    padding-block: .2em 0;
+    overflow-wrap: anywhere;
+    text-indent: 0;
+}
+.lesson .hesiod-age:not(:last-child) p {padding-block-end: 1.6em;}
+.hesiod-age .age-name {
+    color: #7d2520;
+    font: 700 .98em/1.4 var(--font-display);
+    letter-spacing: .015em;
+}
+@container ages (width < 27rem) {
+    .hesiod-age {--seal-size: 2.5rem; column-gap: .66rem;}
+    .lesson .hesiod-age p {padding-block-start: 0;}
+    .lesson .hesiod-age:not(:last-child) p {padding-block-end: 1.15em;}
+}
+
+/* Dante · the line, the circle, and the spiral. */
+.lesson .comedy-geometry {
+    container: dante / inline-size;
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    align-items: center;
+    margin-block: 1.45em 1.8em;
+}
+.comedy-geometry .comedy-plate {
+    display: block;
+    width: min(100%, 17.75rem);
+    height: auto;
+    margin: 0 auto 1.2em;
+    break-inside: avoid;
+}
+.lesson .comedy-trajectories p {
+    margin: 0;
+    text-indent: 0;
+    overflow-wrap: anywhere;
+}
+.lesson .comedy-trajectories p + p {margin-top: .95em;}
+.comedy-trajectories strong {color: #75291f;}
+@container dante (min-width: 35rem) {
+    .comedy-geometry .comedy-plate {
+        width: 38%;
+        grid-area: 1 / 1;
+        justify-self: end;
+        margin: 0;
+    }
+    .comedy-geometry .comedy-trajectories {
+        grid-area: 1 / 1;
+        width: 58%;
+        min-width: 0;
+    }
+}
+@media print {
+    .lesson .comedy-geometry {break-inside: avoid;}
+    .hesiod-age .age-seal, .comedy-geometry .comedy-plate {print-color-adjust: exact;}
+}
+
+/* Five small illuminations. Keep the line-number gutter free and each
+   example in sequence, including on a narrow screen. */
+.lesson :is(.uruk-diptych, .heorot-triptych) {
+    container: epic / inline-size;
+    clear: both;
+    max-width: 75ch;
+    margin-block: 1.4em 1.55em;
+}
+.lesson .epic-leaf {
+    display: flow-root;
+    position: relative;
+    text-align: start;
+    overflow-wrap: anywhere;
+}
+.lesson .epic-leaf + .epic-leaf {
+    margin-block-start: 1em;
+    padding-block-start: 1em;
+}
+.epic-leaf + .epic-leaf::before {
+    content: "";
+    display: block;
+    position: absolute;
+    top: -.32rem;
+    left: 0;
+    right: 0;
+    height: .64rem;
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 12'%3E%3Cpath fill='%23986631' d='M0 6L11 4L16 6L11 8ZM42 6L31 4L26 6L31 8ZM21 0L25 6L21 12L17 6Z'/%3E%3C/svg%3E") center / auto .64rem no-repeat,
+        linear-gradient(90deg,transparent,#c3a56a calc(50% - 1.3rem),transparent calc(50% - 1.3rem) calc(50% + 1.3rem),#c3a56a calc(50% + 1.3rem),transparent) center / 100% 1px no-repeat;
+}
+.lesson .epic-leaf .epic-illumination {
+    float: right;
+    width: clamp(4.75rem, 20%, 8.3rem);
+    height: auto;
+    margin: .1em 0 .32em clamp(.85em, 3%, 1.4em);
+    shape-outside: inset(0 round 50% 50% 0 0);
+    shape-margin: .9em;
+    break-after: avoid;
+}
+.lesson .epic-leaf h3 {
+    font-size: clamp(1.28rem, 3.7cqi, 1.48rem);
+    margin: 0 0 .48em;
+    color: #75291f;
+    line-height: 1.38;
+    text-wrap: balance;
+}
+.lesson .epic-leaf p {
+    text-indent: 0;
+    margin: 0;
+    line-height: 1.72;
+    orphans: 3;
+    widows: 3;
+}
+.lesson .epic-leaf p + p {margin-top: .74em; text-indent: 1.5em;}
+@container epic (width < 28rem) {
+    .lesson .epic-leaf .epic-illumination {
+        width: clamp(4.25rem, 24%, 6.3rem);
+        margin-inline-start: .65em;
+        shape-margin: .65em;
+    }
+    .lesson .epic-leaf h3 {font-size: 1.19rem;}
+}
+@container epic (width < 14rem) {
+    .lesson .epic-leaf .epic-illumination {display: block; float: none; margin: 0 auto .62rem;}
+}
+@media print {
+    .lesson .epic-leaf {break-inside: avoid;}
+    .lesson .epic-leaf .epic-illumination {print-color-adjust: exact;}
+}
+
+/* Iliad · rival claims, struck as two facing medallions. */
+.lesson .argive-rivals {
+    container: achaeans / inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+    margin-block: 1.8em;
+    border-block: 3px double #c0a270;
+    break-inside: avoid;
+}
+.argive-rivals > div {
+    --ink: #7b2e21;
+    background: linear-gradient(135deg, #a8502610, transparent);
+    padding: 1.3em clamp(.8rem,3cqi,2rem) 1.45em;
+}
+.argive-rivals > div:last-child {
+    --ink: #174a52;
+    background: linear-gradient(-135deg, #216e7d10, transparent);
+}
+.argive-seal {
+    display: block;
+    height: auto;
+    width: clamp(4.6rem,16cqi,6.5rem);
+    margin: 0 auto .6em;
+    color: var(--ink);
+}
+.lesson .argive-rivals p {
+    font: italic 1em/1.6 var(--font-heading);
+    text-align: center;
+    text-indent: 0;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+    margin: 0;
+}
+.argive-rivals p > span {
+    display: block;
+    font: 700 clamp(1.2rem,3.6cqi,1.65rem)/1.4 var(--font-display);
+    margin-bottom: .26em;
+    color: var(--ink);
+}
+.lesson .argive-rivals hr {
+    margin: 1.15em 0;
+    height: auto;
+    background: #cfb887;
+    border: 0;
+    overflow: visible;
+    display: grid;
+    place-items: center;
+}
+.argive-rivals hr::after {
+    content: "";
+    position: absolute;
+    width: .55rem;
+    height: .55rem;
+    background: #a2753a;
+    box-shadow: 0 0 0 4px var(--bg-parchment);
+    transform: rotate(45deg);
+}
+@container achaeans (width < 30rem) {
+    .argive-rivals > div, .lesson .argive-rivals hr {grid-column: 1 / -1;}
+    .lesson .argive-rivals hr {height: 1px; margin: 0 1em;}
+}
+
+/* Final projects · four leaves of an anthology and a requirements ledger. */
+.assignment-sheet .anthology-steps, .assignment-sheet .essay-requirements {
+    container: projects / inline-size;
+    list-style: none;
+    margin: 1.4em 0 1.7em;
+    border-block: 3px double #b79b67;
+    padding: 0;
+}
+.assignment-sheet :is(.anthology-steps, .essay-requirements) li {
+    margin: 0;
+    break-inside: avoid;
+    padding-block: .95em;
+}
+.assignment-sheet :is(.anthology-steps, .essay-requirements) li + li {border-top: 1px solid #dfd4bd;}
+.assignment-sheet .anthology-steps li {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr;
+    column-gap: .75rem;
+    align-items: start;
+}
+.anthology-steps svg {
+    width: 100%;
+    height: auto;
+    color: #842a21;
+    margin-block-start: -.2rem;
+}
+.anthology-steps li:nth-child(even) svg {color: #23525d;}
+.assignment-sheet :is(.anthology-steps, .essay-requirements) p {
+    margin: 0;
+    display: grid;
+    grid-template-columns: 8ch minmax(0, 1fr);
+    gap: .25em 1em;
+    line-height: 1.6;
+    text-indent: 0;
+    text-align: start;
+    overflow-wrap: anywhere;
+}
+.assignment-sheet .anthology-steps p > span:first-child {
+    color: #792a20;
+    font: 700 1.08em/1.45 var(--font-heading);
+}
+.assignment-sheet .essay-requirements p {grid-template-columns: 10.4em minmax(0, 1fr);}
+.essay-requirements p > strong:first-child {
+    color: #762818;
+    padding-inline-start: .85em;
+    border-inline-start: 3px solid #b39451;
+}
+@container projects (width < 34rem) {
+    .assignment-sheet :is(.anthology-steps, .essay-requirements) p {grid-template-columns: minmax(0, 1fr);}
+    .assignment-sheet .anthology-steps li {grid-template-columns: 2.65rem minmax(0, 1fr); gap: .4rem;}
+    .essay-requirements p > strong:first-child {padding-inline-start: .6em;}
+}
+
+/* Chapter III. The speakers, verse pairs and three parts stay in reading order. */
+.lesson .medea-voices,
+.lesson .prose .bath-parallel,
+.lesson .prose .pizan-city {
+    --rubric: #732a23;
+    --ochre: #9a6d32;
+    --hairline: #dbc8a5;
+    --vellum: #f8f1e2;
+    container-type: inline-size;
+    max-width: 75ch;
+    margin: 2.15rem auto 2.15rem 0;
+    color: #352a23;
+    text-align: start;
+    text-indent: 0;
+    overflow-wrap: anywhere;
+    clear: both;
+}
+
+/* Medea. A palmette interrupts the meander above the speeches. */
+.lesson .medea-voices {
+    --meander: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 14'%3E%3Cpath fill='none' stroke='%2399682b' stroke-width='1.6' d='M0 12H3V2H18V8H12V6M8 6V12H23V2H26'/%3E%3C/svg%3E");
+    background: linear-gradient(90deg, transparent, #f7ecd97a 50%, transparent);
+}
+.medea-voices::before, .medea-voices::after {
+    content: "";
+    display: block;
+    height: .78rem;
+    background: var(--meander) repeat-x center / auto .68rem;
+}
+.medea-voices::before {
+    height: 2.55rem;
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 48'%3E%3Cg fill='%23752d21'%3E%3Cpath d='M50 36Q40 12 50 4Q60 12 50 36M47 34C39 22 34 27 33 11C43 14 42 22 47 34M53 34C61 22 66 27 67 11C57 14 58 22 53 34M43 34C36 30 24 35 21 21Q32 20 43 34M57 34C64 30 76 35 79 21Q68 20 57 34'/%3E%3C/g%3E%3Cg stroke='%23a57535' stroke-width='1.7' fill='none'%3E%3Cpath d='M2 26C10 22 15 44 32 40Q50 34 68 40C85 44 90 22 98 26M32 40C16 46 10 27 22 34M68 40C84 46 90 27 78 34'/%3E%3C/g%3E%3Cpath fill='%23ba8536' d='M50 33L56 39L50 45L44 39Z'/%3E%3C/svg%3E") no-repeat center / auto 2.55rem,
+        linear-gradient(90deg, transparent calc(50% - 3rem), #faf4e9 calc(50% - 3rem) calc(50% + 3rem), transparent calc(50% + 3rem)),
+        var(--meander) repeat-x center / auto .68rem;
+}
+.lesson .medea-voices ul {
+    list-style: none;
+    padding: 0;
+    margin: .2em 0 .8em;
+}
+.lesson .medea-voices li {
+    display: grid;
+    gap: .28rem;
+    margin: 0;
+    padding: 1em clamp(.15em, 2cqi, 1.4em);
+    break-inside: avoid;
+}
+.medea-voices li + li { border-top: 1px solid var(--hairline); }
+.medea-voices strong { line-height: 1.48; }
+.medea-voices strong a {
+    display: inline-block;
+    font: bold .94rem/1.55 var(--font-display);
+    color: var(--rubric);
+    letter-spacing: .04em;
+    text-decoration: underline;
+    text-decoration-color: var(--ochre);
+    text-decoration-thickness: 1px;
+    text-underline-offset: .26em;
+    padding-block: .2em;
+}
+.medea-voices strong a:is(:hover, :focus-visible) {
+    color: var(--accent-red);
+    text-decoration-thickness: 2px;
+}
+.medea-voices li em {
+    font: italic 1rem/1.8 var(--font-heading);
+    text-wrap: pretty;
+}
+@container (min-width: 32rem) {
+    .lesson .medea-voices li {
+        grid-template-columns: 7.7rem minmax(0, 1fr);
+        gap: 1.45rem;
+    }
+    .medea-voices li strong {
+        text-align: end;
+        border-inline-end: 1px solid var(--hairline);
+        padding-inline-end: 1rem;
+    }
+}
+
+/* Chaucer. A line of Middle English always precedes its own gloss. */
+.lesson .prose blockquote.bath-parallel {
+    border: 0;
+    border-bottom: 3px double var(--ochre);
+    background: transparent;
+    border-radius: 0;
+    padding: 0;
+    font: normal 1rem/1.75 var(--font-heading);
+}
+.bath-parallel::before {
+    content: "";
+    display: block;
+    height: 3.4rem;
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 58'%3E%3Cpath d='M8 49Q17 42 24 46T39 46Q46 41 48 47T70 46' fill='none' stroke='%23966426' stroke-width='1.6'/%3E%3Cpath d='M22 49L32 37C32 26 46 12 65 4C62 12 61 15 56 19L51 22L56 21Q52 29 43 31L48 31Q45 37 33 38Z' fill='%23732b24'/%3E%3Cpath d='M32 38Q39 26 59 11' fill='none' stroke='%23fae1a5' stroke-width='1.6'/%3E%3Cpath d='M21 51Q28 40 37 33' fill='none' stroke='%238e622b' stroke-width='1.7'/%3E%3C/svg%3E") no-repeat center / auto 3.4rem,
+        linear-gradient(to right, var(--ochre) calc(50% - 2.8rem), transparent calc(50% - 2.8rem) calc(50% + 2.8rem), var(--ochre) calc(50% + 2.8rem)) no-repeat center / 100% 1px;
+}
+.bath-parallel br { display: none; }
+.bath-pair {
+    display: grid;
+    position: relative;
+    align-items: baseline;
+    padding: .9em 0;
+    gap: .4em;
+    break-inside: avoid;
+}
+.bath-pair ~ .bath-pair { border-top: 1px solid var(--hairline); }
+.bath-pair strong {
+    color: var(--rubric);
+    font-weight: 700;
+}
+.bath-gloss {
+    font: normal 1.07rem/1.62 var(--font-body);
+    padding-inline-start: 1rem;
+    border-inline-start: 2px solid var(--hairline);
+}
+@container (min-width: 36rem) {
+    .bath-pair {
+        grid-template-columns: 1fr 1fr;
+        column-gap: 2.6rem;
+        padding: 1.04rem .45rem;
+    }
+    .bath-pair::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+            radial-gradient(circle, var(--ochre) 0 2px, var(--bg-parchment) 2px 5px, transparent 5px) center / 100% 100% no-repeat,
+            linear-gradient(var(--hairline),var(--hairline)) center / 1px 100% no-repeat;
+    }
+    .bath-gloss { padding: 0; border: 0; }
+}
+
+/* Christine. A battlement above three successive parts of the city. */
+.pizan-city::before {
+    display: block;
+    content: "";
+    height: 4.2rem;
+    margin-bottom: -.32rem;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 70'%3E%3Cg fill='%23efe1bf' stroke='%23956931' stroke-width='1.25' stroke-linejoin='round'%3E%3Cpath d='M2 62H44V51H53V56H60V51H69V56H77V51H86V56H93V51H102V56H112V51H128V56H138V51H147V56H154V51H163V56H171V51H180V56H187V51H196V62H238'/%3E%3Cg id='t'%3E%3Cpath d='M54 62V35H76V62M51 35V26H56V30H62V26H68V30H74V26H79V35Z'/%3E%3Cpath d='M55 26L65 10L75 26Z' fill='%2379372a'/%3E%3Cpath d='M62 50V42Q65 35 68 42V50Z' fill='%23714627'/%3E%3Cpath d='M65 10V2L77 5L65 8' fill='%23ac7830'/%3E%3C/g%3E%3Cuse href='%23t' x='110'/%3E%3Cpath d='M86 62V43H104V62M136 62V43H154V62M83 43L95 25L107 43ZM133 43L145 25L157 43Z' fill='%23ba8b49'/%3E%3Cpath d='M104 62V27H136V62M101 27V17H107V22H114V17H126V22H133V17H139V27Z'/%3E%3Cpath fill='%2379372a' d='M109 17L120 2L131 17ZM112 62V49Q112 43 120 38Q128 43 128 49V62Z'/%3E%3Cpath d='M105 32H135M51 38H78M162 38H189M24 65H216M10 62H230M93 49V55M147 49V55'/%3E%3C/g%3E%3C/svg%3E") center bottom / auto 100% no-repeat;
+}
+.lesson .prose .pizan-city p {
+    display: grid;
+    align-items: center;
+    gap: .55em;
+    margin: 0;
+    padding: 1em clamp(.85em, 3.25cqi, 1.6em);
+    background: linear-gradient(115deg, var(--vellum), #fbf6ec);
+    border-inline: 1px solid var(--hairline);
+    border-block-start: 1px solid var(--hairline);
+    break-inside: avoid;
+    text-indent: 0;
+}
+.lesson .prose .pizan-city p:first-child { border-block-start: 3px double var(--ochre); }
+.lesson .prose .pizan-city p:last-child { border-block-end: 3px double var(--ochre); }
+.pizan-lady {
+    color: #73502a;
+    font: italic .93rem/1.6 var(--font-heading);
+}
+.pizan-lady strong:first-child {
+    font-style: normal;
+    font-variant: small-caps;
+    letter-spacing: .05em;
+}
+.pizan-lady strong:last-child {
+    font: bold 1.2rem/1.6 var(--font-display);
+    color: var(--rubric);
+}
+.pizan-account { line-height: 1.65; text-wrap: pretty; }
+@container (min-width: 32rem) {
+    .lesson .prose .pizan-city p {
+        grid-template-columns: 9.55rem minmax(0,1fr);
+        gap: 1.35rem;
+    }
+    .pizan-lady { text-align: center; }
+    .pizan-lady strong:last-child { display: block; margin-top: .16rem; }
+    .pizan-account {
+        border-inline-start: 1px solid var(--hairline);
+        padding-inline-start: 1.5rem;
+    }
+}
+
+/* Limit selection to readings, excerpts, sources and the student's own work. */
+@media screen {
+    :is(main.lesson,main:has(.assignment-sheet,.prompt-requirement,.glossary-list),.welcome-section,#gl-work) {
+        -webkit-user-select: none;
+        user-select: none;
+    }
+    :is(main.lesson,main:has(.assignment-sheet,.prompt-requirement,.glossary-list),.welcome-section,#gl-work)
+    :is(input,textarea,select,[contenteditable]:not([contenteditable="false"]),nav,footer,.classwork-link,.source-credit,[data-excerpt]),
+    #gl-work :is(blockquote,#gl-code,#gl-tools,#gl-report,.gl-result,.gl-chart) {
+        -webkit-user-select: text;
+        user-select: text;
+    }
+}

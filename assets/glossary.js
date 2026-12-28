@@ -414,3 +414,11 @@ document.addEventListener('DOMContentLoaded', function () {
         img.setAttribute('decoding', 'async');
     });
 });
+
+// Only lesson and prompt pages need the instructor-text clipboard guard.
+// The standalone Circle II lesson loads this same helper directly.
+if (document.currentScript && document.querySelector('main.lesson,.assignment-sheet,.prompt-requirement,.glossary-list,.welcome-section,#gl-work')) {
+    const guard = document.createElement('script');
+    guard.src = new URL('teaching.js', document.currentScript.src).href;
+    document.head.appendChild(guard);
+}
