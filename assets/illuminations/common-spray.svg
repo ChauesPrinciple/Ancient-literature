@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 149" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+ <g id="ivy" stroke="#dcb569" stroke-width="1.25">
+   <path d="M0 1Q-10-8-9-17Q-7-13-5-13Q-6-22 0-29Q8-21 6-13L10-16Q10-7 0 1" fill="currentColor"/>
+   <path d="M0 2V-25M0-4l-6-8M0-4l6-8"/>
+ </g>
+ <g id="flower" stroke="#f9df97" stroke-width=".9" fill="#a13234">
+   <ellipse rx="5.1" ry="8.5" cy="-7" transform="rotate(0)"/><ellipse rx="5.1" ry="8.5" cy="-7" transform="rotate(72)"/><ellipse rx="5.1" ry="8.5" cy="-7" transform="rotate(144)"/><ellipse rx="5.1" ry="8.5" cy="-7" transform="rotate(216)"/><ellipse rx="5.1" ry="8.5" cy="-7" transform="rotate(288)"/>
+   <circle r="5.5" fill="#dcb569" stroke="#194744"/><circle r="2" fill="#102f30"/>
+ </g>
+ <g id="star" fill="#f9df97"><path d="M0-8Q0 0-6 0 0 0 0 8 0 0 6 0 0 0 0-8"/></g>
+ </defs>
+ <g stroke="#dcb569" stroke-width="1.8">
+  <path d="M4 143C8 130 28 138 24 119S3 102 8 84C15 60 58 62 58 33C58 6 14 8 17 37C19 54 45 50 41 32Q38 23 31 31"/>
+  <path d="M4 76Q-4 27 25 9C59-12 81 43 114 24S154 22 171 17Q193 9 210 17"/>
+  <path d="M41 65C90 42 46 22 74 13Q90 8 95 22M22 10Q78-6 74 36T109 46Q116 32 102 34Q97 35 98 40"/>
+  <path d="M21 118C3 102 17 75 32 83Q45 92 32 101C24 105 21 91 28 92M31 82C45 80 49 64 65 77M112 25Q129 4 151 14Q173 29 159 34Q149 37 151 27"/>
+ </g>
+ <g fill="#f9df97">
+  <circle cx="31" cy="31" r="3"/><circle cx="98" cy="40" r="2.8"/><circle cx="28" cy="92" r="2.6"/><circle cx="151" cy="27" r="2.25"/>
+  <circle cx="65" cy="77" r="2.6"/><circle cx="210" cy="17" r="2.5"/><circle cx="4" cy="143" r="2.5"/>
+ </g>
+ <use href="#ivy" color="#4e8691" transform="translate(60 46) rotate(42) scale(.93)"/>
+ <use href="#ivy" color="#a13234" transform="translate(55 57) rotate(83) scale(.88)"/>
+ <use href="#ivy" color="#4e8691" transform="translate(15 76) rotate(-138) scale(.77)"/>
+ <use href="#ivy" color="#a13234" transform="translate(15 110) rotate(-154) scale(.65)"/>
+ <use href="#ivy" color="#4e8691" transform="translate(88 23) rotate(48) scale(.9)"/>
+ <use href="#ivy" color="#4e8691" transform="translate(124 23) rotate(122) scale(.76)"/>
+ <use href="#ivy" color="#a13234" transform="translate(167 17) rotate(65) scale(.97)"/>
+ <use href="#flower" x="49" y="56"/><use href="#flower" transform="translate(121 22) scale(.7)"/>
+ <use href="#flower" transform="translate(15 94) scale(.61)"/>
+ <use href="#star" x="78" y="78"/><use href="#star" x="47" y="109"/>
+ <use href="#star" x="184" y="33"/><use href="#star" x="108" y="67"/>
+ <path d="M6 11l4-7 4 7-4 6Z" fill="#f9df97"/>
+</svg>

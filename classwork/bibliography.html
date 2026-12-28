@@ -13,10 +13,13 @@
         href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="../assets/style.css">
+    <link rel="stylesheet" href="../assets/illuminations/bindings.css">
+    <link rel="stylesheet" href="../assets/illuminations/desk.css">
+    <link rel="stylesheet" href="../assets/illuminations/sources.css">
     <style>@media print { @page {margin:1in} }</style>
 </head>
 
-<body class="works">
+<body class="illuminated works" data-book="common">
     <a class="skip-link" href="#mla">Skip to content</a>
     <div class="layout">
         <aside class="sidebar">
@@ -64,7 +67,7 @@
             </nav>
         </aside>
 
-        <main class="content-area" id="mla" tabindex="-1">
+        <main class="content-area sources-leaf" data-book="common" id="mla" tabindex="-1">
             <header class="page-header">
                 <p class="kicker">Assignments</p>
                 <h2>MLA 9 Bibliography of Sources Cited</h2>
@@ -294,10 +297,14 @@
         const starts = new Map();
         let total = 0;
         items.forEach((item, i) => {
+            item.removeAttribute("data-group");
             item.hidden = !!((type.value && type.value !== item.dataset.kind) || terms.some(term => !texts[i].includes(term)));
             if (item.hidden) return;
             total++;
-            if (!starts.has(item.dataset.initial)) starts.set(item.dataset.initial, item.id);
+            if (!starts.has(item.dataset.initial)) {
+                starts.set(item.dataset.initial, item.id);
+                item.setAttribute("data-group", "");
+            }
         });
         index.replaceChildren();
         for (const [letter,id] of starts) {

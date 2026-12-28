@@ -1,0 +1,50 @@
+/* Seals and inks shared by the contents, assignments, and reference pages. */
+.illuminated {
+    --gilt: #aa7a32;
+    --hair: #d9c9aa;
+    --fillet: #e7c47e;
+    --ink-blue: #214d62;
+    --flourish: url("flourish.svg");
+}
+.illuminated[data-book="common"], .illuminated [data-book="common"] {
+    --binding: #123e3b;
+    --shade: #08292b;
+    --rubric: #18534e;
+    --wash: #edf3ed;
+    --device: url("codex.svg");
+    --vine: url("common-spray.svg");
+}
+.illuminated[data-book="drive"], .illuminated [data-book="drive"],
+.illuminated .sidebar:has(a[href^="#1-"][aria-current="location"]) {
+    --binding: #5c201f;
+    --shade: #381618;
+    --rubric: #842e21;
+    --wash: #fbf0df;
+    --device: url("drive.svg");
+    --vine: url("drive-spray.svg");
+}
+.illuminated[data-book="warrior"], .illuminated [data-book="warrior"],
+.illuminated .sidebar:has(a[href^="#2-"][aria-current="location"]) {
+    --binding: #183e57;
+    --shade: #0c2235;
+    --rubric: #1d4760;
+    --wash: #edf3f4;
+    --device: url("warrior.svg");
+    --vine: url("warrior-spray.svg");
+}
+.illuminated[data-book="women"], .illuminated [data-book="women"],
+.illuminated .sidebar:has(a[href^="#3-"][aria-current="location"]) {
+    --binding: #512641;
+    --shade: #301831;
+    --rubric: #72274b;
+    --wash: #f9eef1;
+    --device: url("women.svg");
+    --vine: url("women-spray.svg");
+}
+.illuminated :is(.page-nav, .site-footer) {border-color: var(--hair);}
+.illuminated .site-footer {color: #5c5142;}
+.illuminated .site-footer a {text-underline-offset: .2em; color: var(--rubric);}
+.illuminated :is(a,button,select,input,summary,textarea):focus-visible {
+    outline: 3px solid #c38436;
+    outline-offset: 3px;
+}

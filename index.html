@@ -13,16 +13,18 @@
         href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/illuminations/bindings.css">
+    <link rel="stylesheet" href="assets/illuminations/cover.css">
 </head>
 
-<body class="home-body">
+<body class="home-body illuminated" data-book="common">
     <a class="skip-link" href="#main-content">Skip to content</a>
     <nav class="top-nav">
         <div class="nav-brand-container">
-            <div class="nav-brand">
+            <button type="button" class="nav-brand" aria-controls="site-choices" aria-expanded="false">
                 Ancient Literature
-            </div>
-            <div class="dropdown-menu">
+            </button>
+            <div class="dropdown-menu" id="site-choices" hidden>
                 <a href="https://chauesprinciple.github.io/Ancient-literature/" class="dropdown-item current">Ancient
                     Literature</a>
                 <a href="https://chauesprinciple.github.io/Tokyo-in-Film/" class="dropdown-item">Tokyo in Film</a>
@@ -31,13 +33,16 @@
     </nav>
 
     <header class="main-hero">
-        <div class="hero-content">
-            <h1>Ancient World Literature</h1>
-            <p>A Digital Anthology of the Foundations of Human Storytelling</p>
-            <div class="hero-buttons">
-                <a href="#accordion-foundations" class="btn btn-hero">Start Reading</a>
-                <a href="glossary.html" class="btn btn-outline-light">View Glossary</a>
+        <div class="frontispiece">
+            <div class="hero-content">
+                <h1>Ancient World Literature</h1>
+                <p>A Digital Anthology of the Foundations of Human Storytelling</p>
+                <div class="hero-buttons">
+                    <a href="#accordion-foundations" class="cover-action">Start Reading</a>
+                    <a href="glossary.html" class="cover-action">View Glossary</a>
+                </div>
             </div>
+            <div class="pilgrimage" aria-hidden="true"></div>
         </div>
     </header>
 
@@ -45,11 +50,11 @@
 
     <section class="welcome-section">
         <h2>Dedication</h2>
-        <p>This is dedicated to those who still love to read (I know, old-fashioned). As limited animals with unlimited
+        <p><span class="rubric-initial">T</span>his is dedicated to those who still love to read (I know, old-fashioned). As limited animals with unlimited
             horizons, we are born into a universe that is silent and indifferent. To survive the terror of this void, we
             build narratives of meaning: Hero Systems that act as the gravity to hold our fragile selves together. These
-            texts are not dead history; they are the scaffolding that built the reality of our imagination. This is for
-            the builders.</p>
+            texts are not dead history; they are the scaffolding that built the reality of our imagination. <span class="colophon">This is for
+            the builders.</span></p>
     </section>
 
     <div class="advanced-link">
@@ -59,238 +64,238 @@
     </div>
 
     <!-- Foundations Section -->
-    <button class="accordion" aria-expanded="false" aria-controls="panel-foundations" id="accordion-foundations">Introduction: Foundations</button>
-    <div class="panel" id="panel-foundations" role="region" aria-labelledby="accordion-foundations">
-        <div class="modules-grid" style="padding-bottom: 2rem; padding-top: 2rem;">
+    <button class="accordion" aria-expanded="false" aria-controls="panel-foundations" id="accordion-foundations" data-book="common"><span class="volume-title"><span class="volume-part">Introduction:</span> Foundations</span></button>
+    <div class="panel" id="panel-foundations" data-book="common" role="region" aria-labelledby="accordion-foundations">
+        <div class="modules-grid">
             <div class="module-card">
-                <h3>Module 1: Foundations</h3>
-                <a href="modules/module-1-introductions/02-introduction-to-the-textbook.html" class="btn">Start
+                <h3><span class="unit-number">Module 1:</span> Foundations</h3>
+                <a href="modules/module-1-introductions/02-introduction-to-the-textbook.html" class="index-action">Start
                     Module</a>
             </div>
         </div>
     </div>
 
     <!-- Chapter I -->
-    <button class="accordion" aria-expanded="false" aria-controls="panel-chapter-1" id="accordion-chapter-1">Chapter I: The Drive</button>
-    <div class="panel" id="panel-chapter-1" role="region" aria-labelledby="accordion-chapter-1">
-        <div class="modules-grid" style="padding-bottom: 2rem; padding-top: 2rem;">
-            <div class="module-card">
+    <button class="accordion" aria-expanded="false" aria-controls="panel-chapter-1" id="accordion-chapter-1" data-book="drive"><span class="volume-title"><span class="volume-part">Chapter I:</span> The Drive</span></button>
+    <div class="panel" id="panel-chapter-1" data-book="drive" role="region" aria-labelledby="accordion-chapter-1">
+        <div class="modules-grid">
+            <div class="module-card index-gloss">
                 <h3>Before reading · Glossary</h3>
-                <a class="btn" href="classwork/glossary-assignment.html#1-before" aria-label="Before reading, chapter I glossary assignment">Open assignment</a>
+                <a class="index-action" href="classwork/glossary-assignment.html#1-before" aria-label="Before reading, chapter I glossary assignment">Open assignment</a>
             </div>
-            <div class="module-card">
+            <div class="module-card index-intro">
                 <h3>Introduction: The Drive</h3>
-                <a href="modules/module-1-introductions/03-chapter-one-introduction-the-drive.html" class="btn">Read
+                <a href="modules/module-1-introductions/03-chapter-one-introduction-the-drive.html" class="index-action">Read
                     Introduction</a>
             </div>
             <div class="module-card">
-                <h3>Module 2: Cosmogonies</h3>
-                <a href="modules/module-2-cosmogonies/02-cosmogonies-background-and-summary.html" class="btn">Start
+                <h3><span class="unit-number">Module 2:</span> Cosmogonies</h3>
+                <a href="modules/module-2-cosmogonies/02-cosmogonies-background-and-summary.html" class="index-action">Start
                     Module</a>
             </div>
             <div class="module-card">
-                <h3>Module 3: Gilgamesh</h3>
-                <a href="modules/module-3-gilgamesh/02-gilgamesh-background-and-summary.html" class="btn">Start
+                <h3><span class="unit-number">Module 3:</span> Gilgamesh</h3>
+                <a href="modules/module-3-gilgamesh/02-gilgamesh-background-and-summary.html" class="index-action">Start
                     Module</a>
             </div>
             <div class="module-card">
-                <h3>Module 4: The Inferno</h3>
-                <a href="modules/module-4-the-inferno/02-the-inferno-background-and-summary.html" class="btn">Start
+                <h3><span class="unit-number">Module 4:</span> The Inferno</h3>
+                <a href="modules/module-4-the-inferno/02-the-inferno-background-and-summary.html" class="index-action">Start
                     Module</a>
             </div>
             <div class="module-card">
-                <h3>Module 5: Don Quixote</h3>
-                <a href="modules/module-5-don-quixote/02-don-quixote-background-and-summary.html" class="btn">Start
+                <h3><span class="unit-number">Module 5:</span> Don Quixote</h3>
+                <a href="modules/module-5-don-quixote/02-don-quixote-background-and-summary.html" class="index-action">Start
                     Module</a>
             </div>
-            <div class="module-card">
+            <div class="module-card index-gloss">
                 <h3>After reading · Glossary</h3>
-                <a class="btn" href="classwork/glossary-assignment.html#1-after" aria-label="After reading, chapter I glossary assignment">Open assignment</a>
+                <a class="index-action" href="classwork/glossary-assignment.html#1-after" aria-label="After reading, chapter I glossary assignment">Open assignment</a>
             </div>
         </div>
     </div>
 
     <!-- Chapter II -->
-    <button class="accordion" aria-expanded="false" aria-controls="panel-chapter-2" id="accordion-chapter-2">Chapter II: The Warrior</button>
-    <div class="panel" id="panel-chapter-2" role="region" aria-labelledby="accordion-chapter-2">
-        <div class="modules-grid" style="padding-bottom: 2rem; padding-top: 2rem;">
-            <div class="module-card">
+    <button class="accordion" aria-expanded="false" aria-controls="panel-chapter-2" id="accordion-chapter-2" data-book="warrior"><span class="volume-title"><span class="volume-part">Chapter II:</span> The Warrior</span></button>
+    <div class="panel" id="panel-chapter-2" data-book="warrior" role="region" aria-labelledby="accordion-chapter-2">
+        <div class="modules-grid">
+            <div class="module-card index-gloss">
                 <h3>Before reading · Glossary</h3>
-                <a class="btn" href="classwork/glossary-assignment.html#2-before" aria-label="Before reading, chapter II glossary assignment">Open assignment</a>
+                <a class="index-action" href="classwork/glossary-assignment.html#2-before" aria-label="Before reading, chapter II glossary assignment">Open assignment</a>
             </div>
-            <div class="module-card">
+            <div class="module-card index-intro">
                 <h3>Introduction: The Warrior</h3>
-                <a href="modules/module-6-the-iliad/02-chapter-two-introduction-the-warrior.html" class="btn">Read
+                <a href="modules/module-6-the-iliad/02-chapter-two-introduction-the-warrior.html" class="index-action">Read
                     Introduction</a>
             </div>
             <div class="module-card">
-                <h3>Module 6: The Iliad</h3>
-                <a href="modules/module-6-the-iliad/03-iliad-background-and-summary.html" class="btn">Start
+                <h3><span class="unit-number">Module 6:</span> The Iliad</h3>
+                <a href="modules/module-6-the-iliad/03-iliad-background-and-summary.html" class="index-action">Start
                     Module</a>
             </div>
             <div class="module-card">
-                <h3>Module 7: The Bhagavad Gita</h3>
+                <h3><span class="unit-number">Module 7:</span> The Bhagavad Gita</h3>
                 <a href="modules/module-7-the-bhagavad-gita/02-bhagavad-gita-background-and-summary.html"
-                    class="btn">Start Module</a>
+                    class="index-action">Start Module</a>
             </div>
             <div class="module-card">
-                <h3>Module 8: Beowulf</h3>
-                <a href="modules/module-8-beowulf/02-beowulf-background-and-summary.html" class="btn">Start
+                <h3><span class="unit-number">Module 8:</span> Beowulf</h3>
+                <a href="modules/module-8-beowulf/02-beowulf-background-and-summary.html" class="index-action">Start
                     Module</a>
             </div>
             <div class="module-card">
-                <h3>Module 9: The Song of Roland</h3>
+                <h3><span class="unit-number">Module 9:</span> The Song of Roland</h3>
                 <a href="modules/module-9-song-of-roland/02-song-of-roland-background-and-summary.html"
-                    class="btn">Start Module</a>
+                    class="index-action">Start Module</a>
             </div>
             <div class="module-card">
-                <h3>Module 10: Hamlet</h3>
-                <a href="modules/module-10-hamlet/02-hamlet-background-and-summary.html" class="btn">Start
+                <h3><span class="unit-number">Module 10:</span> Hamlet</h3>
+                <a href="modules/module-10-hamlet/02-hamlet-background-and-summary.html" class="index-action">Start
                     Module</a>
             </div>
-            <div class="module-card">
+            <div class="module-card index-gloss">
                 <h3>After reading · Glossary</h3>
-                <a class="btn" href="classwork/glossary-assignment.html#2-after" aria-label="After reading, chapter II glossary assignment">Open assignment</a>
+                <a class="index-action" href="classwork/glossary-assignment.html#2-after" aria-label="After reading, chapter II glossary assignment">Open assignment</a>
             </div>
         </div>
     </div>
 
     <!-- Chapter III -->
-    <button class="accordion" aria-expanded="false" aria-controls="panel-chapter-3" id="accordion-chapter-3">Chapter III: The Woman</button>
-    <div class="panel" id="panel-chapter-3" role="region" aria-labelledby="accordion-chapter-3">
-        <div class="modules-grid" style="padding-bottom: 2rem; padding-top: 2rem;">
-            <div class="module-card">
+    <button class="accordion" aria-expanded="false" aria-controls="panel-chapter-3" id="accordion-chapter-3" data-book="women"><span class="volume-title"><span class="volume-part">Chapter III:</span> The Woman</span></button>
+    <div class="panel" id="panel-chapter-3" data-book="women" role="region" aria-labelledby="accordion-chapter-3">
+        <div class="modules-grid">
+            <div class="module-card index-gloss">
                 <h3>Before reading · Glossary</h3>
-                <a class="btn" href="classwork/glossary-assignment.html#3-before" aria-label="Before reading, chapter III glossary assignment">Open assignment</a>
+                <a class="index-action" href="classwork/glossary-assignment.html#3-before" aria-label="Before reading, chapter III glossary assignment">Open assignment</a>
             </div>
-            <div class="module-card">
+            <div class="module-card index-intro">
                 <h3>Introduction: The Woman</h3>
-                <a href="modules/module-11-medea/02-chapter-three-introduction-the-women.html" class="btn">Read
+                <a href="modules/module-11-medea/02-chapter-three-introduction-the-women.html" class="index-action">Read
                     Introduction</a>
             </div>
             <div class="module-card">
-                <h3>Module 11: Medea</h3>
-                <a href="modules/module-11-medea/03-medea-background-and-summary.html" class="btn">Start
+                <h3><span class="unit-number">Module 11:</span> Medea</h3>
+                <a href="modules/module-11-medea/03-medea-background-and-summary.html" class="index-action">Start
                     Module</a>
             </div>
             <div class="module-card">
-                <h3>Module 12: One Thousand and One Nights</h3>
+                <h3><span class="unit-number">Module 12:</span> One Thousand and One Nights</h3>
                 <a href="modules/module-12-one-thousand-and-one-nights/02-one-thousand-and-one-nights-background-and-summary.html"
-                    class="btn">Start Module</a>
+                    class="index-action">Start Module</a>
             </div>
             <div class="module-card">
-                <h3>Module 13: The Wife of Bath</h3>
+                <h3><span class="unit-number">Module 13:</span> The Wife of Bath</h3>
                 <a href="modules/module-13-the-wife-of-bath/02-wife-of-bath-background-and-summary.html"
-                    class="btn">Start Module</a>
+                    class="index-action">Start Module</a>
             </div>
             <div class="module-card">
-                <h3>Module 14: The Book of the City of Ladies</h3>
+                <h3><span class="unit-number">Module 14:</span> The Book of the City of Ladies</h3>
                 <a href="modules/module-14-the-book-of-the-city-of-ladies/02-book-of-the-city-of-ladies-background-and-summary.html"
-                    class="btn">Start Module</a>
+                    class="index-action">Start Module</a>
             </div>
-            <div class="module-card">
+            <div class="module-card index-gloss">
                 <h3>After reading · Glossary</h3>
-                <a class="btn" href="classwork/glossary-assignment.html#3-after" aria-label="After reading, chapter III glossary assignment">Open assignment</a>
+                <a class="index-action" href="classwork/glossary-assignment.html#3-after" aria-label="After reading, chapter III glossary assignment">Open assignment</a>
             </div>
         </div>
     </div>
 
     <!-- Class Work Section -->
-    <button class="accordion" aria-expanded="false" aria-controls="panel-class-work" id="accordion-class-work">Class Work</button>
-    <div class="panel" id="panel-class-work" role="region" aria-labelledby="accordion-class-work">
+    <button class="accordion" aria-expanded="false" aria-controls="panel-class-work" id="accordion-class-work" data-book="common"><span class="volume-title">Class Work</span></button>
+    <div class="panel" id="panel-class-work" data-book="common" role="region" aria-labelledby="accordion-class-work">
         <h3 class="classwork-group" id="assignments">Assignments</h3>
         <p class="biblio-link"><a href="classwork/glossary-assignment.html">Glossary assignment · Before and after each chapter</a><br>
             <a href="classwork/bibliography.html">MLA 9 Bibliography of Sources Cited</a></p>
-                <h3 class="classwork-group">Chapter I: The Drive</h3>
-        <div class="modules-grid" style="padding-bottom: 2rem; padding-top: 1rem;">
+                <h3 class="classwork-group" data-book="drive">Chapter I: The Drive</h3>
+        <div class="modules-grid" data-book="drive">
             <div class="module-card">
-                <h3>Module 1: Hero Systems</h3>
-                <a href="classwork/module-1-hero-systems.html" class="btn">Open Discussion</a>
+                <h3><span class="unit-number">Module 1:</span> Hero Systems</h3>
+                <a href="classwork/module-1-hero-systems.html" class="index-action">Open Discussion</a>
             </div>
             <div class="module-card">
-                <h3>Module 2: Creation and Cosmos</h3>
-                <a href="classwork/module-2-creation-and-cosmos.html" class="btn">Open Discussion</a>
+                <h3><span class="unit-number">Module 2:</span> Creation and Cosmos</h3>
+                <a href="classwork/module-2-creation-and-cosmos.html" class="index-action">Open Discussion</a>
             </div>
             <div class="module-card">
-                <h3>Module 3: Heroic Systems</h3>
-                <a href="classwork/module-3-gilgamesh.html" class="btn">Open Discussion</a>
+                <h3><span class="unit-number">Module 3:</span> Heroic Systems</h3>
+                <a href="classwork/module-3-gilgamesh.html" class="index-action">Open Discussion</a>
             </div>
             <div class="module-card">
-                <h3>Module 4: Allegory and the Self</h3>
-                <a href="classwork/module-4-the-inferno.html" class="btn">Open Discussion</a>
+                <h3><span class="unit-number">Module 4:</span> Allegory and the Self</h3>
+                <a href="classwork/module-4-the-inferno.html" class="index-action">Open Discussion</a>
             </div>
             <div class="module-card">
-                <h3>Module 5: Chivalry and Illusion</h3>
-                <a href="classwork/module-5-don-quixote.html" class="btn">Open Discussion</a>
-            </div>
-        </div>
-        <h3 class="classwork-group">Chapter II: The Warrior</h3>
-        <div class="modules-grid" style="padding-bottom: 2rem; padding-top: 1rem;">
-            <div class="module-card">
-                <h3>Module 6: Perspectives on Force</h3>
-                <a href="classwork/module-6-poem-of-force.html" class="btn">Open Discussion</a>
-            </div>
-            <div class="module-card">
-                <h3>Module 6: Betrayal and Rage</h3>
-                <a href="classwork/module-6-betrayal-and-rage.html" class="btn">Open Discussion</a>
-            </div>
-            <div class="module-card">
-                <h3>Module 7: Intent and Morality</h3>
-                <a href="classwork/module-7-bhagavad-gita.html" class="btn">Open Discussion</a>
-            </div>
-            <div class="module-card">
-                <h3>Module 8: Leadership and Grit</h3>
-                <a href="classwork/module-8-beowulf.html" class="btn">Open Discussion</a>
-            </div>
-            <div class="module-card">
-                <h3>Module 9: Demonization and Propaganda</h3>
-                <a href="classwork/module-9-song-of-roland.html" class="btn">Open Discussion</a>
-            </div>
-            <div class="module-card">
-                <h3>Module 10: Conscience and Vengeance</h3>
-                <a href="classwork/module-10-hamlet.html" class="btn">Open Discussion</a>
+                <h3><span class="unit-number">Module 5:</span> Chivalry and Illusion</h3>
+                <a href="classwork/module-5-don-quixote.html" class="index-action">Open Discussion</a>
             </div>
         </div>
-        <h3 class="classwork-group">Chapter III: The Woman</h3>
-        <div class="modules-grid" style="padding-bottom: 2rem; padding-top: 1rem;">
+        <h3 class="classwork-group" data-book="warrior">Chapter II: The Warrior</h3>
+        <div class="modules-grid" data-book="warrior">
             <div class="module-card">
-                <h3>Module 11: Social Norms</h3>
-                <a href="classwork/module-11-medea.html" class="btn">Open Discussion</a>
+                <h3><span class="unit-number">Module 6:</span> Perspectives on Force</h3>
+                <a href="classwork/module-6-poem-of-force.html" class="index-action">Open Discussion</a>
             </div>
             <div class="module-card">
-                <h3>Module 11: Credit to the Women</h3>
-                <a href="classwork/module-11-credit-to-the-women.html" class="btn">Open Discussion</a>
+                <h3><span class="unit-number">Module 6:</span> Betrayal and Rage</h3>
+                <a href="classwork/module-6-betrayal-and-rage.html" class="index-action">Open Discussion</a>
             </div>
             <div class="module-card">
-                <h3>Module 12: Love and Insecurity</h3>
-                <a href="classwork/module-12-one-thousand-and-one-nights.html" class="btn">Open Discussion</a>
+                <h3><span class="unit-number">Module 7:</span> Intent and Morality</h3>
+                <a href="classwork/module-7-bhagavad-gita.html" class="index-action">Open Discussion</a>
             </div>
             <div class="module-card">
-                <h3>Module 13: Redefining Masculinity</h3>
-                <a href="classwork/module-13-wife-of-bath.html" class="btn">Open Discussion</a>
+                <h3><span class="unit-number">Module 8:</span> Leadership and Grit</h3>
+                <a href="classwork/module-8-beowulf.html" class="index-action">Open Discussion</a>
             </div>
             <div class="module-card">
-                <h3>Module 14: Equality and Freedom</h3>
-                <a href="classwork/module-14-city-of-ladies.html" class="btn">Open Discussion</a>
+                <h3><span class="unit-number">Module 9:</span> Demonization and Propaganda</h3>
+                <a href="classwork/module-9-song-of-roland.html" class="index-action">Open Discussion</a>
+            </div>
+            <div class="module-card">
+                <h3><span class="unit-number">Module 10:</span> Conscience and Vengeance</h3>
+                <a href="classwork/module-10-hamlet.html" class="index-action">Open Discussion</a>
+            </div>
+        </div>
+        <h3 class="classwork-group" data-book="women">Chapter III: The Woman</h3>
+        <div class="modules-grid" data-book="women">
+            <div class="module-card">
+                <h3><span class="unit-number">Module 11:</span> Social Norms</h3>
+                <a href="classwork/module-11-medea.html" class="index-action">Open Discussion</a>
+            </div>
+            <div class="module-card">
+                <h3><span class="unit-number">Module 11:</span> Credit to the Women</h3>
+                <a href="classwork/module-11-credit-to-the-women.html" class="index-action">Open Discussion</a>
+            </div>
+            <div class="module-card">
+                <h3><span class="unit-number">Module 12:</span> Love and Insecurity</h3>
+                <a href="classwork/module-12-one-thousand-and-one-nights.html" class="index-action">Open Discussion</a>
+            </div>
+            <div class="module-card">
+                <h3><span class="unit-number">Module 13:</span> Redefining Masculinity</h3>
+                <a href="classwork/module-13-wife-of-bath.html" class="index-action">Open Discussion</a>
+            </div>
+            <div class="module-card">
+                <h3><span class="unit-number">Module 14:</span> Equality and Freedom</h3>
+                <a href="classwork/module-14-city-of-ladies.html" class="index-action">Open Discussion</a>
             </div>
         </div>
         <h3 class="classwork-group">Final Work</h3>
-        <div class="modules-grid" style="padding-bottom: 2rem; padding-top: 1rem;">
+        <div class="modules-grid">
             <div class="module-card">
                 <h3>Major Projects Overview</h3>
-                <a href="classwork/final-projects-overview.html" class="btn">Open</a>
+                <a href="classwork/final-projects-overview.html" class="index-action">Open</a>
             </div>
             <div class="module-card">
                 <h3>Literary Analysis Essay</h3>
-                <a href="classwork/final-literary-analysis-essay.html" class="btn">Open</a>
+                <a href="classwork/final-literary-analysis-essay.html" class="index-action">Open</a>
             </div>
             <div class="module-card">
                 <h3>Anthology Project</h3>
-                <a href="classwork/final-anthology-project.html" class="btn">Open</a>
+                <a href="classwork/final-anthology-project.html" class="index-action">Open</a>
             </div>
             <div class="module-card">
                 <h3>The Final Chapter</h3>
-                <a href="classwork/final-the-final-chapter.html" class="btn">Open</a>
+                <a href="classwork/final-the-final-chapter.html" class="index-action">Open</a>
             </div>
         </div>
     </div>
@@ -311,48 +316,7 @@
         <p style="margin-top: 0.5rem;"><a href="references.html">References & License</a></p>
     </footer>
 
-    <script>
-        var acc = document.getElementsByClassName("accordion");
-        var i;
-
-        // Open the panel a hash link points at (e.g. "Start Reading" -> #accordion-foundations)
-        function openFromHash() {
-            var id = location.hash ? location.hash.slice(1) : "";
-            if (!id) return;
-            var btn = document.getElementById(id);
-            if (btn && btn.classList.contains("accordion") && btn.getAttribute("aria-expanded") !== "true") {
-                btn.click();
-            }
-        }
-        window.addEventListener("hashchange", openFromHash);
-        window.addEventListener("load", openFromHash);
-
-        for (i = 0; i < acc.length; i++) {
-            acc[i].addEventListener("click", function () {
-                this.classList.toggle("active");
-                var panel = this.nextElementSibling;
-                var isExpanded = panel.style.maxHeight;
-                
-                if (isExpanded) {
-                    panel.style.maxHeight = null;
-                    panel.classList.remove("show");
-                    this.setAttribute("aria-expanded", "false");
-                } else {
-                    panel.classList.add("show");
-                    panel.style.maxHeight = panel.scrollHeight + "px";
-                    this.setAttribute("aria-expanded", "true");
-                }
-            });
-            
-            // Keyboard support
-            acc[i].addEventListener("keydown", function(e) {
-                if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    this.click();
-                }
-            });
-        }
-    </script>
+    <script src="assets/illuminations/contents.js"></script>
     <script src="assets/glossary.js"></script>
 <script defer src="assets/citations/reader.js" data-section="opening"></script>
 </body>

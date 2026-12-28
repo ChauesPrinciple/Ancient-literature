@@ -1,0 +1,401 @@
+/* A gilded title leaf. The complete procession uses the full mural already in this edition. */
+.home-body.illuminated {
+    background: linear-gradient(to right,#efe5d6,transparent 9% 91%,#efe5d6),var(--bg-parchment);
+}
+.home-body .top-nav {padding: clamp(1.1rem,2.55vw,2.35rem) clamp(1.2rem,4vw,3.5rem); width: auto; max-width: 100%;}
+.home-body .nav-brand {
+    background: none;
+    backdrop-filter: none;
+    font-weight: 700;
+    font-size: .92rem;
+    letter-spacing: .06em;
+    padding: .35em .4em;
+    color: #f3ddab;
+    cursor: pointer;
+    border: 0;
+}
+.home-body .nav-brand:hover {color: #fff9df;}
+.home-body .nav-brand::after {color: var(--fillet); font-size: .68em;}
+.home-body .nav-brand-container .dropdown-menu[hidden] {display: none;}
+.home-body .nav-brand-container .dropdown-menu:not([hidden]) {
+    display: flex;
+    background: var(--shade);
+    border: 1px solid var(--fillet);
+    max-width: calc(100vw - 3rem);
+    left: 0;
+}
+.home-body .nav-brand-container .dropdown-item {color: #f4e8c9;}
+.home-body .main-hero {
+    --edge: clamp(.65rem,1.4vw,1.2rem);
+    position: relative;
+    padding: var(--edge);
+    color: #fffaeb;
+    background: url("diaper.svg") center / 75px auto,
+        radial-gradient(ellipse at 50% 28%,#24524d,#113a38 55%,#071f22);
+    box-shadow: inset 0 0 0 3px #0c2b29, 0 3px 12px #36261829;
+}
+.frontispiece {
+    width: 100%;
+    border: 4px double #dfbd75;
+    position: relative;
+    isolation: isolate;
+    padding: clamp(1.4rem,3.3vw,2.7rem) 1rem clamp(1.3rem,3vw,2.25rem);
+}
+.frontispiece::before, .frontispiece::after {
+    position: absolute;
+    content: "";
+    inset: .45rem;
+    z-index: -1;
+    background: var(--vine) top left / min(15vw,15.5rem) auto no-repeat;
+    pointer-events: none;
+}
+.frontispiece::before {transform: scaleX(-1);}
+.frontispiece::after {background-size: min(7vw,8.5rem) auto; transform: scaleY(-1);}
+.home-body .hero-content {display: flex; flex-direction: column; align-items: center; margin: 0 auto;}
+.home-body .hero-content::before {
+    display: block;
+    content: "";
+    width: min(21.5rem, 47vw);
+    aspect-ratio: 384/74;
+    margin: 0 auto .85rem;
+    background: url("coronet.svg") center / contain no-repeat;
+}
+.home-body .hero-content h1 {
+    margin: 0;
+    color: #fff7e5;
+    font: 700 clamp(2.42rem,5.2vw,4.7rem)/1.14 var(--font-heading);
+    letter-spacing: -.043em;
+    text-wrap: balance;
+    text-shadow: 0 .05em .1em #071711b0;
+}
+.home-body .hero-content p {
+    margin: .85em auto 1.35em;
+    opacity: 1;
+    font-size: clamp(1.05rem,1.63vw,1.45rem);
+    line-height: 1.55;
+    color: #f6deb0;
+    text-wrap: balance;
+}
+.home-body .hero-buttons {display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .85em;}
+.home-body .cover-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .8em;
+    margin: 0;
+    padding: .77em 1.5em;
+    border: 1px solid #f1d59a;
+    border-radius: .12em;
+    box-shadow: inset 0 0 0 3px #133833, inset 0 0 0 4px #c5a66688;
+    background: #0e3535;
+    color: #fff0bc;
+    font: 700 .98rem/1.45 var(--font-display);
+    letter-spacing: .025em;
+    text-decoration: none;
+    min-height: 3rem;
+    transition: background-color .16s ease;
+}
+.home-body .cover-action:first-child {
+    color: #382311;
+    background: #f4d795;
+    box-shadow: inset 0 0 0 3px #f4d795, inset 0 0 0 4px #96713c;
+}
+.cover-action::after, .index-action::after {
+    content: "";
+    display: block;
+    width: .38em;
+    height: .38em;
+    border-right: .12em solid;
+    border-top: .12em solid;
+    transform: rotate(45deg);
+}
+.home-body .cover-action:hover {background-color: #2a5754;}
+.home-body .cover-action:first-child:hover {background-color: #ffebbe;}
+.pilgrimage {
+    width: min(84%,67rem);
+    aspect-ratio: 1024/254;
+    margin: clamp(1.5rem,2.5vw,2.1rem) auto 0;
+    background: url("../../OER%20Images/north-reading-room-east-wall-detail-of-mural-by-ezra-winter-illustrating-the-a24eb1-1024.jpg") center 74% / cover no-repeat;
+    box-shadow: inset 0 0 0 2px #4c311e, 0 0 0 2px #c7984b, 0 0 0 5px #0a2425, 0 0 0 6px #f6d485,0 .48em 1.25em #09151388;
+}
+/* The dedication is a short leaf of its own, with two marginal sprays. */
+.home-body.illuminated main {max-width: 72rem; margin: 0 auto; padding: 0 clamp(1rem,4vw,3.75rem) 3rem;}
+.home-body .welcome-section {
+    color: #3a2d24;
+    padding: clamp(2rem,4vw,3.6rem) clamp(4.2rem,8vw,7.3rem) 1.2rem;
+    background: transparent;
+    border: 0;
+    margin: 0 auto;
+    position: relative;
+}
+.welcome-section::before, .welcome-section::after {
+    position: absolute;
+    content: "";
+    top: 13%;
+    bottom: 5%;
+    left: 1%;
+    width: 7%;
+    background: url("ivy-edge.svg") center / contain no-repeat;
+}
+.welcome-section::after {left: auto; right: 1%; transform: scaleX(-1);}
+.home-body .welcome-section h2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .7em;
+    border: 0;
+    margin: 0 auto .72em;
+    font: 700 clamp(1.46rem,3vw,2rem)/1.35 var(--font-display);
+    color: #74261e;
+    letter-spacing: .055em;
+    padding: 0;
+}
+.welcome-section h2::before, .welcome-section h2::after {
+    content: "";
+    width: min(7rem,11vw);
+    height: 9px;
+    background: linear-gradient(45deg, transparent 24%,#aa7c36 25% 75%,transparent 75%) right center / 7px 7px no-repeat,
+        linear-gradient(90deg,transparent,#b38644) center / 100% 1px no-repeat;
+}
+.welcome-section h2::after {transform: scaleX(-1);}
+.home-body .welcome-section p {
+    font: 400 clamp(1.02rem,1.45vw,1.19rem)/1.87 var(--font-heading);
+    text-align: start;
+    color: inherit;
+    margin: 0 auto;
+    max-width: 64ch;
+}
+.rubric-initial {
+    float: left;
+    display: grid;
+    place-items: center;
+    font: 700 3.05em/1 var(--font-display);
+    color: #ffe5a3;
+    width: 1.39em;
+    height: 1.39em;
+    background: url("drive-spray.svg") top left / 67% auto no-repeat, linear-gradient(145deg,#892f24,#502021);
+    border: 3px double #f7d484;
+    outline: 1px solid #601f18;
+    margin: .09em .21em .07em 0;
+    padding-top: .08em;
+}
+.colophon {display: block; margin: .72em auto 0; text-align: center; color: #782921; font-style: italic;}
+.colophon::after {content: ""; display: block; width: min(17em,75%); height: 1.35em; background: var(--flourish) center / contain no-repeat; margin: .6em auto 0;}
+.home-body .advanced-link {margin: .1rem auto 2.6rem; padding: 0; font: 400 .98rem/1.6 var(--font-body);}
+.home-body .advanced-link a {color: var(--rubric); border-color: var(--rubric);}
+
+
+/* Contents. Retain the existing accordion buttons and reading order. */
+.illuminated .accordion {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: clamp(.95rem,2.2vw,2.2rem);
+    text-align: start;
+    font: 700 clamp(1.35rem,2.8vw,1.98rem)/1.35 var(--font-heading);
+    padding: .6em clamp(1.2rem,3vw,2.2rem);
+    border-radius: 0;
+    border: 4px double #ebcb8c;
+    outline: 1px solid var(--shade);
+    color: #fff6df;
+    background:
+        url("diaper.svg") center / 62px auto,
+        linear-gradient(118deg,var(--binding),var(--shade));
+    box-shadow: 0 3px 7px #39250f1a;
+    margin-bottom: 1.12rem;
+    scroll-margin-top: 1.5rem;
+    transition: box-shadow .2s ease;
+}
+.illuminated .accordion::before {
+    content: "";
+    width: clamp(3.2rem,6.7vw,4.55rem);
+    aspect-ratio: 1;
+    background: var(--device) center / contain no-repeat;
+}
+.illuminated .accordion::after {
+    content: "";
+    width: 1.22em;
+    aspect-ratio: 1;
+    float: none;
+    margin: 0;
+    font: inherit;
+    color: var(--fillet);
+    border-radius: 50%;
+    border: 1px solid;
+    background: linear-gradient(currentColor,currentColor) center / 47% 2px no-repeat,
+        linear-gradient(currentColor,currentColor) center / 2px 47% no-repeat;
+    transition: background-size .18s;
+}
+.illuminated .accordion:is(:hover,:focus-visible,.active) {transform: none; box-shadow: 0 3px 11px #39250f40,inset 0 0 0 2px #ecd39280;}
+.illuminated .accordion:focus-visible {outline: 3px solid #a66a24; outline-offset: 4px;}
+.illuminated .accordion.active {margin-bottom: 0;}
+.illuminated .accordion.active::after {background-size: 47% 2px,2px 0; transform: none;}
+.volume-title::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    right: 11%;
+    width: 32%;
+    top: calc(50% - .5em);
+    height: 1em;
+    background: var(--flourish) center right / contain no-repeat;
+    filter: brightness(1.6);
+}
+@media (max-width: 760px) {
+    .volume-title::after {display: none;}
+}
+.volume-part {display: block; color: #f3d28e; font: 700 .51em/1.5 var(--font-display); letter-spacing: .09em; margin-bottom: .14em;}
+#accordion-class-work, .illuminated .task-leaf[data-book="common"] {--device: url("quill.svg");}
+.illuminated .panel, .illuminated .panel.show {
+    max-width: 1000px;
+    max-height: none;
+    overflow: visible;
+    background: linear-gradient(120deg,var(--wash),var(--bg-parchment) 56%);
+    border: 1px solid var(--hair);
+    border-top: 0;
+    padding: .85rem clamp(1.1rem, 3.5vw, 2.7rem);
+    margin: 0 auto 1.15rem;
+    opacity: 1;
+}
+.illuminated .panel[hidden] {display: none;}
+.illuminated .panel .modules-grid {display: block; margin: 0 auto; padding: 0;}
+.illuminated .panel .module-card {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: baseline;
+    gap: .75em;
+    text-align: start;
+    background: none;
+    padding: 1.12em .25em;
+    border-radius: 0;
+    border: 0;
+    box-shadow: none;
+    height: auto;
+    overflow: visible;
+    transition: background-color .15s;
+}
+.illuminated .panel .module-card::before {content: none;}
+.illuminated .panel .module-card::after {
+    content: "";
+    min-width: 1rem;
+    align-self: center;
+    flex-grow: 1;
+    background: radial-gradient(circle,#ae9063 1px,transparent 1.3px) left center / 7px 4px repeat-x;
+    height: .25rem;
+}
+.illuminated .panel .module-card:is(:hover,:focus-within) {transform: none; background-color: #c5a15e1a;}
+.illuminated .panel .module-card h3 {
+    margin: 0;
+    text-align: start;
+    font: 400 clamp(1rem,1.56vw,1.14rem)/1.56 var(--font-heading);
+    color: #342922;
+    padding: 0;
+    border: 0;
+    flex: 0 1 auto;
+    max-width: 76%;
+}
+.panel .module-card h3 .unit-number {
+    font: 700 .84em/1.5 var(--font-display);
+    color: var(--rubric);
+    letter-spacing: .025em;
+    min-width: 7.4em;
+    display: inline-block;
+}
+.panel .module-card .index-action {
+    order: 2;
+    color: var(--rubric);
+    font: 700 1rem/1.4 var(--font-body);
+    display: inline-flex;
+    align-items: center;
+    gap: .72em;
+    text-decoration: none;
+    flex: 0 0 auto;
+    margin-right: .5em;
+}
+.panel .index-action::before {position: absolute; content: ""; inset: 0; z-index: 1;}
+.panel .index-action:focus-visible {outline: none;}
+.panel .index-action:focus-visible::before {outline: 2px solid var(--rubric); outline-offset: 1px;}
+.panel .module-card:hover .index-action {text-decoration: underline; text-underline-offset: .2em;}
+.illuminated .panel .index-intro {border-bottom: 1px solid var(--hair);}
+.illuminated .panel .index-intro h3 {font-weight: 700; color: var(--rubric);}
+.illuminated .panel .index-gloss h3 {font-style: italic; color: var(--rubric);}
+.illuminated .panel .index-gloss:last-child {border-top: 1px solid var(--hair);}
+.illuminated .classwork-group {
+    margin: 1em 0 .28em;
+    padding-bottom: .7em;
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    gap: .58em;
+    border-bottom: 3px double var(--hair);
+    color: var(--rubric);
+    font-size: clamp(1.19rem,2.6vw,1.5rem);
+    line-height: 1.35;
+    text-align: left;
+    scroll-margin-top: 1.25em;
+}
+.illuminated .classwork-group::before {
+    flex: 0 0 2.05em;
+    content: "";
+    height: 2.05em;
+    background: var(--device) center / contain no-repeat;
+}
+.illuminated .biblio-link {margin: .9rem 0 1.4rem; display: flex; flex-wrap: wrap; align-items: stretch; gap: 1rem;}
+.biblio-link br {display: none;}
+.illuminated .biblio-link a {
+    flex: 1 1 19rem;
+    border: 1px solid #a98c58;
+    display: grid;
+    place-items: center;
+    padding: .9em;
+    font: 400 1rem/1.5 var(--font-heading);
+    color: var(--rubric);
+    background: var(--bg-parchment);
+    text-decoration: none;
+}
+.illuminated .biblio-link a:hover {background: #fcf0d7; text-decoration: underline;}
+.home-body .site-footer {padding: 1.6rem 5vw; background: #f1ecdf; font-size: .95rem; line-height: 1.6;}
+@media (max-width: 900px) {
+    .frontispiece {padding-top: 3.25rem;}
+    .home-body .hero-content h1 {font-size: clamp(2.15rem,5.45vw,3.1rem);}
+    .home-body .hero-content p {font-size: clamp(.98rem,1.9vw,1.15rem);}
+    .pilgrimage {width: 92%;}\n    .frontispiece::after {display: none;}
+    .home-body .nav-brand {font-size: .83rem;}
+}
+@media (max-width: 680px) {
+    .home-body .top-nav {padding: 1.18rem 1.45rem;}
+    .home-body .nav-brand {font-size: .79rem; padding: .35rem .25rem;}
+    .frontispiece::before {background-size: 23% auto; background-position: left top; background-image: var(--vine);}
+    .frontispiece::after {display: none;}
+    .home-body .hero-content::before {width: min(71vw,17rem); margin-bottom: .66rem;}
+    .home-body .hero-content h1 {font-size: clamp(2rem,8.7vw,3.2rem); max-width: 11em; line-height: 1.14;}
+    .home-body .hero-content p {font-size: 1rem; margin: .72em 0 1.15em;}
+    .home-body .hero-buttons {gap: .5rem; width: 100%;}
+    .home-body .cover-action {font-size: clamp(.76rem,3.4vw,.94rem); padding: .72em .85em; min-height: 2.7rem;}
+    .cover-action::after {display: none;}
+    .pilgrimage {width: 98%; min-height: 29vw; background-size: auto 138%; background-position: 62% 74%;}
+    .welcome-section::before, .welcome-section::after {display: none;}
+    .home-body .welcome-section {padding-inline: .3rem;}
+    .home-body .welcome-section p {line-height: 1.76;}
+    .rubric-initial {font-size: 2.48em;}
+    .home-body .advanced-link {margin-bottom: 1.8rem;}
+    .illuminated .accordion {padding: .7em .72em; gap: .65em; font-size: clamp(1.15rem,5vw,1.5rem); }
+    .illuminated .accordion::before {width: 2.38em;}
+    .illuminated .accordion::after {width: 1.08em;}
+    .volume-part {font-size: .64em;}
+    .illuminated .panel .module-card {display: block; padding: .95rem 0;}
+    .illuminated .panel .module-card + .module-card {border-top: 1px solid var(--hair);}
+    .illuminated .panel .module-card::after {display: none;}
+    .illuminated .panel .module-card h3 {max-width: none; font-size: 1.02rem;}
+    .panel .module-card h3 .unit-number {display: block; font-size: .8em; margin-bottom: .24em;}
+    .panel .module-card .index-action {margin: .4em 0 0; font-size: .95rem; gap: .52em;}
+    .illuminated .panel .index-intro {border-bottom: 0;}
+}
+@media print {
+    .home-body .top-nav, .home-body .hero-buttons, .home-body .advanced-link, .pilgrimage {display: none;}
+    .home-body .main-hero, .illuminated .accordion {background: white; color: black; border: 0; outline: 0; box-shadow: none;}
+    .home-body .hero-content h1, .home-body .hero-content p, .volume-part {color: black; text-shadow: none;}
+    .illuminated .panel[hidden] {display: block;}
+    .illuminated .panel .module-card {break-inside: avoid; padding-block: .4em;}
+    .illuminated .accordion {break-after: avoid;}
+}

@@ -1,0 +1,306 @@
+/* Assignments · a question in display type and an adjacent writing brief. */
+.task-leaf .prose {
+    container: assignment / inline-size;
+    --task-line: 1px solid var(--hair);
+    --task-edge: 3px double var(--gilt);
+    --task-pen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 66 68' fill='none' stroke='%23946b30' stroke-width='1.65' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M14 49Q19 12 60 3L54 18l-9 4 6 1q-5 10-17 12l5 2-16 7Z' fill='%2330645c'/%3E%3Cpath d='M15 49Q32 22 58 5M22 39l5-14m4 5 5-13m-9 17 12-6' stroke='%23f9dc95'/%3E%3Cpath d='M7 62Q25 29 56 7M8 62q11-8 18-3t18 3'/%3E%3Cpath d='M40 44H54V48L60 53V61H34V53L40 48Z' fill='%2370323a'/%3E%3Cpath stroke='%23ecc677' d='M40 48h14m-15 6h16m-13 4h10'/%3E%3C/svg%3E");
+    overflow-wrap: anywhere;
+}
+.task-leaf .prose > p {margin-block: 0 .95em;}
+.task-leaf .prose > :is(h2,h3) {
+    display: flex;
+    align-items: center;
+    gap: .75em;
+    width: auto;
+    margin: 1.75em 0 .65em;
+    border: none;
+    padding: 0;
+    color: var(--rubric);
+    line-height: 1.36;
+    font-size: clamp(1.3rem, 3.3cqi, 1.6rem);
+    text-wrap: balance;
+    break-after: avoid;
+}
+.task-leaf .prose > :is(h2,h3):first-child {margin-top: .25em;}
+.task-leaf .prose > :is(h2,h3)::after {
+    content: "";
+    flex: 1 1 auto;
+    min-width: 1.35em;
+    height: .5em;
+    background:
+        linear-gradient(45deg,transparent 22%,var(--gilt) 22% 78%,transparent 78%) left center / .36em .36em no-repeat,
+        linear-gradient(90deg,var(--gilt),transparent) center / 100% 1px no-repeat;
+}
+.task-leaf .prose a {color: var(--rubric); text-decoration: underline; text-underline-offset: .18em;}
+.task-leaf .prose a:hover {text-decoration-thickness: .15em;}
+.task-leaf .task-lead {display: flow-root;}
+.task-leaf .task-emblem {
+    display: block;
+    float: right;
+    width: clamp(4.25rem, 13cqi, 6.5rem);
+    height: auto;
+    margin: 0 0 .2em .92em;
+    shape-outside: circle(49%);
+    shape-margin: .7em;
+    break-inside: avoid;
+}
+.task-leaf .prose .task-question {
+    clear: both;
+    margin: 1.95em auto 1.15em;
+    max-width: 59ch;
+    padding: 1.65em 1.3cqi .25em;
+    color: var(--binding);
+    font: 1em/1.7 var(--font-body);
+    text-align: center;
+    text-wrap: pretty;
+    background: var(--flourish) center top / min(15em,85%) auto no-repeat;
+    break-inside: avoid;
+}
+.task-leaf .task-question > strong:first-child, .task-leaf .task-question > p > strong:first-child {
+    display: block;
+    color: var(--rubric);
+    text-wrap: balance;
+    font: 700 clamp(1.075rem, 2.7cqi, 1.28rem)/1.63 var(--font-heading);
+}
+.task-leaf .prose .task-question p {margin: 0 0 .45em;}
+.task-leaf .prose .prompt-requirement {
+    margin: 1.45em 0 2.2em;
+    padding: 1.25em clamp(.9em,3.5cqi,1.6em);
+    border: none;
+    border-block: var(--task-edge);
+    border-radius: 0;
+    background: linear-gradient(110deg,var(--wash),#fcf7ea70);
+    font-size: 1em;
+    line-height: 1.7;
+    text-wrap: pretty;
+    break-inside: avoid;
+}
+.task-leaf .prompt-requirement > strong:first-child {
+    display: flex;
+    gap: .75em;
+    align-items: center;
+    margin-block-end: .62em;
+    color: var(--rubric);
+    font: 700 1.07em/1.42 var(--font-display);
+    letter-spacing: .015em;
+}
+.task-leaf .prompt-requirement > strong:first-child::before {
+    content: "";
+    display: block;
+    flex: 0 0 2.35em;
+    height: 2.45em;
+    background: var(--task-pen) center / contain no-repeat;
+}
+.task-leaf .prose .video-wrapper {
+    border-radius: 0;
+    box-shadow: 0 0 0 3px var(--bg-parchment), 0 0 0 4px var(--gilt);
+    margin-block: 1.55em 1.9em;
+}
+.task-leaf .prose .task-inquiry {
+    display: block;
+    color: var(--rubric);
+    font: italic 1.09em/1.58 var(--font-heading);
+    margin: .65em 0 .42em;
+    text-wrap: pretty;
+}
+.task-leaf .prose .task-notice, .task-leaf .prose .task-note, .task-leaf .prose .task-source {
+    border-inline-start: .2em solid var(--gilt);
+    background: linear-gradient(95deg,var(--wash),transparent);
+    padding: .75em 1em;
+    margin-block: 1.4em 1.6em;
+    color: var(--binding);
+}
+.task-leaf .prose .task-notice {border-color: var(--rubric);}
+.task-leaf .prose .task-lead + p:not([class]) {text-indent: 1.3em;}
+
+/* Three stages of the quest. Each list stays with its own heading. */
+.task-leaf .task-journey {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    margin: 1.4em 0;
+    border-block: var(--task-edge);
+    padding: 1.15em 0 1.4em;
+    background: linear-gradient(180deg,#fcf4e5,transparent);
+}
+.task-journey > div {padding-inline: 2cqi; min-width: 0; break-inside: avoid;}
+.task-journey > div + div {border-left: var(--task-line);}
+.task-journey h4 {
+    margin: 0 auto .65em;
+    color: var(--rubric);
+    text-align: center;
+    font: 700 1.025em/1.45 var(--font-heading);
+    text-wrap: balance;
+}
+.task-journey .task-window {display: block; color: #22455a; width: 5em; height: auto; margin: 0 auto .75em;}
+.task-journey > div:nth-child(2) .task-window {color: #642029;}
+.task-journey > div:last-child .task-window {color: #22574f;}
+.task-leaf .task-journey ul {margin: 0; padding-left: 1.03em;}
+.task-leaf .task-journey li {margin: 0 0 .36em; line-height: 1.52;}
+.task-leaf .task-journey li::marker, .task-leaf .task-tenets li::marker {color: var(--gilt);}
+@container assignment (width < 39rem) {
+    .task-leaf .task-journey {display: block; padding: 0;}
+    .task-journey > div {padding: 1em .6em;}
+    .task-journey > div + div {border: none; border-top: var(--task-line);}
+    .task-journey h4 {text-align: start; margin: .25em 0 .5em;}
+    .task-journey .task-window {float: left; width: 23%; margin: 0 5% 0 0;}
+    .task-leaf .task-journey ul {margin-left: 29%;}
+}
+
+/* Hero systems · keep the existing numbered questions in sequence. */
+.task-leaf .prose .drop-cap {
+    background: var(--binding);
+    margin: .07em .23em .12em 0;
+    padding: .15em .22em;
+    color: #ffedc3;
+    font: 700 3.1em/1 var(--font-display);
+    border: 3px double #edcb84;
+}
+.task-leaf .task-sources {
+    list-style: none;
+    margin: .52em 0 1.6em;
+    padding: 0;
+}
+.task-sources li {
+    background: linear-gradient(90deg,var(--wash),transparent);
+    border-inline-start: 3px solid var(--gilt);
+    padding: .48em 1em;
+}
+.task-leaf .prose .stage-card {
+    display: grid;
+    grid-template-columns: 2.5em minmax(0,1fr);
+    padding: 1.1em 0;
+    margin: 0;
+    border: 0;
+    border-top: var(--task-line);
+    border-radius: 0;
+    transform: none;
+    background: none;
+    box-shadow: none;
+    transition: none;
+}
+.task-leaf .stage-num {
+    display: grid;
+    place-items: center;
+    width: 2.15em;
+    height: 2.15em;
+    margin: .05em 0;
+    color: #fff1c7;
+    font: 700 1.12em/1 var(--font-display);
+    background: var(--binding);
+    border-radius: 50%;
+    outline: 1px solid var(--gilt);
+    border: 3px double var(--hair);
+}
+.task-leaf .stage-card:nth-of-type(even) .stage-num {background: var(--ink-blue);}
+.task-leaf .stage-content {color: var(--text-primary); font: inherit;}
+.task-leaf .stage-card + .task-question {margin-top: .4em;}
+
+/* Selections, source passages and comparisons. */
+.task-leaf .prose .task-introduce {color: var(--rubric); font: 700 1em/1.5 var(--font-heading); margin: 1.5em 0 .65em;}
+.task-leaf .prose :is(.task-stanza,.task-myth,.task-criticism,.task-tercet,.task-principle) {
+    display: flow-root;
+    border-left: .16em solid var(--gilt);
+    padding: .72em clamp(.66em,3cqi,1.5em);
+    margin: 1em 0 1.55em;
+    font: 1em/1.7 var(--font-heading);
+    color: var(--binding);
+    background: linear-gradient(100deg,var(--wash),transparent);
+    text-wrap: pretty;
+}
+.task-leaf .prose :is(.task-stanza,.task-myth,.task-criticism) p {margin-bottom: .7em;}
+.task-leaf .prose :is(.task-stanza,.task-myth,.task-criticism) p:last-child {margin: 0;}
+.task-leaf .prose .task-stanza, .task-leaf .prose .task-tercet {font-style: italic;}
+.task-leaf .prose .task-stanza p {text-indent: -1.1em; padding-left: 1.1em; margin: .13em 0;}
+.task-leaf .prose .task-myth {color: #1e4742; background: linear-gradient(100deg,#eaf2ea,transparent);}
+.task-leaf .prose .task-myth .task-connect {color: #64543d; font: italic 1em/1.5 var(--font-body);}
+.task-leaf .prose .task-tenets {padding-left: 1.3em;}
+.task-leaf .task-tenets li {padding: .35em .5em .55em 0; border-bottom: var(--task-line);}
+.task-leaf .task-principle b:first-child {display: block; margin-bottom: .5em; color: var(--rubric);}
+@container assignment (min-width: 42.5rem) {
+    .task-films {display: grid; grid-template-columns: 1fr 1fr; gap: 1.45em;}
+    .task-films > div {display: flex; flex-direction: column; min-width: 0;}
+    .task-leaf .task-films .video-wrapper {margin: auto 0 1.55em;}
+}
+
+/* Give each article choice an independent link, without changing the sentence. */
+.task-leaf .prose .task-choices {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(min(100%,17em),1fr));
+    gap: .25em 1em;
+    padding-block: .7em;
+    margin: 1.3em 0;
+    border-block: var(--task-edge);
+}
+.task-choices > span {padding: .35em .3em .4em 1.45em; position: relative;}
+.task-choices > span::before {
+    content: "";
+    width: .52em;
+    height: .52em;
+    position: absolute;
+    top: .95em;
+    left: .2em;
+    transform: rotate(45deg);
+    background: var(--binding);
+    outline: 1px solid var(--gilt);
+    border: 1px solid #f8edcc;
+}
+.task-choices > span:nth-child(even)::before {background: #256353;}
+
+/* Final work · linked leaves, requirements and the gathering of the anthology. */
+.task-leaf .assignment-sheet > .task-due {
+    padding: .6em 0;
+    border-bottom: var(--task-line);
+    margin-bottom: 1.3em;
+}
+.task-leaf .task-due > strong {color: var(--rubric); font-family: var(--font-heading); margin-right: .35em;}
+.task-leaf .prose .task-route {
+    border-block: var(--task-line);
+    padding: .82em 1em;
+    background: var(--wash);
+}
+.task-leaf .prose .task-route a {font-weight: 700;}
+.task-leaf .task-conditions {
+    list-style: none;
+    margin: 1.15em 0;
+    padding: 0;
+    border-block: var(--task-edge);
+}
+.task-leaf .task-conditions > li {padding: .85em 0; margin: 0;}
+.task-leaf .task-conditions > li + li {border-top: var(--task-line);}
+.task-leaf .task-conditions > li > p {
+    display: grid;
+    grid-template-columns: 9.3em minmax(0,1fr);
+    gap: .22em 1em;
+    margin: 0;
+}
+.task-leaf .task-conditions > li > p > strong {color: var(--rubric); padding-left: .8em; border-left: 3px solid var(--gilt);}
+.task-leaf .task-conditions ul {margin: .6em 0 0 10.3em; padding-left: 1em;}
+.task-leaf :is(.task-conditions,.task-contents) ul p {margin: 0;}
+.task-leaf :is(.task-conditions,.task-contents) ul li {margin-bottom: .5em;}
+.task-leaf :is(.task-conditions,.task-contents) ul li::marker {color: var(--gilt);}
+.task-leaf .task-contents {
+    margin: .7em 0 1.3em;
+    padding: 0 0 0 2.65em;
+    list-style-type: upper-roman;
+}
+.task-leaf .task-contents > li {
+    padding: .95em 0 .6em .88em;
+    border-bottom: var(--task-line);
+    margin: 0;
+    break-inside: avoid;
+}
+.task-leaf .task-contents > li::marker {font: 700 1.12em var(--font-display); color: var(--rubric);}
+.task-leaf .task-contents > li > p {margin: 0 0 .48em;}
+.task-contents > li > p > strong {font-family: var(--font-heading); color: var(--rubric);}
+.task-leaf .task-contents ul {margin-bottom: .6em; padding-left: 1.1em;}
+.task-leaf .prose .task-colophon {color: var(--rubric); font: italic 1.12em/1.6 var(--font-heading); text-align: center;}
+@container assignment (width < 34rem) {
+    .task-leaf .task-conditions > li > p {grid-template-columns: minmax(0,1fr);}
+    .task-leaf .task-conditions ul {margin-left: .25em;}
+    .task-leaf .task-contents {padding-left: 2em;}
+    .task-leaf .task-contents > li {padding-left: .3em;}
+}
+@media print {
+    .task-leaf .task-emblem, .task-leaf .task-window {print-color-adjust: exact;}
+    .task-leaf .stage-num, .task-leaf .prose .drop-cap {color: black;}
+}

@@ -13,6 +13,9 @@
         href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/illuminations/bindings.css">
+    <link rel="stylesheet" href="assets/illuminations/desk.css">
+    <link rel="stylesheet" href="assets/illuminations/lexicon.css">
     <style>
         .search-container {
             margin-bottom: 2rem;
@@ -45,7 +48,7 @@
     </style>
 </head>
 
-<body>
+<body class="illuminated" data-book="common">
     <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="layout">
         <aside class="sidebar">
@@ -70,7 +73,7 @@
             </nav>
         </aside>
 
-        <main class="content-area" id="main-content">
+        <main class="content-area lexicon-leaf" data-book="common" id="main-content">
             <header class="page-header">
                 <h2>Literary Terms Glossary</h2>
                 <aside class="reading-note" aria-label="Using the glossary">
@@ -89,15 +92,37 @@
                     </details>
                 </aside>
                 <div class="search-container">
-                    <input type="text" id="termSearch" placeholder="Search for a term or definition...">
+                    <input type="text" id="termSearch" aria-label="Search for a term or definition..." placeholder="Search for a term or definition...">
                 </div>
+                <nav class="lexicon-alphabet" aria-label="Literary Terms Glossary">
+                    <a aria-label="A" href="#term-abject"></a>
+                    <a aria-label="C" href="#term-canto"></a>
+                    <a aria-label="D" href="#term-denouement"></a>
+                    <a aria-label="E" href="#term-epithet"></a>
+                    <a aria-label="F" href="#term-feudalism"></a>
+                    <a aria-label="H" href="#term-hauberk"></a>
+                    <a aria-label="I" href="#term-imagery"></a>
+                    <a aria-label="J" href="#term-juxtaposition"></a>
+                    <a aria-label="K" href="#term-karma"></a>
+                    <a aria-label="L" href="#term-largesse"></a>
+                    <a aria-label="M" href="#term-macguffin"></a>
+                    <a aria-label="N" href="#term-narrator"></a>
+                    <a aria-label="O" href="#term-orientalism"></a>
+                    <a aria-label="P" href="#term-parody"></a>
+                    <a aria-label="R" href="#term-redress"></a>
+                    <a aria-label="S" href="#term-satire"></a>
+                    <a aria-label="T" href="#term-themis"></a>
+                    <a aria-label="V" href="#term-vassal"></a>
+                    <a aria-label="W" href="#term-wergild"></a>
+                    <a aria-label="Z" href="#term-zero-sum"></a>
+                </nav>
             </header>
 
             <article class="prose glossary-list">
                 <p class="no-results">No terms found matching your search.</p>
                 <dl id="glossaryDl">
 
-                    <div class="glossary-item">
+                    <div class="glossary-item" data-initial="A">
                         <dt id="term-abject">Abject</dt>
                         <dd>Abject is defined as being "brought low, miserable; craven, degraded, despicable,
                             self-abasing." Abjection is a "state of misery or degradation." However, these definitions
@@ -168,7 +193,7 @@
                             the best,’ or ‘moment of glory.’</dd>
                     </div>
 
-                    <div class="glossary-item">
+                    <div class="glossary-item" data-initial="C">
                         <dt id="term-canto">Canto</dt>
                         <dd>A major division of an epic or other long narrative poem. An Italian term, derived from the
                             Latin cantus (“song”), it probably originally indicated a portion of a poem that could be
@@ -235,7 +260,7 @@
                             of cultures.</dd>
                     </div>
 
-                    <div class="glossary-item">
+                    <div class="glossary-item" data-initial="D">
                         <dt id="term-denouement">Denouement</dt>
                         <dd>The “falling action” of a narrative, when the climax and central conflicts are resolved, and
                             a resolution is found. In a play, this is typically the last act and, in a novel, it might
@@ -270,7 +295,7 @@
                             intriguing manner.</dd>
                     </div>
 
-                    <div class="glossary-item">
+                    <div class="glossary-item" data-initial="E">
                         <dt id="term-epithet">Epithet</dt>
                         <dd>According to Taaffe, “An adjective, noun, or phrase expressing some characteristic quality of
                             a thing or person or a descriptive name applied to a person, as Richard the Lion-Hearted”
@@ -286,7 +311,7 @@
                             lot of important information in a relatively small space.</dd>
                     </div>
 
-                    <div class="glossary-item">
+                    <div class="glossary-item" data-initial="F">
                         <dt id="term-feudalism">Feudalism</dt>
                         <dd>A comprehensive hierarchical system of social, political, and economic relationships in the
                             Middle Ages. It was a top-down power system claiming God as authority, where land was
@@ -315,7 +340,7 @@
                             Tales, Frankenstein, and Paradise Lost.</dd>
                     </div>
 
-                    <div class="glossary-item">
+                    <div class="glossary-item" data-initial="H">
                         <dt id="term-hauberk">Hauberk</dt>
                         <dd>A coat of armor made of interlocking metal rings, worn to protect the torso and often the arms and thighs.</dd>
                     </div>
@@ -349,7 +374,7 @@
                             ton.”</dd>
                     </div>
 
-                    <div class="glossary-item">
+                    <div class="glossary-item" data-initial="I">
                         <dt id="term-imagery">Imagery</dt>
                         <dd>is language used by poets, novelists, and other writers to create images in the mind of the
                             reader. Imagery includes figurative and metaphorical language to improve the reader’s
@@ -386,7 +411,7 @@
                             to the character's own statements".</dd>
                     </div>
 
-                    <div class="glossary-item">
+                    <div class="glossary-item" data-initial="J">
                         <dt id="term-juxtaposition">Juxtaposition</dt>
                         <dd>is the placement of two or more things side by side, often to bring out their differences.
                             Imagine a man walking a well-groomed dog on a pink leash on one hand and a rough Rottweiler
@@ -395,7 +420,7 @@
                             things by placing them right beside one another or juxtaposing them.</dd>
                     </div>
 
-                    <div class="glossary-item">
+                    <div class="glossary-item" data-initial="K">
                         <dt id="term-karma">Karma</dt>
                         <dd>(in Hinduism and Buddhism) the sum of a person's actions in this and previous states of
                             existence, viewed as deciding their fate in future existences.</dd>
@@ -407,12 +432,12 @@
                             refers to a person or a thing.</dd>
                     </div>
 
-                    <div class="glossary-item">
+                    <div class="glossary-item" data-initial="L">
                         <dt id="term-largesse">Largesse</dt>
                         <dd>Generosity in giving gifts, or the gifts themselves. A ruler might show largesse by rewarding a loyal follower.</dd>
                     </div>
 
-                    <div class="glossary-item">
+                    <div class="glossary-item" data-initial="M">
                         <dt id="term-macguffin">MacGuffin</dt>
                         <dd>an object or device in a movie or a book that serves merely as a trigger for the plot.</dd>
                     </div>
@@ -455,7 +480,7 @@
                             the theme present throughout the narrative.</dd>
                     </div>
 
-                    <div class="glossary-item">
+                    <div class="glossary-item" data-initial="N">
                         <dt id="term-narrator">Narrator</dt>
                         <dd>the person telling the story, and it determines the point of view that the audience will
                             experience. Every work of fiction has one! The narrator can take many forms: it may be a
@@ -466,13 +491,13 @@
                             its characters, and even all its history.</dd>
                     </div>
 
-                    <div class="glossary-item">
+                    <div class="glossary-item" data-initial="O">
                         <dt id="term-orientalism">Orientalism</dt>
                         <dd>the representation of Asia, especially the Middle East, in a stereotyped way that is
                             regarded as embodying a colonialist attitude.</dd>
                     </div>
 
-                    <div class="glossary-item">
+                    <div class="glossary-item" data-initial="P">
                         <dt id="term-parody">Parody</dt>
                         <dd>a narrative work or writing style that mocks or mimics another genre or work. Typically,
                             parodies exaggerate and emphasize elements from the original work to ridicule, comment on,
@@ -528,13 +553,13 @@
                             readers are expected to identify. Protagonists usually oppose an antagonist.</dd>
                     </div>
 
-                    <div class="glossary-item">
+                    <div class="glossary-item" data-initial="R">
                         <dt id="term-redress">Redress</dt>
                         <dd>to put right, esp. by compensation; make reparation for. Another definition of redress is to
                             correct or adjust. Redress is also to make compensation for a wrong.</dd>
                     </div>
 
-                    <div class="glossary-item">
+                    <div class="glossary-item" data-initial="S">
                         <dt id="term-satire">Satire</dt>
                         <dd>The formal definition of satire is “the use of humor, irony, exaggeration, or ridicule to
                             expose and criticize people’s stupidity or vices.” It’s an extremely broad category. The
@@ -587,13 +612,13 @@
                         <dd>the state of being bound, linked, or connected.</dd>
                     </div>
 
-                    <div class="glossary-item">
+                    <div class="glossary-item" data-initial="T">
                         <dt id="term-themis">Themis</dt>
                         <dd>(Greek: “Order”) in Greek religion, personification of justice, goddess of wisdom and good
                             counsel, and the interpreter of the gods' will.</dd>
                     </div>
 
-                    <div class="glossary-item">
+                    <div class="glossary-item" data-initial="V">
                         <dt id="term-vassal">Vassal</dt>
                         <dd>A person bound to a lord by a pledge of loyalty and service. In heroic verse the word can also praise a warrior’s courage.</dd>
                     </div>
@@ -605,13 +630,13 @@
                             words verum and similis meaning “truth” and “similar.”</dd>
                     </div>
 
-                    <div class="glossary-item">
+                    <div class="glossary-item" data-initial="W">
                         <dt id="term-wergild">Wergild</dt>
                         <dd>In ancient Germanic law, the amount of compensation paid by a person committing an offense
                             to the injured party or, in case of death, to his family.</dd>
                     </div>
 
-                    <div class="glossary-item">
+                    <div class="glossary-item" data-initial="Z">
                         <dt id="term-zero-sum">Zero Sum</dt>
                         <dd>relating to or denoting a situation in which whatever is gained by one side is lost by the
                             other. "Altruism is not a zero-sum game."</dd>
@@ -624,7 +649,7 @@
     </div>
 
     <script>
-        document.getElementById('termSearch').addEventListener('keyup', function () {
+        document.getElementById('termSearch').addEventListener('input', function () {
             const filter = this.value.toLowerCase();
             const items = document.querySelectorAll('.glossary-item');
             let hasVisible = false;

@@ -1,0 +1,192 @@
+/* The working pages share a binding, running title and local navigation. */
+.illuminated .sidebar {
+    border-inline-end: 1px solid #bca779;
+    background: linear-gradient(to right,#e8e0cf,transparent .85rem,transparent 96%,#ede4d4),#f5f1e8;
+    box-shadow: 2px 0 7px #3620090d;
+}
+.illuminated .sidebar .brand h1 {
+    color: var(--binding);
+    border-bottom: 3px double var(--hair);
+    margin-bottom: 1.25rem;
+    padding: .15em 0 .68em;
+    letter-spacing: -.03em;
+}
+.illuminated .sidebar .brand h1::after {color: var(--gilt);}
+.illuminated .sidebar .brand.has-switch.open .dropdown-menu {
+    border-top-color: var(--gilt);
+    margin-top: -.6rem;
+}
+.illuminated .sidebar .home-link {
+    font: 700 .96rem/1.6 var(--font-body);
+    color: var(--rubric);
+    text-underline-offset: .2em;
+}
+.illuminated .current-module .nav-label {
+    display: flex;
+    align-items: center;
+    gap: .6em;
+    color: var(--rubric);
+    font: 700 .91rem/1.5 var(--font-display);
+    text-transform: none;
+    letter-spacing: .02em;
+    margin: 1.32rem 0 .65em;
+}
+.illuminated .current-module .nav-label::after {
+    content: "";
+    height: 1px;
+    min-width: .7em;
+    flex: 1;
+    background: linear-gradient(90deg,#b19a66,transparent);
+}
+.illuminated .sidebar .module-nav {gap: .19rem;}
+.illuminated .sidebar .module-nav a {
+    display: block;
+    color: #423d35;
+    text-decoration: none;
+    padding: .62em .8em;
+    border-radius: 0;
+    border-inline-start: 3px solid transparent;
+    line-height: 1.42;
+    overflow-wrap: anywhere;
+}
+.illuminated .sidebar .module-nav a:is(:hover,:focus-visible) {
+    background: #e7dfcb;
+    border-color: var(--gilt);
+    color: #34230d;
+}
+.illuminated .sidebar .module-nav a:is(.active-link,[aria-current]) {
+    color: #fff6df;
+    background: linear-gradient(105deg,var(--shade),var(--binding));
+    border-color: #b18440;
+    box-shadow: inset 0 0 0 1px var(--binding),inset 0 0 0 2px #dfbe746b;
+    font-weight: 700;
+}
+.illuminated .sidebar .module-step, .illuminated .sidebar .nav-resources {
+    margin-top: 1.1rem;
+    padding-top: .65rem;
+    border-color: var(--hair);
+}
+.illuminated .nav-resources .nav-label {margin-top: .32rem;}
+.illuminated .sidebar .nav-toggle, .illuminated .page-nav .nav-btn {
+    background: var(--binding);
+    border-radius: .15rem;
+    border: 1px solid var(--binding);
+    box-shadow: inset 0 0 0 2px var(--binding), inset 0 0 0 3px #dabb78a8;
+    overflow-wrap: anywhere;
+}
+.illuminated .page-nav .nav-btn {padding: 1em; line-height: 1.4;}
+.illuminated .page-nav .nav-btn:hover, .illuminated .sidebar .nav-toggle:hover {background: var(--rubric);}
+.illuminated .page-nav {margin-top: 3em; padding-top: 1.85em; border-block-start: 3px double var(--hair);}
+.illuminated .page-nav .nav-dest {font-size: .92rem;}
+@media (min-width: 769px) {
+    .illuminated .sidebar {padding: 1.75rem 1.5rem 2rem;}
+    .illuminated .sidebar .brand h1 {
+        background: var(--device) right .12em top .14em / 2.15em auto no-repeat;
+        font-size: 1.68rem;
+    }
+    .illuminated .sidebar nav::after {
+        content: "";
+        display: block;
+        width: 74%;
+        height: 1em;
+        background: var(--flourish) center / contain no-repeat;
+        margin: 1.5rem auto .3rem;
+    }
+}
+@media (max-width: 768px) {
+    .illuminated .sidebar.has-toggle {
+        border: 0;
+        border-bottom: 3px double #b59352;
+        background: #f5f0e5;
+        max-height: 100dvh;
+        box-shadow: 0 3px 7px #39230b12;
+    }
+    .illuminated .sidebar.has-toggle .brand h1 {
+        margin: 0;
+        border: 0;
+        padding: 0 0 0 2.9em;
+        background: var(--device) left center / 2.42em auto no-repeat;
+    }
+    .illuminated .sidebar.has-toggle .site-switch {line-height: 1.24;}
+    .illuminated .sidebar.has-toggle.expanded nav {padding: .8rem .25rem 1.6rem;}
+    .illuminated .sidebar .module-nav a {padding-block: .76rem; font-size: 1rem;}
+    .illuminated .page-nav .nav-btn {max-width: 100%;}
+    .illuminated .sidebar.has-toggle .brand.has-switch.open .dropdown-menu {margin: .75rem 0 .2rem;}
+}
+@media (max-width: 345px) {
+    .illuminated .sidebar.has-toggle .brand h1 {font-size: .96rem;}
+    .illuminated .sidebar.has-toggle .nav-toggle {padding-inline: .64rem;}
+}
+@media (min-width: 769px) and (max-width: 1080px) {
+    .illuminated main.content-area, .illuminated main#mla {padding-inline: 2.5rem;}
+}
+
+/* Chapter rubrics and gilt edges on the shorter assignment headings. */
+@media screen {
+    .illuminated main > .page-header {
+        font-size: 1.125rem;
+        max-width: 75ch;
+        margin: 0 auto 1.6em 0;
+        container: heading / inline-size;
+    }
+    .illuminated main > .page-header h2, .illuminated #mla > .page-header h2 {
+        --stamp: clamp(3.7rem,12cqi,6.1rem);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+        min-height: calc(var(--stamp) + 2.35em);
+        background: url("diaper.svg") repeat center / 62px auto,linear-gradient(115deg,var(--shade),var(--binding));
+        border: 4px double var(--fillet);
+        outline: 1px solid var(--binding);
+        color: #fff8e9;
+        box-shadow: 0 .21em .45em #482c1017;
+        text-align: start;
+        margin: 0;
+        padding: .92em 14% .96em calc(var(--stamp) + 8cqi);
+        font: 700 clamp(1.44rem,4.65cqi,2.28rem)/1.32 var(--font-heading);
+        letter-spacing: -.02em;
+        overflow-wrap: anywhere;
+        text-wrap: balance;
+    }
+    .illuminated main > .page-header h2::before {
+        content: "";
+        background: var(--device) center / contain no-repeat;
+        width: var(--stamp);
+        height: var(--stamp);
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        left: 4cqi;
+    }
+    .illuminated main > .page-header h2::after {
+        content: "";
+        position: absolute;
+        inset: .26em;
+        pointer-events: none;
+        background: var(--vine) top left / 14% auto no-repeat;
+        transform: scaleX(-1);
+    }
+    .task-leaf[data-book="common"] .page-header h2 {--device: url("quill.svg");}
+    .task-leaf .task-series {
+        font: 700 clamp(.88rem,2.2cqi,1.12rem)/1.55 var(--font-display);
+        letter-spacing: .058em;
+        color: #f9d691;
+        margin-bottom: .28em;
+    }
+    @container heading (width < 32rem) {
+        .illuminated main > .page-header h2, .illuminated #mla > .page-header h2 {
+            --stamp: clamp(2.7rem,14cqi,3.7rem);
+            padding: 1em .8em 1em calc(var(--stamp) + 8cqi);
+            font-size: clamp(1.28rem,5.35cqi,1.55rem);
+            min-height: 6.1em;
+        }
+        .illuminated main > .page-header h2::after {background-size: 9% auto;}
+        .task-leaf .task-series {font-size: .84rem; letter-spacing: .02em;}
+    }
+}
+@media print {
+    .illuminated .sidebar, .illuminated .page-nav, .illuminated .site-footer {display: none;}
+    .illuminated .layout, .illuminated .content-area {display: block; padding: 0; background: white;}
+    .illuminated .task-series {margin-right: .25em;}
+}

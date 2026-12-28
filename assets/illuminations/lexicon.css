@@ -1,0 +1,338 @@
+/* A rubricated index with letter jumps to the existing term IDs. */
+.lexicon-leaf .page-header, .lexicon-leaf .glossary-list {
+    max-width: 75ch;
+    font-size: 1.125rem;
+}
+.lexicon-leaf .page-header .reading-note {
+    margin: 1.45em 0 1.15em;
+    padding: 1em clamp(.85em, 3vw, 1.45em);
+    color: var(--text-primary);
+    background: linear-gradient(100deg, var(--wash), transparent);
+    border: 0;
+    border-block: 1px solid var(--hair);
+    font-size: 1em;
+    text-align: start;
+    overflow-wrap: anywhere;
+}
+.lexicon-leaf .reading-note a, .lexicon-leaf .edition-notes summary {
+    color: var(--rubric);
+    text-underline-offset: .2em;
+}
+.lexicon-leaf .edition-notes summary {cursor: pointer; font-weight: bold;}
+.lexicon-leaf .edition-notes[open] summary {margin-bottom: .8rem;}
+.lexicon-leaf .edition-notes[open] > p:first-of-type {
+    border-inline-start: 2px solid var(--gilt);
+    padding-inline-start: .92em;
+    font: italic .95em/1.75 var(--font-heading);
+    color: var(--ink-blue);
+}
+.lexicon-leaf .search-container {margin-bottom: .45rem;}
+.lexicon-leaf #termSearch {
+    border: 1px solid var(--gilt);
+    border-radius: 2px;
+    color: var(--text-primary);
+    padding: .9rem 1rem .9rem 3.35rem;
+    font-size: 1.05rem;
+    min-width: 0;
+    background: #fffefa url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%237e4124' stroke-linecap='round'%3E%3Ccircle cx='17' cy='17' r='13' fill='%23f5ece1' stroke-width='2'/%3E%3Ccircle cx='17' cy='17' r='10' fill='%23fffdf8' stroke='%23ba9651'/%3E%3Cpath d='M10 16q2-6 7-6M27 27l10 10' stroke-width='2.1'/%3E%3Cpath d='M30 27l10 10-3 3-10-10z' fill='%23bd9953' stroke-width='1.5'/%3E%3Cpath d='M26 32l6-6m2 14 6-6' stroke-width='1.8'/%3E%3C/svg%3E") .86rem center / 1.75rem no-repeat;
+}
+.lexicon-leaf #termSearch:focus {
+    outline: 2px solid var(--ink-blue);
+    outline-offset: 3px;
+    box-shadow: none;
+}
+.lexicon-leaf .lexicon-alphabet {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: stretch;
+    justify-content: center;
+    gap: .12rem;
+    border-bottom: 3px double var(--hair);
+    padding-block: .22rem .72rem;
+    margin-bottom: .85rem;
+}
+.lexicon-leaf .lexicon-alphabet a {
+    display: grid;
+    place-items: center;
+    flex: 0 1 2.1rem;
+    min-width: 1.9rem;
+    min-height: 2.55rem;
+    color: var(--rubric);
+    text-decoration: none;
+    font: 700 1.05rem/1 var(--font-display);
+}
+.lexicon-alphabet a::before {content: attr(aria-label);}
+.lexicon-leaf .lexicon-alphabet a:is(:hover,:focus-visible) {
+    color: #fff9e7;
+    background: var(--binding);
+    box-shadow: inset 0 0 0 2px var(--binding), inset 0 0 0 3px #dab56d;
+}
+.lexicon-leaf .page-header:has(#termSearch:not(:placeholder-shown)) .lexicon-alphabet {display: none;}
+.lexicon-leaf .glossary-list {container: lexicon / inline-size;}
+.lexicon-leaf #glossaryDl {margin: 0;}
+.lexicon-leaf .glossary-item {
+    --seal: clamp(2.68rem, 9cqi, 4.4rem);
+    padding: 1.18em 0 1.35em calc(var(--seal) + clamp(.7rem, 2.6cqi, 1.38rem));
+    position: relative;
+    border-top: 1px solid #e5dac3;
+}
+.lexicon-leaf .glossary-item:first-child {border-top: none;}
+.lexicon-leaf .glossary-item::before {
+    content: "";
+    position: absolute;
+    left: calc(var(--seal) / 2 - .21rem);
+    top: 1.74em;
+    width: .42rem;
+    height: .42rem;
+    background: var(--gilt);
+    transform: rotate(45deg);
+}
+.lexicon-leaf .glossary-item[data-initial] {border-color: var(--gilt);}
+.lexicon-leaf .glossary-item[data-initial]::before {
+    content: attr(data-initial) / "";
+    display: grid;
+    place-items: center;
+    top: .99rem;
+    left: 0;
+    transform: none;
+    width: var(--seal);
+    height: var(--seal);
+    font: 700 calc(var(--seal) * .63)/1 var(--font-display);
+    color: #ffe9ae;
+    border: 3px double #ebc67e;
+    outline: 1px solid var(--binding);
+    outline-offset: -1px;
+    box-shadow: 0 1px 4px #63331719;
+    background: var(--vine) left top / 64% auto no-repeat,
+                radial-gradient(circle at 72% 26%, var(--rubric), var(--binding));
+    text-shadow: 0 1px 2px #210c0e;
+    box-sizing: border-box;
+}
+.lexicon-leaf .glossary-item:nth-child(even of [data-initial])::before {
+    --binding: #0f2d42;
+    --rubric: #254f64;
+    --vine: url("warrior-spray.svg");
+}
+.lexicon-leaf .glossary-item dt {
+    font: 700 clamp(1.12rem, 3cqi, 1.36rem)/1.4 var(--font-heading);
+    color: var(--rubric);
+    margin: 0;
+    scroll-margin-top: 7.2rem;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+    break-after: avoid;
+}
+.lexicon-leaf .glossary-item dd {
+    margin: .38em 0 0;
+    padding-bottom: 0;
+    border: 0;
+    line-height: 1.67;
+    overflow-wrap: anywhere;
+}
+.lexicon-leaf .glossary-item:has(dt:target) {
+    background: linear-gradient(100deg, transparent var(--seal), var(--wash) var(--seal), transparent);
+    border-color: var(--gilt);
+}
+.lexicon-leaf .glossary-item dt:target {color: var(--ink-blue);}
+.lexicon-leaf .glossary-list > p:last-child {
+    margin-top: 2rem;
+    border-top: 3px double var(--hair);
+    padding-top: .95rem;
+    color: var(--text-secondary);
+    font-size: .91rem;
+    overflow-wrap: anywhere;
+}
+@container lexicon (width < 28rem) {
+    .lexicon-leaf .glossary-item:not([data-initial]) {padding-inline-start: 0;}
+    .lexicon-leaf .glossary-item:not([data-initial])::before {display: none;}
+    .lexicon-leaf .glossary-item[data-initial] {padding-inline-start: 0;}
+    .lexicon-leaf .glossary-item[data-initial] dt {
+        padding-left: calc(var(--seal) + .74rem);
+        min-height: var(--seal);
+        align-content: center;
+    }
+    .lexicon-leaf .glossary-item[data-initial]::before {top: 1.18em;}
+    .lexicon-leaf .glossary-item:has(dt:target) {background: linear-gradient(90deg,var(--wash),transparent);}
+}
+
+
+/* The same chapter seals accompany a first attempt, its review and a return visit.
+   The existing chapter links and active location supply each chapter's identity. */
+.exercise-leaf #gl-work, .exercise-leaf .gl-chapter {
+    --accent-red: var(--rubric);
+    --accent-red-hover: var(--binding);
+}
+.layout:has(.sidebar a[href^="#1-"][aria-current="location"]) .exercise-leaf #gl-work,
+.exercise-leaf .gl-chapter:has(a[href^="#1-"]) {
+    --rubric: #842e21;
+    --binding: #5c201f;
+    --wash: #fbf0df;
+    --device: url("drive.svg");
+}
+.layout:has(.sidebar a[href^="#2-"][aria-current="location"]) .exercise-leaf #gl-work,
+.exercise-leaf .gl-chapter:has(a[href^="#2-"]) {
+    --rubric: #1d4760;
+    --binding: #183e57;
+    --wash: #edf3f4;
+    --device: url("warrior.svg");
+}
+.layout:has(.sidebar a[href^="#3-"][aria-current="location"]) .exercise-leaf #gl-work,
+.exercise-leaf .gl-chapter:has(a[href^="#3-"]) {
+    --rubric: #72274b;
+    --binding: #512641;
+    --wash: #f9eef1;
+    --device: url("women.svg");
+}
+.exercise-leaf #gl-work {container: exercises / inline-size;}
+.exercise-leaf #gl-work .gl-crumbs {
+    gap: .65em 1.6em;
+    margin: .2em 0 1.65em;
+    padding: 0 0 1em;
+    border-bottom: 3px double var(--hair);
+}
+.exercise-leaf #gl-work .gl-overline {
+    font: 700 .88rem/1.45 var(--font-display);
+    color: var(--rubric);
+    letter-spacing: .06em;
+    text-transform: none;
+}
+.exercise-leaf #gl-stage > h2 {
+    --size: clamp(3.2rem, 9.4cqi, 5rem);
+    display: flex;
+    align-items: center;
+    color: var(--binding);
+    font-size: clamp(1.45rem, 4.45cqi, 2.25rem);
+    scroll-margin-top: 8.5rem;
+    text-wrap: balance;
+    background: var(--device) left center / var(--size) auto no-repeat;
+    min-height: var(--size);
+    padding-left: calc(var(--size) + .55em);
+    margin: 0 0 .6em;
+}
+.exercise-leaf #gl-work .gl-lede {max-width: 67ch; text-wrap: pretty;}
+.exercise-leaf #gl-work :is(.gl-chapter, .gl-result) {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 1.3em;
+    padding: 1.35em clamp(.7em, 3cqi, 1.5em);
+    margin-bottom: 1.4em;
+    background: linear-gradient(112deg, var(--wash), transparent 82%);
+    border-block: 1px solid var(--hair);
+    border-left: 3px double var(--gilt);
+    break-inside: avoid;
+}
+.exercise-leaf #gl-work .gl-chapter > div {
+    background: var(--device) left top / 3.75rem auto no-repeat;
+}
+.exercise-leaf #gl-work .gl-chapter :is(.gl-overline,h3) {padding-left: 4.6rem;}
+.exercise-leaf #gl-work .gl-chapter .gl-overline {padding-top: .1em; margin-bottom: .14rem;}
+.exercise-leaf #gl-work .gl-chapter h3 {margin-bottom: 0; font-size: 1.42rem;}
+.exercise-leaf #gl-work .gl-chapter .gl-row {margin-top: 1.15em;}
+.exercise-leaf #gl-work .gl-chapter .gl-action {padding-inline: .76em;}
+.exercise-leaf #gl-work :is(.gl-chapter,.gl-result,.gl-notes,.gl-send) h3 {
+    color: var(--binding);
+    text-wrap: balance;
+    font-weight: 700;
+}
+.exercise-leaf #gl-work .gl-chart {
+    padding-block: .66em;
+    border-block: 3px double var(--hair);
+    color: var(--text-primary);
+}
+.exercise-leaf #gl-work .gl-track {
+    border-radius: 0;
+    height: .88rem;
+    background-color: #e6dfd0;
+}
+.exercise-leaf #gl-work .gl-track i {background-color: #92642d;}
+.exercise-leaf #gl-work .gl-bar.after i {background-color: var(--green);}
+.exercise-leaf #gl-work :is(.gl-question,.gl-send) {
+    border: 1px solid var(--hair);
+    border-top: 4px double var(--rubric);
+    background: linear-gradient(165deg, var(--wash), var(--paper) 8.25rem);
+    padding: clamp(.8em, 3.6cqi, 1.75em);
+}
+.exercise-leaf #gl-work .gl-meter {
+    color: var(--binding);
+    font: 700 1rem/1.5 var(--font-display);
+    padding-bottom: .75rem;
+    margin-bottom: 1em;
+    border-bottom: 1px solid var(--hair);
+}
+.exercise-leaf #gl-work progress {flex: 0 1 32%; min-width: 2em;}
+.exercise-leaf #gl-work legend {font-size: clamp(1rem, 2.4cqi, 1.12rem);}
+.exercise-leaf #gl-work .gl-choice {
+    border-color: #cec2ac;
+    background-color: #fffefa;
+    border-radius: 2px;
+    padding: .75rem clamp(.64rem, 2.4cqi, 1.15rem);
+}
+.exercise-leaf #gl-work .gl-choice:is(:has(:checked),:hover) {
+    border-color: var(--rubric);
+    background: var(--wash);
+    box-shadow: inset .22em 0 var(--rubric);
+}
+.exercise-leaf #gl-work :is(.gl-action,button:not(.gl-link)) {border-radius: 2px;}
+.exercise-leaf #gl-work :is(.gl-primary,.gl-action.gl-primary) {
+    outline: 1px solid #f6d997ab;
+    outline-offset: -4px;
+}
+.exercise-leaf #gl-work :is(.gl-primary,.gl-action.gl-primary):focus-visible {
+    outline: 3px solid #286783;
+    outline-offset: 4px;
+}
+.exercise-leaf #gl-work .gl-notes {
+    background: var(--flourish) top center / min(17rem, 72%) auto no-repeat;
+    padding-top: 2.4em;
+}
+.exercise-leaf #gl-work .gl-field > label {color: var(--binding);}
+.exercise-leaf #gl-work :is([type=text], select, textarea) {
+    padding: .78rem;
+    border: 1px solid #97856a;
+    border-radius: 2px;
+}
+.exercise-leaf #gl-work blockquote {
+    color: var(--binding);
+    font: italic 1.01em/1.75 var(--font-heading);
+    padding: .9em 1em;
+    border-color: var(--gilt);
+    background-color: var(--wash);
+}
+.exercise-leaf #gl-work details {
+    border-block: 1px solid var(--hair);
+    padding: 1em 0;
+}
+.exercise-leaf #gl-work .gl-review section {
+    padding: .8rem 0;
+    border-color: var(--hair);
+}
+.exercise-leaf #gl-work .gl-review h4 {margin-top: .5em;}
+.exercise-leaf #gl-work .gl-result p:last-child {margin-bottom: 0;}
+.exercise-leaf #gl-work .gl-send:has(iframe) {padding-inline: .35rem;}
+@container exercises (width < 42rem) {
+    .exercise-leaf #gl-work :is(.gl-chapter,.gl-result) {
+        grid-template-columns: minmax(0,1fr);
+        gap: 1em;
+    }
+    .exercise-leaf #gl-work .gl-chart {max-width: none; border-bottom: 0; padding-bottom: 0;}
+    .exercise-leaf #gl-work .gl-chapter .gl-action {flex: 1 1 8em;}
+    .exercise-leaf #gl-work .gl-chapter h3 {font-size: 1.25rem;}
+}
+@container exercises (width < 21rem) {
+    .exercise-leaf #gl-work .gl-send {padding-inline: .36rem;}
+    .exercise-leaf #gl-work .gl-chapter .gl-action {flex-basis: 100%;}
+    .exercise-leaf #gl-work .gl-bar {grid-template-columns: 3em minmax(1.5rem, 1fr) 4.2rem;}
+    .exercise-leaf #gl-work .gl-chapter > div {background-size: 3rem auto;}
+    .exercise-leaf #gl-work .gl-chapter :is(.gl-overline,h3) {padding-left: 3.6rem;}
+}
+@media print, (forced-colors: active) {
+    .lexicon-leaf .glossary-item[data-initial]::before {color: CanvasText; background: none; text-shadow: none;}
+    .exercise-leaf #gl-stage > h2, .exercise-leaf #gl-work .gl-chapter :is(.gl-overline,h3) {
+        padding-left: 0;
+        background: none;
+    }
+    .exercise-leaf #gl-work .gl-chapter > div {background: none;}
+    .exercise-leaf #gl-work :is(.gl-primary,.gl-action.gl-primary) {outline-offset: 2px;}
+}
+@media print {
+    .lexicon-leaf :is(.search-container,.lexicon-alphabet) {display: none;}
+}

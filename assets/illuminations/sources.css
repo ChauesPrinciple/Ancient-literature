@@ -1,0 +1,75 @@
+/* The bibliography retains its hanging indents, line spacing and print rules. */
+@media screen {
+    .works #mla .kicker {color: var(--rubric); letter-spacing: .12em; font: 700 1rem/1.4 var(--font-display);}
+    .works #mla .bib-tools {
+        padding: 1.15em clamp(.75em,2vw,1.35em) 1.3em;
+        background: linear-gradient(115deg,var(--wash),#faf5eb);
+        border-block: 1px solid var(--hair);
+        gap: .8rem;
+    }
+    .works #mla .bib-tools label {color: var(--binding); font-size: 1rem;}
+    .works #mla .bib-tools :is(input,select,button) {border-color: #948362; border-radius: 2px; line-height: 1.3; max-width: 100%;}
+    .works #mla .bib-tools button {background: #fffcf5; color: var(--binding); padding-inline: 1.1rem;}
+    .works #mla .bib-tools #print-bib {
+        color: #fff4cd;
+        background: var(--binding);
+        box-shadow: inset 0 0 0 2px var(--binding),inset 0 0 0 3px #cfb06a;
+        border-color: var(--binding);
+    }
+    .works #mla .bib-tools button:hover {text-decoration: underline; text-underline-offset: .22em;}
+    .works #mla .bib-count {font-size: 1rem; color: #54412d; margin-bottom: .9rem;}
+    .works #mla .bib-index {
+        gap: .24em;
+        padding-bottom: 1em;
+        margin-bottom: .45em;
+        border-bottom: 3px double var(--hair);
+    }
+    .works #mla .bib-index:empty {display: none;}
+    .works #mla .bib-index a {
+        color: var(--binding);
+        text-decoration: none;
+        display: grid;
+        place-items: center;
+        min-width: 2.15em;
+        min-height: 2.35em;
+        border: 1px solid var(--hair);
+        background: #fffcf5;
+        font: 700 1rem/1 var(--font-display);
+    }
+    .works #mla .bib-index a:is(:hover,:focus-visible) {background: var(--binding); color: #ffe6ab;}
+    .works #mla .bib-entries li {margin: 0; position: relative;}
+    .works #mla .bib-entries li[data-group] {border-top: 1px solid var(--hair); padding-top: .95em; margin-top: .95em;}
+    .works #mla .bib-entries li[data-group]::before {
+        content: attr(data-initial);
+        position: absolute;
+        left: -4.4rem;
+        top: 1.05em;
+        font: 700 1.35em/1 var(--font-display);
+        width: 2.18em;
+        height: 2.18em;
+        display: grid;
+        place-items: center;
+        text-indent: 0;
+        background: var(--vine) left top / 59% auto no-repeat, var(--binding);
+        color: #ffe5ad;
+        border: 3px double var(--fillet);
+        outline: 1px solid var(--binding);
+        box-sizing: border-box;
+    }
+    .works #mla .bib-entries {margin-left: 4.4rem;}
+    .works #mla .bib-entries li[data-group]:first-child {border-top: 0; margin-top: 0;}
+    .works #mla .bib-entries a {color: var(--rubric);}
+    .works #mla .bib-entries li:target {background: #fcf3dc; outline: 3px solid #fcf3dc;}
+    .works #mla .back a {color: var(--rubric); font-size: 1rem;}
+}
+@media screen and (max-width: 950px) {
+    .works #mla .bib-entries {margin-left: 0;}
+    .works #mla .bib-entries li[data-group] {padding-top: 3.85em;}
+    .works #mla .bib-entries li[data-group]::before {top: .65em; left: 0; font-size: 1.15em;}
+    .works #mla .bib-tools label:first-child {flex: 1 1 100%;}
+}
+@media screen and (max-width: 560px) {
+    .works #mla .bib-tools label {flex: 1 1 100%;}
+    .works #mla .bib-tools button {flex: 1;}
+    .works #mla .bib-index a {min-width: 2.4em; min-height: 2.55em;}
+}
