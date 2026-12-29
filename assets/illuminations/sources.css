@@ -50,7 +50,7 @@
         display: grid;
         place-items: center;
         text-indent: 0;
-        background: var(--vine) left top / 59% auto no-repeat, var(--binding);
+        background: var(--binding);
         color: #ffe5ad;
         border: 3px double var(--fillet);
         outline: 1px solid var(--binding);

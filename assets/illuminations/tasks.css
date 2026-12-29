@@ -3,7 +3,6 @@
     container: assignment / inline-size;
     --task-line: 1px solid var(--hair);
     --task-edge: 3px double var(--gilt);
-    --task-pen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 66 68' fill='none' stroke='%23946b30' stroke-width='1.65' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M14 49Q19 12 60 3L54 18l-9 4 6 1q-5 10-17 12l5 2-16 7Z' fill='%2330645c'/%3E%3Cpath d='M15 49Q32 22 58 5M22 39l5-14m4 5 5-13m-9 17 12-6' stroke='%23f9dc95'/%3E%3Cpath d='M7 62Q25 29 56 7M8 62q11-8 18-3t18 3'/%3E%3Cpath d='M40 44H54V48L60 53V61H34V53L40 48Z' fill='%2370323a'/%3E%3Cpath stroke='%23ecc677' d='M40 48h14m-15 6h16m-13 4h10'/%3E%3C/svg%3E");
     overflow-wrap: anywhere;
 }
 .task-leaf .prose > p {margin-block: 0 .95em;}
@@ -34,16 +33,6 @@
 .task-leaf .prose a {color: var(--rubric); text-decoration: underline; text-underline-offset: .18em;}
 .task-leaf .prose a:hover {text-decoration-thickness: .15em;}
 .task-leaf .task-lead {display: flow-root;}
-.task-leaf .task-emblem {
-    display: block;
-    float: right;
-    width: clamp(4.25rem, 13cqi, 6.5rem);
-    height: auto;
-    margin: 0 0 .2em .92em;
-    shape-outside: circle(49%);
-    shape-margin: .7em;
-    break-inside: avoid;
-}
 .task-leaf .prose .task-question {
     clear: both;
     margin: 1.95em auto 1.15em;
@@ -76,20 +65,11 @@
     break-inside: avoid;
 }
 .task-leaf .prompt-requirement > strong:first-child {
-    display: flex;
-    gap: .75em;
-    align-items: center;
+    display: block;
     margin-block-end: .62em;
     color: var(--rubric);
     font: 700 1.07em/1.42 var(--font-display);
     letter-spacing: .015em;
-}
-.task-leaf .prompt-requirement > strong:first-child::before {
-    content: "";
-    display: block;
-    flex: 0 0 2.35em;
-    height: 2.45em;
-    background: var(--task-pen) center / contain no-repeat;
 }
 .task-leaf .prose .video-wrapper {
     border-radius: 0;
@@ -131,9 +111,6 @@
     font: 700 1.025em/1.45 var(--font-heading);
     text-wrap: balance;
 }
-.task-journey .task-window {display: block; color: #22455a; width: 5em; height: auto; margin: 0 auto .75em;}
-.task-journey > div:nth-child(2) .task-window {color: #642029;}
-.task-journey > div:last-child .task-window {color: #22574f;}
 .task-leaf .task-journey ul {margin: 0; padding-left: 1.03em;}
 .task-leaf .task-journey li {margin: 0 0 .36em; line-height: 1.52;}
 .task-leaf .task-journey li::marker, .task-leaf .task-tenets li::marker {color: var(--gilt);}
@@ -142,8 +119,6 @@
     .task-journey > div {padding: 1em .6em;}
     .task-journey > div + div {border: none; border-top: var(--task-line);}
     .task-journey h4 {text-align: start; margin: .25em 0 .5em;}
-    .task-journey .task-window {float: left; width: 23%; margin: 0 5% 0 0;}
-    .task-leaf .task-journey ul {margin-left: 29%;}
 }
 
 /* Hero systems · keep the existing numbered questions in sequence. */
@@ -301,6 +276,5 @@
     .task-leaf .task-contents > li {padding-left: .3em;}
 }
 @media print {
-    .task-leaf .task-emblem, .task-leaf .task-window {print-color-adjust: exact;}
     .task-leaf .stage-num, .task-leaf .prose .drop-cap {color: black;}
 }

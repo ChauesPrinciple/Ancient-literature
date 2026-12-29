@@ -2057,35 +2057,40 @@ textarea:focus-visible {
 
 .content-area .source-credit {font-size:.96rem;padding:.45rem .95rem;margin:1rem 0 1.5rem;}
 
-/* Hesiod · five ages on a single thread, from sun to anvil. */
+/* Hesiod · one marker for each of the five ages. */
 .lesson .hesiod-ages {
-    --seal-size: clamp(2.95rem, 10%, 4.6rem);
     margin-block: 1.7em 2em;
     container: ages / inline-size;
 }
 .hesiod-age {
-    display: grid;
-    grid-template-columns: var(--seal-size) minmax(0, 1fr);
-    column-gap: clamp(.7rem, 3%, 1.5rem);
-    align-items: start;
     position: relative;
+    padding-left: 1.7em;
     break-inside: avoid;
 }
 .hesiod-age:not(:last-child)::before {
     content: "";
     position: absolute;
-    top: 1.6rem;
-    bottom: -1.6rem;
-    left: calc(var(--seal-size) / 2);
-    width: 1px;
-    background: linear-gradient(#97672f, #ddc399 42%, #97672f);
+    left: .37em;
+    top: 1em;
+    bottom: -1em;
+    border-left: 1px solid #ccb48b;
 }
-.hesiod-age .age-seal {
-    display: block;
-    width: 100%;
-    height: auto;
-    position: relative;
+.hesiod-age::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .76em;
+    width: .8em;
+    height: .8em;
+    border: 1px solid #725634;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 2px var(--bg-parchment);
+    background: #be8e24;
 }
+.hesiod-age:nth-child(2)::after {background: #b0b5b7;}
+.hesiod-age:nth-child(3)::after {background: #a06841;}
+.hesiod-age:nth-child(4)::after {background: var(--rubric);}
+.hesiod-age:nth-child(5)::after {background: #464e56;}
 .lesson .hesiod-age p {
     margin: 0;
     padding-block: .2em 0;
@@ -2099,7 +2104,6 @@ textarea:focus-visible {
     letter-spacing: .015em;
 }
 @container ages (width < 27rem) {
-    .hesiod-age {--seal-size: 2.5rem; column-gap: .66rem;}
     .lesson .hesiod-age p {padding-block-start: 0;}
     .lesson .hesiod-age:not(:last-child) p {padding-block-end: 1.15em;}
 }
@@ -2141,11 +2145,10 @@ textarea:focus-visible {
 }
 @media print {
     .lesson .comedy-geometry {break-inside: avoid;}
-    .hesiod-age .age-seal, .comedy-geometry .comedy-plate {print-color-adjust: exact;}
+    .comedy-geometry .comedy-plate {print-color-adjust: exact;}
 }
 
-/* Five small illuminations. Keep the line-number gutter free and each
-   example in sequence, including on a narrow screen. */
+/* Keep each example in sequence, including on a narrow screen. */
 .lesson :is(.uruk-diptych, .heorot-triptych) {
     container: epic / inline-size;
     clear: both;
@@ -2174,15 +2177,6 @@ textarea:focus-visible {
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 12'%3E%3Cpath fill='%23986631' d='M0 6L11 4L16 6L11 8ZM42 6L31 4L26 6L31 8ZM21 0L25 6L21 12L17 6Z'/%3E%3C/svg%3E") center / auto .64rem no-repeat,
         linear-gradient(90deg,transparent,#c3a56a calc(50% - 1.3rem),transparent calc(50% - 1.3rem) calc(50% + 1.3rem),#c3a56a calc(50% + 1.3rem),transparent) center / 100% 1px no-repeat;
 }
-.lesson .epic-leaf .epic-illumination {
-    float: right;
-    width: clamp(4.75rem, 20%, 8.3rem);
-    height: auto;
-    margin: .1em 0 .32em clamp(.85em, 3%, 1.4em);
-    shape-outside: inset(0 round 50% 50% 0 0);
-    shape-margin: .9em;
-    break-after: avoid;
-}
 .lesson .epic-leaf h3 {
     font-size: clamp(1.28rem, 3.7cqi, 1.48rem);
     margin: 0 0 .48em;
@@ -2199,19 +2193,10 @@ textarea:focus-visible {
 }
 .lesson .epic-leaf p + p {margin-top: .74em; text-indent: 1.5em;}
 @container epic (width < 28rem) {
-    .lesson .epic-leaf .epic-illumination {
-        width: clamp(4.25rem, 24%, 6.3rem);
-        margin-inline-start: .65em;
-        shape-margin: .65em;
-    }
     .lesson .epic-leaf h3 {font-size: 1.19rem;}
-}
-@container epic (width < 14rem) {
-    .lesson .epic-leaf .epic-illumination {display: block; float: none; margin: 0 auto .62rem;}
 }
 @media print {
     .lesson .epic-leaf {break-inside: avoid;}
-    .lesson .epic-leaf .epic-illumination {print-color-adjust: exact;}
 }
 
 /* Iliad · rival claims, struck as two facing medallions. */
@@ -2231,13 +2216,6 @@ textarea:focus-visible {
 .argive-rivals > div:last-child {
     --ink: #174a52;
     background: linear-gradient(-135deg, #216e7d10, transparent);
-}
-.argive-seal {
-    display: block;
-    height: auto;
-    width: clamp(4.6rem,16cqi,6.5rem);
-    margin: 0 auto .6em;
-    color: var(--ink);
 }
 .lesson .argive-rivals p {
     font: italic 1em/1.6 var(--font-heading);
@@ -2290,19 +2268,6 @@ textarea:focus-visible {
     padding-block: .95em;
 }
 .assignment-sheet :is(.anthology-steps, .essay-requirements) li + li {border-top: 1px solid #dfd4bd;}
-.assignment-sheet .anthology-steps li {
-    display: grid;
-    grid-template-columns: 3.5rem 1fr;
-    column-gap: .75rem;
-    align-items: start;
-}
-.anthology-steps svg {
-    width: 100%;
-    height: auto;
-    color: #842a21;
-    margin-block-start: -.2rem;
-}
-.anthology-steps li:nth-child(even) svg {color: #23525d;}
 .assignment-sheet :is(.anthology-steps, .essay-requirements) p {
     margin: 0;
     display: grid;
@@ -2325,7 +2290,6 @@ textarea:focus-visible {
 }
 @container projects (width < 34rem) {
     .assignment-sheet :is(.anthology-steps, .essay-requirements) p {grid-template-columns: minmax(0, 1fr);}
-    .assignment-sheet .anthology-steps li {grid-template-columns: 2.65rem minmax(0, 1fr); gap: .4rem;}
     .essay-requirements p > strong:first-child {padding-inline-start: .6em;}
 }
 

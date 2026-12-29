@@ -103,15 +103,13 @@
     outline: 1px solid var(--binding);
     outline-offset: -1px;
     box-shadow: 0 1px 4px #63331719;
-    background: var(--vine) left top / 64% auto no-repeat,
-                radial-gradient(circle at 72% 26%, var(--rubric), var(--binding));
+    background: var(--binding);
     text-shadow: 0 1px 2px #210c0e;
     box-sizing: border-box;
 }
 .lexicon-leaf .glossary-item:nth-child(even of [data-initial])::before {
     --binding: #0f2d42;
     --rubric: #254f64;
-    --vine: url("warrior-spray.svg");
 }
 .lexicon-leaf .glossary-item dt {
     font: 700 clamp(1.12rem, 3cqi, 1.36rem)/1.4 var(--font-heading);
@@ -156,8 +154,7 @@
 }
 
 
-/* The same chapter seals accompany a first attempt, its review and a return visit.
-   The existing chapter links and active location supply each chapter's identity. */
+/* Carry the chapter colour from the first attempt through the review. */
 .exercise-leaf #gl-work, .exercise-leaf .gl-chapter {
     --accent-red: var(--rubric);
     --accent-red-hover: var(--binding);
@@ -167,21 +164,18 @@
     --rubric: #842e21;
     --binding: #5c201f;
     --wash: #fbf0df;
-    --device: url("drive.svg");
 }
 .layout:has(.sidebar a[href^="#2-"][aria-current="location"]) .exercise-leaf #gl-work,
 .exercise-leaf .gl-chapter:has(a[href^="#2-"]) {
     --rubric: #1d4760;
     --binding: #183e57;
     --wash: #edf3f4;
-    --device: url("warrior.svg");
 }
 .layout:has(.sidebar a[href^="#3-"][aria-current="location"]) .exercise-leaf #gl-work,
 .exercise-leaf .gl-chapter:has(a[href^="#3-"]) {
     --rubric: #72274b;
     --binding: #512641;
     --wash: #f9eef1;
-    --device: url("women.svg");
 }
 .exercise-leaf #gl-work {container: exercises / inline-size;}
 .exercise-leaf #gl-work .gl-crumbs {
@@ -197,16 +191,12 @@
     text-transform: none;
 }
 .exercise-leaf #gl-stage > h2 {
-    --size: clamp(3.2rem, 9.4cqi, 5rem);
     display: flex;
     align-items: center;
     color: var(--binding);
     font-size: clamp(1.45rem, 4.45cqi, 2.25rem);
     scroll-margin-top: 8.5rem;
     text-wrap: balance;
-    background: var(--device) left center / var(--size) auto no-repeat;
-    min-height: var(--size);
-    padding-left: calc(var(--size) + .55em);
     margin: 0 0 .6em;
 }
 .exercise-leaf #gl-work .gl-lede {max-width: 67ch; text-wrap: pretty;}
@@ -220,10 +210,6 @@
     border-left: 3px double var(--gilt);
     break-inside: avoid;
 }
-.exercise-leaf #gl-work .gl-chapter > div {
-    background: var(--device) left top / 3.75rem auto no-repeat;
-}
-.exercise-leaf #gl-work .gl-chapter :is(.gl-overline,h3) {padding-left: 4.6rem;}
 .exercise-leaf #gl-work .gl-chapter .gl-overline {padding-top: .1em; margin-bottom: .14rem;}
 .exercise-leaf #gl-work .gl-chapter h3 {margin-bottom: 0; font-size: 1.42rem;}
 .exercise-leaf #gl-work .gl-chapter .gl-row {margin-top: 1.15em;}
@@ -321,16 +307,9 @@
     .exercise-leaf #gl-work .gl-send {padding-inline: .36rem;}
     .exercise-leaf #gl-work .gl-chapter .gl-action {flex-basis: 100%;}
     .exercise-leaf #gl-work .gl-bar {grid-template-columns: 3em minmax(1.5rem, 1fr) 4.2rem;}
-    .exercise-leaf #gl-work .gl-chapter > div {background-size: 3rem auto;}
-    .exercise-leaf #gl-work .gl-chapter :is(.gl-overline,h3) {padding-left: 3.6rem;}
 }
 @media print, (forced-colors: active) {
     .lexicon-leaf .glossary-item[data-initial]::before {color: CanvasText; background: none; text-shadow: none;}
-    .exercise-leaf #gl-stage > h2, .exercise-leaf #gl-work .gl-chapter :is(.gl-overline,h3) {
-        padding-left: 0;
-        background: none;
-    }
-    .exercise-leaf #gl-work .gl-chapter > div {background: none;}
     .exercise-leaf #gl-work :is(.gl-primary,.gl-action.gl-primary) {outline-offset: 2px;}
 }
 @media print {

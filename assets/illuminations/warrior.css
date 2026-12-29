@@ -1,20 +1,10 @@
-/* The Warrior · gilt medallions, ledgers, and scenes */
+/* The Warrior · ledgers and scenes */
 .lesson .warrior-miniature {
     display: flow-root;
     clear: both;
     margin-block: 1.5em 1em;
     text-indent: 0;
     text-align: start;
-}
-.lesson .warrior-seal {
-    width: clamp(4.9rem, 16%, 7rem);
-    height: auto;
-    float: right;
-    margin: .12em 0 .45em 1.15em;
-    shape-outside: circle(50%);
-    shape-margin: .6em;
-    break-after: avoid;
-    print-color-adjust: exact;
 }
 .lesson :is(.warrior-turn,.warrior-inquiry,.warrior-conclusion,.warrior-highlight,.warrior-dates) {
     display: block;
@@ -272,7 +262,6 @@
     .warrior-herb {width:3.2rem;left:.3rem;}
 }
 @media (max-width:460px) {
-    .lesson .warrior-seal {width:4.35rem;margin-inline-start:.75rem;}
     .lesson .warrior-path h3 {font-size:1.05em;}
 }
 @media print {
@@ -325,4 +314,4 @@
         background:linear-gradient(#2149610d,transparent 48%,#913e2010);
     }
     .warrior-bonds::before {grid-area:2/1;justify-self:center;width:3.5em;height:2.4em;}
-}\n
+}

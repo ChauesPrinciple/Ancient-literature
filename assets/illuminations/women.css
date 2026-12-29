@@ -1,16 +1,8 @@
-/* Chapter III · narrative miniatures, paired texts and illuminated questions */
+/* Chapter III · paired texts and questions */
 .lesson :is(.women-image,.women-voyage,.women-nights,.women-afterword,.women-transmission) {
     display: flow-root;
     max-width: 75ch;
     margin-block: 1.4em;
-    container: miniature / inline-size;
-}
-.lesson .women-miniature {
-    float: right;
-    width: clamp(5rem, 21%, 8.5rem);
-    margin: .1em 0 .2em .95em;
-    height: auto;
-    break-after: avoid;
 }
 .lesson :is(.women-image,.women-voyage,.women-nights,.women-afterword,.women-transmission,.women-theatre,.women-romances,.women-translators,.women-verbs) p {
     margin: 0;
@@ -26,9 +18,6 @@
 }
 .lesson .women-date {font-variant-numeric: oldstyle-nums;}
 .lesson .women-speech {color: var(--ink-blue);font: italic 1em/1.6 var(--font-heading);}
-@container miniature (width < 21rem) {
-    .lesson .women-miniature {width: 4.5rem; margin: 0 0 .2rem .6rem;}
-}
 
 /* The Argo’s journey and Galland’s manuscripts. */
 .lesson :is(.women-voyage,.women-transmission) {
@@ -109,7 +98,6 @@
 }
 
 /* Nights. The reader can follow each successive tale one level inward. */
-.lesson .women-nights .women-miniature {float: left; margin: 0 1.2em .2em 0;}
 .lesson .women-fold {
     display: block;
     clear: both;
@@ -153,9 +141,8 @@
 .lesson .women-progress p:last-child::before {background: #f7cf79;}
 .lesson .women-afterword {border-block: 1px solid #bda06f; padding: .8em 0;}
 .lesson .women-afterword p {font: italic 1em/1.7 var(--font-heading); color: var(--ink-blue);}
-.lesson .women-afterword .women-miniature {max-width: 5.8rem;}
 
-/* Four devices for feudalism, comitatus, chivalric code and courtly love. */
+/* The four terms in the account of courtly love. */
 .lesson .women-heraldry {margin-block: 1.65em;}
 .lesson .women-heraldry p {
     margin: 0;
@@ -164,13 +151,6 @@
     border-block-start: 1px solid #d9c8ac;
 }
 .lesson .women-heraldry p:last-of-type {border-bottom: 1px solid #d9c8ac;}
-.lesson .women-heraldry svg {
-    width: clamp(2.5rem,9%,4.25rem);
-    margin: .12rem 1rem .28rem 0;
-    float: left;
-    color: var(--rubric);
-}
-.lesson .women-heraldry p:nth-child(even) svg {color: var(--ink-blue);}
 .lesson .women-heraldry strong {color: var(--rubric);}
 .lesson :is(.women-question,.women-turn) {
     display: block;
@@ -212,12 +192,8 @@
     margin: 1.55em 0;
 }
 .lesson .prose blockquote.women-rose {
-    display: flex;
-    align-items: center;
-    gap: 1.12em;
     color: var(--rubric);
 }
-.lesson .women-rose .women-miniature {width: clamp(3.5rem,12%,6rem); margin: 0; flex-shrink: 0;}
 .lesson .women-letter p {margin: 0;}
 .lesson .women-signature {
     display: block;
@@ -243,7 +219,7 @@
 .lesson .women-verb-list:last-child {color: var(--ink-blue);}
 .lesson .women-verb-list:first-child {border-bottom: 1px solid #d9c8ac; margin-bottom: 1em;}
 @media print {
-    .lesson :is(.women-miniature,.women-heraldry svg), .lesson .women-three li::before {print-color-adjust: exact;}
+    .lesson .women-three li::before {print-color-adjust: exact;}
 }
 
 /* Keep Said's attribution in the same frame as the critique. */
@@ -286,27 +262,13 @@
     text-wrap: balance;
     break-inside: avoid;
 }
-.lesson .women-architects > span {
-    padding-inline: .3em;
-    background: linear-gradient(transparent calc(4.65rem - 1px), var(--gilt) calc(4.65rem - 1px) 4.65rem, transparent 4.65rem);
-}
+.lesson .women-architects > span {padding-inline: .5em;}
 .lesson .women-architects > span:nth-child(2) {color: var(--ink-blue);}
-.lesson .women-tower {
-    display: block;
-    height: 5rem;
-    width: auto;
-    margin: 0 auto .25em;
-}
 @container city (width < 35rem) {
     .lesson .women-architects {grid-template-columns: minmax(0,1fr); border-top: 3px double var(--gilt); padding-block: .45em;}
     .lesson .women-architects > span {
-        display: flex;
-        align-items: center;
-        gap: .8em;
-        background: none;
         text-align: start;
         padding: .32em;
     }
     .lesson .women-architects > span + span {border-block-start: 1px solid var(--hair);}
-    .lesson .women-tower {height: 2.7rem; margin: 0; flex-shrink: 0;}
-}\n
+}

@@ -1,4 +1,4 @@
-/* The chapter opening and the smaller corresponding seals in each lesson */
+/* Keep the frontispiece on each chapter opening and use a ruled title on lessons. */
 .lesson[data-book] {
     --gilt: #a37b3f;
     --ink-blue: #204962;
@@ -11,27 +11,21 @@
     --binding: #5c201f;
     --lowlight: #351516;
     --wash: #fbf0df;
-    --device: url("drive.svg");
     --vine: url("drive-spray.svg");
-    --plate: url("../media/module-2-analysis-popol-vuh.png") 1% 20%;
 }
 .lesson[data-book="warrior"] {
     --rubric: #1d4760;
     --binding: #183e57;
     --lowlight: #0c2235;
     --wash: #edf3f4;
-    --device: url("warrior.svg");
     --vine: url("warrior-spray.svg");
-    --plate: url("../media/Iliad%20Background%20and%20Summary_image_20230724202437.png") 75% 30%;
 }
 .lesson[data-book="women"] {
     --rubric: #72274b;
     --binding: #512641;
     --lowlight: #301831;
     --wash: #f9eef1;
-    --device: url("women.svg");
     --vine: url("women-spray.svg");
-    --plate: url("../../OER%20Images/Christine%20in%20her%20studies.jpg") 50% 31%;
 }
 .lesson[data-book] > .page-header {
     container: front / inline-size;
@@ -55,8 +49,7 @@
 }
 .lesson.chapter-leaflet > .page-header h2 {
     font-size: clamp(1.45rem, 4.45cqi, 2.15rem);
-    padding-inline-start: calc(clamp(3.35rem, 11.5cqi, 5.6rem) + .46em);
-    background: var(--device) left center / clamp(3.35rem, 11.5cqi, 5.6rem) auto no-repeat;
+    color: var(--binding);
 }
 .chapter-leaflet > .page-header h2 span:last-child {
     display: block;
@@ -65,94 +58,78 @@
     color: var(--rubric);
 }
 
-/* Manuscript frontispieces. The three pictures also appear in the course guide. */
+/* One original manuscript illustration per chapter. The linked image
+   retains the margins and proportions of the digitised source. */
 .chapter-front > .page-header {
-    position: relative;
     display: grid;
-    grid-template-columns: 59% 41%;
-    isolation: isolate;
-    border: 4px double #f3dca0;
+    grid-template-columns: minmax(0, 1fr) 39%;
+    align-items: center;
+    padding: clamp(.65rem, 2.6%, 1.4rem);
+    border: 4px double var(--fillet);
     outline: 1px solid var(--lowlight);
-    background:
-        radial-gradient(ellipse at 32% 30%, #fbcb7c0d, transparent 57%),
-        repeating-linear-gradient(115deg, #fff1b805 0 1px, transparent 1px 5px),
-        linear-gradient(146deg, var(--binding) 28%, var(--lowlight));
-    box-shadow: 0 .32em .6em #36160718;
+    background: linear-gradient(125deg, var(--binding), var(--lowlight));
     break-inside: avoid;
 }
-.chapter-front > .page-header::before, .chapter-front > .page-header::after {
-    content: "";
-    pointer-events: none;
-    position: absolute;
-    inset: .28em;
-    background: var(--vine) top left / 23% auto no-repeat;
-    z-index: -1;
-}
-.chapter-front > .page-header::after {transform: rotate(180deg);}
 .lesson.chapter-front > .page-header h2 {
-    min-height: 35cqi;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    color: #fff8e9;
-    margin: 0 0 0 6cqi;
-    font-size: clamp(1.6rem, 6.2cqi, 3.1rem);
-    text-shadow: 0 2px .15em #0004;
-}
-.chapter-front > .page-header h2::before {
-    content: "";
     display: block;
-    height: 10cqi;
-    width: 10cqi;
-    background: var(--device) center / contain no-repeat;
-    margin: 1.8cqi 0 1.6cqi;
+    color: #fff8e9;
+    padding: .8em 2cqi;
+    text-align: center;
+    font-size: clamp(1.48rem, 6.2cqi, 3.1rem);
 }
 .chapter-front > .page-header h2 span:first-child {
+    display: block;
     color: #f6d796;
     font: 700 clamp(.8rem,2.08cqi,1.08rem)/1.5 var(--font-display);
     letter-spacing: .056em;
-    margin-bottom: .28em;
+    margin-bottom: .56em;
 }
 .chapter-front > .page-header h2::after {
     content: "";
     display: block;
-    width: 39cqi;
-    height: 3cqi;
+    width: 70%;
+    height: .55em;
+    margin: .45em auto 0;
     background: var(--flourish) center / contain no-repeat;
     filter: brightness(1.55);
-    margin: 2cqi 0 3cqi;
 }
 .chapter-front .chapter-window {
-    position: relative;
-    align-self: center;
-    justify-self: start;
-    margin: 3.2cqi 0 3.2cqi 1.5cqi;
-    width: 29.5cqi;
-    height: 29.5cqi;
-    background: var(--plate) / cover no-repeat;
-    border-radius: 50%;
-    box-shadow: inset 0 0 0 2px #e9bd6c, inset 0 0 0 5px #35140665, inset 0 0 1.4em #230b08a4, 0 0 0 2px #361d0f;
+    display: block;
+    outline: 1px solid var(--fillet);
+    outline-offset: 2px;
 }
-.chapter-window::before, .chapter-window::after {
-    position: absolute;
-    content: "";
-    border-radius: inherit;
-    inset: -.54cqi;
-    border: 1px solid var(--fillet);
+.chapter-front .chapter-window img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0;
+    margin: 0;
 }
-.chapter-window::after {inset: -1.2cqi; border: 2px dotted var(--fillet);}
-.chapter-front[data-book="warrior"] .chapter-window {border-radius: 48% 48% 9% 9% / 40% 40% 8% 8%;}
-.chapter-front[data-book="women"] .chapter-window {border-radius: 40% 40% 40% 40% / 49% 49% 25% 25%; width: 27cqi; margin-left: 2.6cqi;}
-@container front (width < 33rem) {
-    .lesson.chapter-front > .page-header h2 {min-height: 43cqi; font-size: 6.3cqi;}
-    .chapter-front > .page-header h2 span:first-child {font-size: max(.68rem, 2.4cqi); letter-spacing: .02em;}
-    .chapter-front > .page-header h2::before {width: 10.5cqi; height: 10.5cqi; margin-top: 3.5cqi;}
-    .chapter-front .chapter-window {width: 32cqi; height: 32cqi;}
-    .chapter-window::after {border-width: 1px;}
-    .chapter-front > .page-header::before, .chapter-front > .page-header::after {background-size: 18% auto;}
+.chapter-front .chapter-window:is(:hover, :focus-visible) {
+    outline: 2px solid #fff1b0;
+    outline-offset: 4px;
 }
+/* The initial N opens the page. The Queen's presentation is a wider scene. */
+.chapter-front[data-book="drive"] > .page-header {grid-template-columns: 36% minmax(0,1fr);}
+.chapter-front[data-book="drive"] .chapter-window {grid-area: 1 / 1;}
+.chapter-front[data-book="women"] > .page-header {grid-template-columns: minmax(0,1fr) 46%;}
+@container front (width < 31rem) {
+    .lesson.chapter-front > .page-header h2 {
+        grid-column: 1 / -1;
+        font-size: clamp(1.5rem, 7.6cqi, 2rem);
+        padding: .25em 0 .5em;
+    }
+    .lesson.chapter-front[data-book] .chapter-window {
+        grid-area: 2 / 1 / 3 / -1;
+        justify-self: center;
+        width: min(60%, 12rem);
+        margin-bottom: .45em;
+    }
+    .lesson.chapter-front[data-book="women"] .chapter-window {width: min(78%, 15rem);}
+    .chapter-front > .page-header h2 span:first-child {font-size: .78rem; letter-spacing: .025em; margin-bottom: .24em;}
+    .chapter-front > .page-header h2::after {content: none;}
+}
+
 .lesson.chapter-front > .page-header + .classwork-link {
     max-width: 75ch;
     margin: -1em 0 1.85em;
@@ -280,14 +257,6 @@
 .human-hopes > li > ul {margin: .6em 0 .1em; padding-left: 1.25em;}
 .human-hopes li::marker {color: var(--rubric);}
 .chapter-front .woodland {display: flow-root; margin: 1.5em 0; color: #1d4439;}
-.chapter-front .woodland svg, .chapter-front .quixote-echo svg, .chapter-front .theorist svg {
-    width: clamp(4em, 15cqi, 7em);
-    height: auto;
-    float: right;
-    margin: 0 0 .26em 1em;
-    shape-outside: circle(49%);
-    shape-margin: .55em;
-}
 .chapter-front .bonds {
     margin-top: 1.2em;
     border-top: 1px solid var(--hair);
@@ -333,7 +302,6 @@
     color: var(--rubric);
 }
 .chapter-front .conscience p:nth-of-type(2) > strong {color: #832d1b;}
-.honor-lineage svg {display: block; margin: .25em auto .7em; width: 4em; height: auto;}
 .chapter-front .prose .public-honor {text-align: start; font-size: 1em; padding-block: 1.6em;}
 .chapter-front .shay-topics {
     list-style: none;
@@ -377,13 +345,11 @@
 @container discourse (width < 35rem) {
     .chapter-front .prose .conscience, .chapter-front .honor-lineage, .chapter-front .shay-topics {display: block;}
     .chapter-front .conscience > p:first-of-type {border-bottom: 0; margin-bottom: 0;}
-    .honor-lineage svg {float: left; margin: 0 .6em .3em 0; width: 3em;}
     .chapter-front .shay-topics li {margin: 0 0 1em; padding: .8em 0 .4em;}
 }
 
 /* The Women. The two aspects of the sign, Bakhtin's links, and Roland's horn. */
 .chapter-front .prose .first-question {font-size: clamp(1.45rem, 4.5cqi, 2rem); color: var(--rubric);}
-.chapter-front .theorist > strong > svg {font-size: 1.125rem;}
 .chapter-front .prose .theorist {display: flow-root; border-bottom: 0; margin-block: 1.35em; padding-bottom: .5em;}
 .chapter-front .prose .theorist + .theorist {background: linear-gradient(135deg, #e9f1eb, transparent);}
 .chapter-front .prose .theorist + .theorist > strong {color: #23554b;}
@@ -426,9 +392,7 @@
         min-height: 0;
     }
     .lesson.chapter-front .drop-cap {min-width: 0; margin-right: .15em;}
-    .lesson.chapter-front > .page-header h2::before, .lesson.chapter-front .chapter-window,
-    .lesson.chapter-front > .page-header::before, .lesson.chapter-front > .page-header::after {display: none;}
-    .lesson.chapter-leaflet > .page-header h2 {padding-left: 0; background: none;}
+    .lesson.chapter-front > .page-header h2::after {display: none;}
 }
 
 /* On narrow pages the two destination links already stack. Give each a full row. */
@@ -466,4 +430,8 @@
 
 @media (min-width: 769px) and (max-width: 1060px) {
     .lesson[data-book] .page-nav .nav-btn {padding-inline: .75rem; overflow-wrap: anywhere;}
-}\n
+}
+
+@media print {
+    .lesson.chapter-front .chapter-window {max-width: 12rem; margin: 0 auto; outline: 0;}
+}

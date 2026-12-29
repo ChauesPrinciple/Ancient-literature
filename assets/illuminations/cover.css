@@ -334,12 +334,6 @@
     text-align: left;
     scroll-margin-top: 1.25em;
 }
-.illuminated .classwork-group::before {
-    flex: 0 0 2.05em;
-    content: "";
-    height: 2.05em;
-    background: var(--device) center / contain no-repeat;
-}
 .illuminated .biblio-link {margin: .9rem 0 1.4rem; display: flex; flex-wrap: wrap; align-items: stretch; gap: 1rem;}
 .biblio-link br {display: none;}
 .illuminated .biblio-link a {

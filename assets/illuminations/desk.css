@@ -81,16 +81,7 @@
 @media (min-width: 769px) {
     .illuminated .sidebar {padding: 1.75rem 1.5rem 2rem;}
     .illuminated .sidebar .brand h1 {
-        background: var(--device) right .12em top .14em / 2.15em auto no-repeat;
         font-size: 1.68rem;
-    }
-    .illuminated .sidebar nav::after {
-        content: "";
-        display: block;
-        width: 74%;
-        height: 1em;
-        background: var(--flourish) center / contain no-repeat;
-        margin: 1.5rem auto .3rem;
     }
 }
 @media (max-width: 768px) {
@@ -104,8 +95,7 @@
     .illuminated .sidebar.has-toggle .brand h1 {
         margin: 0;
         border: 0;
-        padding: 0 0 0 2.9em;
-        background: var(--device) left center / 2.42em auto no-repeat;
+        padding: 0;
     }
     .illuminated .sidebar.has-toggle .site-switch {line-height: 1.24;}
     .illuminated .sidebar.has-toggle.expanded nav {padding: .8rem .25rem 1.6rem;}
@@ -121,7 +111,7 @@
     .illuminated main.content-area, .illuminated main#mla {padding-inline: 2.5rem;}
 }
 
-/* Chapter rubrics and gilt edges on the shorter assignment headings. */
+/* The chapter colour and the double rule identify each heading. */
 @media screen {
     .illuminated main > .page-header {
         font-size: 1.125rem;
@@ -130,45 +120,20 @@
         container: heading / inline-size;
     }
     .illuminated main > .page-header h2, .illuminated #mla > .page-header h2 {
-        --stamp: clamp(3.7rem,12cqi,6.1rem);
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        position: relative;
-        min-height: calc(var(--stamp) + 2.35em);
-        background: url("diaper.svg") repeat center / 62px auto,linear-gradient(115deg,var(--shade),var(--binding));
-        border: 4px double var(--fillet);
-        outline: 1px solid var(--binding);
-        color: #fff8e9;
-        box-shadow: 0 .21em .45em #482c1017;
-        text-align: start;
+        display: block;
         margin: 0;
-        padding: .92em 14% .96em calc(var(--stamp) + 8cqi);
+        padding: .84em 5%;
+        background: var(--binding);
+        border-block: 4px double var(--fillet);
+        color: #fff9ec;
+        text-align: start;
         font: 700 clamp(1.44rem,4.65cqi,2.28rem)/1.32 var(--font-heading);
         letter-spacing: -.02em;
         overflow-wrap: anywhere;
         text-wrap: balance;
     }
-    .illuminated main > .page-header h2::before {
-        content: "";
-        background: var(--device) center / contain no-repeat;
-        width: var(--stamp);
-        height: var(--stamp);
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        left: 4cqi;
-    }
-    .illuminated main > .page-header h2::after {
-        content: "";
-        position: absolute;
-        inset: .26em;
-        pointer-events: none;
-        background: var(--vine) top left / 14% auto no-repeat;
-        transform: scaleX(-1);
-    }
-    .task-leaf[data-book="common"] .page-header h2 {--device: url("quill.svg");}
     .task-leaf .task-series {
+        display: block;
         font: 700 clamp(.88rem,2.2cqi,1.12rem)/1.55 var(--font-display);
         letter-spacing: .058em;
         color: #f9d691;
@@ -176,12 +141,9 @@
     }
     @container heading (width < 32rem) {
         .illuminated main > .page-header h2, .illuminated #mla > .page-header h2 {
-            --stamp: clamp(2.7rem,14cqi,3.7rem);
-            padding: 1em .8em 1em calc(var(--stamp) + 8cqi);
+            padding: .83em .86em;
             font-size: clamp(1.28rem,5.35cqi,1.55rem);
-            min-height: 6.1em;
         }
-        .illuminated main > .page-header h2::after {background-size: 9% auto;}
         .task-leaf .task-series {font-size: .84rem; letter-spacing: .02em;}
     }
 }

@@ -1,5 +1,4 @@
 /* Foundations opens outside the three chapters, with the book's green binding. */
-.course-opening .lesson > .prose {container: introduction / inline-size;}
 .course-opening .lesson .prose > h2:first-child {
     display: block;
     width: auto;
@@ -23,7 +22,7 @@
     padding: .12em .09em;
     color: #ffe5ac;
     border: 3px double var(--fillet);
-    background: url("diaper.svg") center / 2em, var(--binding);
+    background: var(--binding);
 }
 .course-opening .lesson .prose > h2 + p + p + p {
     margin: 1.45em auto .7em;
@@ -43,42 +42,21 @@
 }
 .course-opening .prose > ul {
     margin: 0 0 1.75em;
-    padding: 0;
-    list-style-type: none;
+    padding: 0 4% 0 calc(4% + 1.25em);
+    list-style-type: "◆";
     border-block: 3px double var(--gilt);
     background: linear-gradient(115deg,#fbf4e4,#f8f4ed 53%,var(--wash));
 }
 .course-opening .prose > ul > li {
-    --mark: clamp(2.55em,9cqi,3.42em);
-    position: relative;
-    min-height: calc(var(--mark) + 1.5em);
-    padding: 1em 0 1em calc(var(--mark) + clamp(.6em,3cqi,1.3em));
-    align-content: center;
-    margin: 0 3.4%;
+    padding: .92em 0 .92em .64em;
+    margin: 0;
     line-height: 1.57;
     break-inside: avoid;
 }
 .course-opening .prose > ul > li + li {border-top: 1px dotted #c3a976;}
-.course-opening .prose > ul > li::before {
-    content: "";
-    display: block;
-    position: absolute;
-    left: 0;
-    top: calc(50% - var(--mark) / 2);
-    width: var(--mark);
-    height: var(--mark);
-    background: url("course-marks.svg") var(--mark-x,0%) center / 400% 100% no-repeat;
-}
-.course-opening .prose > ul > li:nth-child(2) {--mark-x: 33.333333%;}
-.course-opening .prose > ul > li:nth-child(3) {--mark-x: 66.666667%;}
-.course-opening .prose > ul > li:nth-child(4) {--mark-x: 100%;}
-@container introduction (width < 22rem) {
-    .course-opening .prose > ul > li {display: block; padding: .9em .24em;}
-    .course-opening .prose > ul > li::before {
-        position: static;
-        float: left;
-        margin: .2em .65em .15em 0;
-    }
+.course-opening .prose > ul > li::marker {
+    color: var(--rubric);
+    font-size: .8em;
 }
 
 /* Unadorned comparisons in The Warrior. Leave the numbered sequences,
@@ -128,8 +106,6 @@
 }
 .lesson .warrior-parallels li + li::before {top: 1.33em;}
 @media print, (forced-colors: active) {
-    .course-opening .prose > ul {list-style: disc; padding-left: 1.5em;}
-    .course-opening .prose > ul > li {display: list-item; padding-inline-start: .36em;}
-    .course-opening .prose > ul > li::before {content: none;}
+    .course-opening .prose > ul {list-style: disc;}
     .course-opening .lesson .prose > h2 + p::first-letter {color: inherit; background: none;}
 }
