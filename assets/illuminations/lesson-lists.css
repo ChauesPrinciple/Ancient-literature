@@ -21,8 +21,8 @@
     margin: .05em .2em .06em 0;
     padding: .12em .09em;
     color: #ffe5ac;
-    border: 3px double var(--fillet);
-    background: var(--binding);
+    border: 1px solid var(--binding);
+    background: url("initial.svg") center / 100% 100% no-repeat, var(--binding);
 }
 .course-opening .lesson .prose > h2 + p + p + p {
     margin: 1.45em auto .7em;

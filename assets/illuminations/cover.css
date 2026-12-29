@@ -1,8 +1,8 @@
-/* A gilded title leaf. The complete procession uses the full mural already in this edition. */
+/* The frontispiece. The two margins are independent details of the same leaf. */
 .home-body.illuminated {
-    background: linear-gradient(to right,#efe5d6,transparent 9% 91%,#efe5d6),var(--bg-parchment);
+    background: linear-gradient(to right,#efe5d6,transparent 8% 92%,#efe5d6),var(--bg-parchment);
 }
-.home-body .top-nav {padding: clamp(1.1rem,2.55vw,2.35rem) clamp(1.2rem,4vw,3.5rem); width: auto; max-width: 100%;}
+.home-body .top-nav {padding: clamp(1.25rem,2.4vw,2rem) 3.6vw; width: auto; max-width: 100%;}
 .home-body .nav-brand {
     background: none;
     backdrop-filter: none;
@@ -10,12 +10,12 @@
     font-size: .92rem;
     letter-spacing: .06em;
     padding: .35em .4em;
-    color: #f3ddab;
+    color: #71241a;
     cursor: pointer;
     border: 0;
 }
-.home-body .nav-brand:hover {color: #fff9df;}
-.home-body .nav-brand::after {color: var(--fillet); font-size: .68em;}
+.home-body .nav-brand:hover {color: #193e54;}
+.home-body .nav-brand::after {color: var(--gilt); font-size: .68em;}
 .home-body .nav-brand-container .dropdown-menu[hidden] {display: none;}
 .home-body .nav-brand-container .dropdown-menu:not([hidden]) {
     display: flex;
@@ -26,79 +26,100 @@
 }
 .home-body .nav-brand-container .dropdown-item {color: #f4e8c9;}
 .home-body .main-hero {
-    --edge: clamp(.65rem,1.4vw,1.2rem);
-    position: relative;
-    padding: var(--edge);
-    color: #fffaeb;
-    background: url("diaper.svg") center / 75px auto,
-        radial-gradient(ellipse at 50% 28%,#24524d,#113a38 55%,#071f22);
-    box-shadow: inset 0 0 0 3px #0c2b29, 0 3px 12px #36261829;
+    padding: clamp(.67rem,1.3vw,1.35rem);
+    isolation: isolate;
+    color: #352717;
+    background: url("vellum.svg"), radial-gradient(ellipse,#fffcf1 40%,#f7eedc 78%,#ede0c8);
+    box-shadow: inset 0 -1px #bea77d;
 }
 .frontispiece {
     width: 100%;
-    border: 4px double #dfbd75;
     position: relative;
-    isolation: isolate;
-    padding: clamp(1.4rem,3.3vw,2.7rem) 1rem clamp(1.3rem,3vw,2.25rem);
+    padding: clamp(2.8rem,4.1vw,3.9rem) 1rem clamp(1.45rem,3vw,2.5rem);
+    border: 1px solid #a05038;
+    outline: 1px solid #bd944c;
+    outline-offset: -.3rem;
 }
+/* French Book of Hours, Met 2003.493, public domain. The manuscript
+   stays at its natural proportions. Each side shows just the penwork.
+   https://www.metmuseum.org/art/collection/search/475399 */
 .frontispiece::before, .frontispiece::after {
     position: absolute;
     content: "";
-    inset: .45rem;
+    top: 54%;
+    transform: translateY(-50%);
     z-index: -1;
-    background: var(--vine) top left / min(15vw,15.5rem) auto no-repeat;
+    width: clamp(4rem,8.4vw,8.2rem);
     pointer-events: none;
+    mix-blend-mode: multiply;
+    filter: brightness(1.09) contrast(1.08);
+    mask-image: linear-gradient(to bottom,transparent,#000 5% 94%,transparent),
+                linear-gradient(to right,transparent,#000 12% 94%,transparent);
+    mask-composite: intersect;
 }
-.frontispiece::before {transform: scaleX(-1);}
-.frontispiece::after {background-size: min(7vw,8.5rem) auto; transform: scaleY(-1);}
-.home-body .hero-content {display: flex; flex-direction: column; align-items: center; margin: 0 auto;}
+.frontispiece::before {
+    left: max(1.4%, (100% - 85rem) / 2);
+    aspect-ratio: 99 / 350;
+    background: url("hours-left.webp") 6.9% 31% / 438.38% auto no-repeat;
+}
+.frontispiece::after {
+    right: max(1.4%, (100% - 85rem) / 2);
+    aspect-ratio: 99 / 350;
+    background: url("hours-right.webp") 91.6% 31% / 435.35% auto no-repeat;
+}
+.home-body .hero-content {display: flex; flex-direction: column; align-items: center; margin: 0 auto; width: 77%;}
+/* Original ornament generated with Higgsfield for this cover only. */
 .home-body .hero-content::before {
     display: block;
     content: "";
-    width: min(21.5rem, 47vw);
-    aspect-ratio: 384/74;
-    margin: 0 auto .85rem;
-    background: url("coronet.svg") center / contain no-repeat;
+    width: min(29rem, 42vw);
+    aspect-ratio: 1536/232;
+    margin: 0 auto clamp(.9rem,1.4vw,1.25rem);
+    background: url("bird-and-strawberries.webp") center 51% / 100% auto no-repeat;
+    mix-blend-mode: multiply;
+    filter: brightness(1.17) contrast(1.14);
+    mask-image: linear-gradient(transparent,#000 8% 92%,transparent),
+                linear-gradient(to right,transparent,#000 5% 95%,transparent);
+    mask-composite: intersect;
 }
 .home-body .hero-content h1 {
     margin: 0;
-    color: #fff7e5;
-    font: 700 clamp(2.42rem,5.2vw,4.7rem)/1.14 var(--font-heading);
-    letter-spacing: -.043em;
+    color: #36251b;
+    font: 700 clamp(2.25rem,4.64vw,4.45rem)/1.15 var(--font-heading);
+    letter-spacing: -.04em;
     text-wrap: balance;
-    text-shadow: 0 .05em .1em #071711b0;
+    text-shadow: none;
 }
+.home-body .hero-content h1::first-letter {color: #912e20;}
 .home-body .hero-content p {
-    margin: .85em auto 1.35em;
+    margin: .8em auto 1.25em;
     opacity: 1;
-    font-size: clamp(1.05rem,1.63vw,1.45rem);
-    line-height: 1.55;
-    color: #f6deb0;
+    font: italic 400 clamp(1.02rem,1.49vw,1.32rem)/1.55 var(--font-heading);
+    color: #783426;
     text-wrap: balance;
 }
-.home-body .hero-buttons {display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .85em;}
+.home-body .hero-buttons {display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 1em;}
 .home-body .cover-action {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: .8em;
     margin: 0;
-    padding: .77em 1.5em;
-    border: 1px solid #f1d59a;
-    border-radius: .12em;
-    box-shadow: inset 0 0 0 3px #133833, inset 0 0 0 4px #c5a66688;
-    background: #0e3535;
-    color: #fff0bc;
+    padding: .73em 1.42em;
+    border: 1px solid #97672b;
+    border-radius: 0;
+    box-shadow: inset 0 0 0 2px #fbf4e1, inset 0 0 0 3px #bfa16e;
+    background: #fbf4e1;
+    color: #542417;
     font: 700 .98rem/1.45 var(--font-display);
     letter-spacing: .025em;
     text-decoration: none;
     min-height: 3rem;
-    transition: background-color .16s ease;
 }
 .home-body .cover-action:first-child {
-    color: #382311;
-    background: #f4d795;
-    box-shadow: inset 0 0 0 3px #f4d795, inset 0 0 0 4px #96713c;
+    color: #fff7db;
+    background: #1b405a;
+    box-shadow: inset 0 0 0 2px #1b405a, inset 0 0 0 3px #d8b963;
 }
 .cover-action::after, .index-action::after {
     content: "";
@@ -109,16 +130,18 @@
     border-top: .12em solid;
     transform: rotate(45deg);
 }
-.home-body .cover-action:hover {background-color: #2a5754;}
-.home-body .cover-action:first-child:hover {background-color: #ffebbe;}
+.home-body .cover-action:hover {background-color: #f1dfb7;}
+.home-body .cover-action:first-child:hover {background-color: #102a3e;}
+/* Ezra Winter, Chaucer mural. Photo by Carol M. Highsmith, Library of
+   Congress, https://www.loc.gov/pictures/item/2007687191/ */
 .pilgrimage {
-    width: min(84%,67rem);
-    aspect-ratio: 1024/254;
-    margin: clamp(1.5rem,2.5vw,2.1rem) auto 0;
-    background: url("../../OER%20Images/north-reading-room-east-wall-detail-of-mural-by-ezra-winter-illustrating-the-a24eb1-1024.jpg") center 74% / cover no-repeat;
-    box-shadow: inset 0 0 0 2px #4c311e, 0 0 0 2px #c7984b, 0 0 0 5px #0a2425, 0 0 0 6px #f6d485,0 .48em 1.25em #09151388;
+    width: min(75%,64rem);
+    aspect-ratio: 1024/263;
+    margin: clamp(1.65rem,2.6vw,2.45rem) auto 0;
+    background: url("../../OER%20Images/north-reading-room-east-wall-detail-of-mural-by-ezra-winter-illustrating-the-a24eb1-1024.jpg") center 78% / 100% auto no-repeat;
+    box-shadow: inset 0 0 0 1px #53351d,0 0 0 2px #b38a3f,0 0 0 3px #782d1e,0 0 0 6px #f9eac5,0 0 0 7px #985232;
 }
-/* The dedication is a short leaf of its own, with two marginal sprays. */
+/* Dedication */
 .home-body.illuminated main {max-width: 72rem; margin: 0 auto; padding: 0 clamp(1rem,4vw,3.75rem) 3rem;}
 .home-body .welcome-section {
     color: #3a2d24;
@@ -128,16 +151,6 @@
     margin: 0 auto;
     position: relative;
 }
-.welcome-section::before, .welcome-section::after {
-    position: absolute;
-    content: "";
-    top: 13%;
-    bottom: 5%;
-    left: 1%;
-    width: 7%;
-    background: url("ivy-edge.svg") center / contain no-repeat;
-}
-.welcome-section::after {left: auto; right: 1%; transform: scaleX(-1);}
 .home-body .welcome-section h2 {
     display: flex;
     align-items: center;
@@ -173,9 +186,9 @@
     color: #ffe5a3;
     width: 1.39em;
     height: 1.39em;
-    background: url("drive-spray.svg") top left / 67% auto no-repeat, linear-gradient(145deg,#892f24,#502021);
-    border: 3px double #f7d484;
-    outline: 1px solid #601f18;
+    background: url("initial.svg") center / 100% 100% no-repeat, #702d24;
+    text-shadow: 1px 1px #331d11;
+    border: 1px solid #73331f;
     margin: .09em .21em .07em 0;
     padding-top: .08em;
 }
@@ -195,16 +208,14 @@
     font: 700 clamp(1.35rem,2.8vw,1.98rem)/1.35 var(--font-heading);
     padding: .6em clamp(1.2rem,3vw,2.2rem);
     border-radius: 0;
-    border: 4px double #ebcb8c;
-    outline: 1px solid var(--shade);
-    color: #fff6df;
-    background:
-        url("diaper.svg") center / 62px auto,
-        linear-gradient(118deg,var(--binding),var(--shade));
-    box-shadow: 0 3px 7px #39250f1a;
+    border: 1px solid transparent;
+    border-block-color: #c9ac75;
+    color: var(--binding);
+    background: transparent;
+    box-shadow: none;
     margin-bottom: 1.12rem;
     scroll-margin-top: 1.5rem;
-    transition: box-shadow .2s ease;
+    transition: background-color .2s ease;
 }
 .illuminated .accordion::before {
     content: "";
@@ -219,32 +230,18 @@
     float: none;
     margin: 0;
     font: inherit;
-    color: var(--fillet);
+    color: var(--rubric);
     border-radius: 50%;
     border: 1px solid;
     background: linear-gradient(currentColor,currentColor) center / 47% 2px no-repeat,
         linear-gradient(currentColor,currentColor) center / 2px 47% no-repeat;
     transition: background-size .18s;
 }
-.illuminated .accordion:is(:hover,:focus-visible,.active) {transform: none; box-shadow: 0 3px 11px #39250f40,inset 0 0 0 2px #ecd39280;}
+.illuminated .accordion:is(:hover,:focus-visible,.active) {transform: none; background-color: var(--wash); box-shadow: inset .22rem 0 var(--rubric);}
 .illuminated .accordion:focus-visible {outline: 3px solid #a66a24; outline-offset: 4px;}
 .illuminated .accordion.active {margin-bottom: 0;}
 .illuminated .accordion.active::after {background-size: 47% 2px,2px 0; transform: none;}
-.volume-title::after {
-    content: "";
-    position: absolute;
-    pointer-events: none;
-    right: 11%;
-    width: 32%;
-    top: calc(50% - .5em);
-    height: 1em;
-    background: var(--flourish) center right / contain no-repeat;
-    filter: brightness(1.6);
-}
-@media (max-width: 760px) {
-    .volume-title::after {display: none;}
-}
-.volume-part {display: block; color: #f3d28e; font: 700 .51em/1.5 var(--font-display); letter-spacing: .09em; margin-bottom: .14em;}
+.volume-part {display: block; color: var(--rubric); font: 700 .51em/1.5 var(--font-display); letter-spacing: .09em; margin-bottom: .14em;}
 #accordion-class-work, .illuminated .task-leaf[data-book="common"] {--device: url("quill.svg");}
 .illuminated .panel, .illuminated .panel.show {
     max-width: 1000px;
@@ -350,25 +347,24 @@
 .illuminated .biblio-link a:hover {background: #fcf0d7; text-decoration: underline;}
 .home-body .site-footer {padding: 1.6rem 5vw; background: #f1ecdf; font-size: .95rem; line-height: 1.6;}
 @media (max-width: 900px) {
-    .frontispiece {padding-top: 3.25rem;}
+    .frontispiece {padding-top: 3.65rem;}
     .home-body .hero-content h1 {font-size: clamp(2.15rem,5.45vw,3.1rem);}
     .home-body .hero-content p {font-size: clamp(.98rem,1.9vw,1.15rem);}
-    .pilgrimage {width: 92%;}\n    .frontispiece::after {display: none;}
+    .pilgrimage {width: 74%;}
     .home-body .nav-brand {font-size: .83rem;}
 }
 @media (max-width: 680px) {
     .home-body .top-nav {padding: 1.18rem 1.45rem;}
     .home-body .nav-brand {font-size: .79rem; padding: .35rem .25rem;}
-    .frontispiece::before {background-size: 23% auto; background-position: left top; background-image: var(--vine);}
-    .frontispiece::after {display: none;}
+    .frontispiece::before, .frontispiece::after {display: none;}
+    .home-body .hero-content {width: 100%;}
     .home-body .hero-content::before {width: min(71vw,17rem); margin-bottom: .66rem;}
     .home-body .hero-content h1 {font-size: clamp(2rem,8.7vw,3.2rem); max-width: 11em; line-height: 1.14;}
     .home-body .hero-content p {font-size: 1rem; margin: .72em 0 1.15em;}
     .home-body .hero-buttons {gap: .5rem; width: 100%;}
     .home-body .cover-action {font-size: clamp(.76rem,3.4vw,.94rem); padding: .72em .85em; min-height: 2.7rem;}
     .cover-action::after {display: none;}
-    .pilgrimage {width: 98%; min-height: 29vw; background-size: auto 138%; background-position: 62% 74%;}
-    .welcome-section::before, .welcome-section::after {display: none;}
+    .pilgrimage {width: 97%;}
     .home-body .welcome-section {padding-inline: .3rem;}
     .home-body .welcome-section p {line-height: 1.76;}
     .rubric-initial {font-size: 2.48em;}

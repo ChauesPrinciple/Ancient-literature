@@ -1,0 +1,79 @@
+/* Paper and ruling belong to the screen edition. Leave the print layout,
+   numbered margins, annotation layer and verse measures to their own sheets. */
+@media screen {
+    body.illuminated:not(.home-body), body:has(main.lesson[data-book]) {
+        background: linear-gradient(to left, #c6a16015, transparent 9vw),
+                    url("vellum.svg"), #fffcf4;
+    }
+    .layout:has(main.lesson[data-book]) .sidebar {
+        background: linear-gradient(to left,#d9c8a73d,transparent 1rem),#f5f0e4;
+        border-color: #c7af88;
+    }
+    .layout:has(main.lesson[data-book="drive"]) .sidebar {--section-ink: #842e21;}
+    .layout:has(main.lesson[data-book="warrior"]) .sidebar {--section-ink: #1d4760;}
+    .layout:has(main.lesson[data-book="women"]) .sidebar {--section-ink: #72274b;}
+    .layout:has(main.lesson[data-book]) .sidebar .brand h1 {color: var(--section-ink);}
+    .layout:has(main.lesson[data-book]) .sidebar .module-nav a.active-link,
+    body.illuminated .sidebar .module-nav a:is(.active-link,[aria-current]) {
+        background: #fffcf1;
+        color: var(--section-ink, var(--rubric));
+        box-shadow: none;
+        border-radius: 0;
+        border-inline-start: 3px solid currentColor;
+    }
+    /* Use the same book face as the dedication on uninterrupted prose.
+       Keep the existing body measure on the containing article. */
+    .lesson .prose > p:not(.caption,.source-credit),
+    [data-work="works-and-days"] #text_main p,
+    [data-work="popol-vuh"] #popol p,
+    [data-work="one-thousand-nights"] .prose p:not(:has(br)),
+    [data-work="don-quixote"] .chapter > p:not(.poem,.center,.right),
+    [data-work="iliad"] .container > p:not(.text-center,.line-break) {
+        font-family: var(--font-heading);
+        font-size: 1.04rem;
+        line-height: 1.82;
+        color: #332820;
+    }
+    .lesson.chapter-leaflet :is(figure,p) > img[src*="assets/media/"] {
+        border-radius: 0;
+        outline: 1px solid #99633a;
+        outline-offset: 3px;
+        box-shadow: none;
+    }
+    .lesson.chapter-leaflet .prose > blockquote:not([class]) {
+        background: none;
+        padding-block: 1em;
+        border-radius: 0;
+        border: none;
+        border-block: 1px solid var(--hair);
+        color: var(--binding);
+    }
+    /* Insular plait, Book of Durrow, TCD MS 57, f. 125v, upper run.
+       https://commons.wikimedia.org/wiki/File:BookOfDurrowFolio125vCarpetPage.jpg */
+    .course-opening .lesson > .page-header h2 {text-align: center;}
+    .course-opening .lesson > .page-header h2::before {
+        content: "";
+        display: block;
+        width: min(16rem,65%);
+        aspect-ratio: 243/47;
+        background: url("durrow-125v.webp") 51% 6.15% / 156.4% auto no-repeat;
+        margin: 0 auto .55em;
+        outline: 1px solid #91652b;
+        outline-offset: 2px;
+    }
+}
+@media screen and (min-width: 1110px) {
+    /* Place the ruling just inside the citation gutter. No extra inline
+       nodes, line boxes or padding in the text. */
+    :is(main.lesson, .reading-leaf main) > article.prose {position: relative;}
+    :is(main.lesson, .reading-leaf main) > article.prose::before {
+        content: "";
+        position: absolute;
+        inset: 0 -.85rem;
+        border-inline: 1px solid #9d472226;
+        pointer-events: none;
+    }
+}
+@media (forced-colors: active) {
+    .course-opening .lesson > .page-header h2::before {display: none;}
+}

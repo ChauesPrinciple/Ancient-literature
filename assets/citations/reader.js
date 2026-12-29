@@ -471,6 +471,11 @@
       console.warn('Citation boundaries do not match the source text for '+key+'.');
       return;
     }
+    // The guide uses this verified map before layout. Hidden passages retain
+    // their original coordinates for annotations and previously shared links.
+    main?.querySelector('[data-reading-guide]')?.dispatchEvent(
+      new CustomEvent('citationmap', {detail: lines})
+    );
     for (const group of groups) measure(group);
     current=resolve(desiredHash,jumping);
     if (jumping && current?.anchor) jump(current.anchor);

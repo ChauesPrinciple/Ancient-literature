@@ -62,9 +62,9 @@
     font: 700 clamp(1.35rem,2.3vw,1.7rem)/1.4 var(--font-display);
     letter-spacing: .022em;
     border: none;
-    padding-bottom: 1.32em;
+    padding-bottom: .7em;
     margin: 1.5em auto .65em;
-    background: var(--flourish) center bottom / min(12em,92%) auto no-repeat;
+    background: var(--gold-rule) center bottom / min(9em,80%) 1px no-repeat;
 }
 .reading-leaf .prose h3 {font-size: 1.3em;}
 .reading-leaf .prose :is(h3,h4):has(> a[href]) a {color: inherit;}
@@ -72,7 +72,7 @@
     height: 1.5em;
     border: 0;
     margin: 1.4em auto;
-    background: var(--flourish) center / min(15em,90%) auto no-repeat;
+    background: var(--gold-rule) center / min(11em,80%) 1px no-repeat;
 }
 .reading-leaf main .reading-note {
     background: linear-gradient(105deg,var(--wash),#fff9eb6b);
@@ -444,4 +444,128 @@
         gap: 1rem;
     }
     .reading-leaf .edition-plate figcaption {text-align: center; text-wrap: balance;}
+}
+
+/* Each opening pairs the title with one object or page. Show a detail
+   in the frame and keep the full local image behind the link. */
+@media screen {
+    .reading-leaf main > .page-header {
+        --opening-width: 39%;
+        --image-side: 2;
+        --type-side: 1;
+        display: grid;
+        grid-template-columns: minmax(0,1fr) var(--opening-width);
+        align-items: center;
+        column-gap: 6%;
+        padding: 1.35em .5em;
+        border-block: 1px solid #b5905e;
+        margin-bottom: 1.45em;
+    }
+    .reading-leaf main > .page-header h2 {
+        grid-column: var(--type-side);
+        grid-row: 1;
+        align-self: end;
+        color: var(--binding);
+        border: 0;
+        padding: 0;
+        font-size: clamp(1.52rem,4.7cqi,2.3rem);
+        line-height: 1.3;
+        text-align: left;
+    }
+    .reading-leaf .opening-piece {display: contents;}
+    .reading-leaf .opening-detail {
+        grid-column: var(--image-side);
+        grid-row: 1 / 3;
+        display: block;
+        position: relative;
+        width: 100%;
+        aspect-ratio: var(--frame);
+        overflow: hidden;
+        outline: 1px solid #9d672b;
+        outline-offset: 3px;
+        cursor: zoom-in;
+        background: #f4ead5;
+        margin: 3px 0;
+    }
+    .reading-leaf .opening-detail img {
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: var(--scale,100%);
+        max-width: none;
+        height: auto;
+        max-height: none;
+        transform: translate(var(--offset-x,0),var(--offset-y,0));
+        margin: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+    .reading-leaf .opening-piece figcaption {
+        grid-column: var(--type-side);
+        grid-row: 2;
+        align-self: start;
+        text-align: left;
+        font: italic .94rem/1.55 var(--font-heading);
+        text-wrap: pretty;
+        margin: .85em 0 0;
+        color: #583b28;
+    }
+    .reading-leaf .opening-piece small {
+        display: block;
+        font: 400 .9rem/1.5 var(--font-body);
+        margin-top: .5em;
+    }
+    .reading-leaf .opening-piece small a {
+        color: var(--ink-blue);
+        text-decoration: underline;
+        text-underline-offset: .2em;
+        text-decoration-color: #a78045;
+    }
+    .reading-leaf .opening-detail:is(:hover,:focus-visible) {
+        outline: 2px solid var(--rubric);
+        outline-offset: 4px;
+    }
+    .reading-leaf .opening-piece small a:hover {text-decoration-color: currentColor;}
+    .reading-leaf[data-work="popol-vuh"] main > .page-header {--opening-width: 23%;}
+    .reading-leaf[data-work="inferno"] main > .page-header {--opening-width: 26%;}
+    .reading-leaf[data-work="medea"] main > .page-header {--opening-width: 31%;}
+    .reading-leaf:is([data-work="don-quixote"],[data-work="hamlet"]) main > .page-header {--opening-width: 20%;}
+    .reading-leaf[data-work="wife-of-bath"] main > .page-header {--opening-width: 28%;}
+    .reading-leaf:is([data-work="beowulf"],[data-work="song-of-roland"],[data-work="one-thousand-nights"]) main > .page-header {--opening-width: 44%;}
+    .reading-leaf:where([data-work="don-quixote"],[data-work="wife-of-bath"]) .opening-detail {
+        outline-color: transparent;
+        mix-blend-mode: multiply;
+    }
+    .reading-leaf:is([data-work="inferno"],[data-work="iliad"],[data-work="medea"],[data-work="city-of-ladies"],[data-work="popol-vuh"]) main > .page-header {
+        --image-side: 1;
+        --type-side: 2;
+        grid-template-columns: var(--opening-width) minmax(0,1fr);
+    }
+    /* Keep full-width reading controls below their title. */
+    .reading-leaf .page-header + .reading-guide {border-top: 0; padding-top: 0;}
+    @container heading (width < 31rem) {
+        .reading-leaf main > .page-header h2,
+        .reading-leaf .opening-piece figcaption,
+        .reading-leaf .opening-piece .opening-detail {
+            grid-column: 1 / -1;
+            text-align: center;
+            text-wrap: balance;
+        }
+        .reading-leaf main > .page-header h2 {
+            grid-row: 1;
+            margin: 0 auto .7em;
+            font-size: clamp(1.45rem,6.3cqi,1.85rem);
+        }
+        .reading-leaf .opening-piece .opening-detail {
+            width: min(calc(var(--opening-width) * 1.84),17rem);
+            grid-row: 2;
+            justify-self: center;
+        }
+        .reading-leaf .opening-piece figcaption {grid-row: 3; font-size: .89rem; margin-top: 1em;}
+        .reading-leaf .opening-piece small {margin-top: .3em;}
+    }
+}
+@media print {
+    .reading-leaf .opening-piece {display: none;}
 }

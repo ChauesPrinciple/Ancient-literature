@@ -1,0 +1,106 @@
+/* Shared by the two long selections. Use the ink of the current chapter. */
+.reading-guide {
+    font-size: 1.125rem;
+    max-width: 75ch;
+    scroll-margin-top: 5rem;
+    margin: 0 0 1.6rem;
+    border-block: var(--rule);
+    padding: 1rem 0 .7rem;
+    color: var(--shade);
+    font-family: var(--font-body, Lato, sans-serif);
+}
+.reading-guide .reading-tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .7em 1em;
+    flex-wrap: wrap;
+}
+.reading-guide [data-reading-mode] {
+    font: 700 1.12rem/1.45 var(--font-display);
+    color: var(--binding);
+    letter-spacing: .025em;
+}
+.reading-guide button {
+    font: inherit;
+    font-weight: 700;
+    font-size: .96rem;
+    cursor: pointer;
+    padding: .48em .95em;
+    color: var(--binding);
+    background: var(--wash);
+    border: 1px solid var(--gilt);
+    border-radius: .2rem;
+}
+.reading-guide button:hover {color: white; background: var(--binding);}
+.reading-guide .reading-help {display: block; font-size: .98rem; line-height: 1.5; margin: .65em 0 .22em;}
+.reading-guide .reading-credit {
+    display: block;
+    font: italic .98rem/1.55 var(--font-heading);
+    margin-bottom: .2rem;
+}
+.reading-guide summary, .reading-leaf .reading-source summary {
+    color: var(--rubric);
+    font: 700 .96rem/1.5 var(--font-body, Lato, sans-serif);
+    cursor: pointer;
+    padding-block: .5em;
+}
+.reading-guide summary::marker, .reading-source summary::marker {color: var(--gilt);}
+.reading-guide ol {
+    padding: 0;
+    margin: .5rem 0;
+    list-style: none;
+    font-size: .96rem;
+    font-variant-numeric: tabular-nums;
+}
+.reading-guide li {border-top: 1px dotted var(--hair); margin: 0;}
+.reading-guide li a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .25em 1em;
+    flex-wrap: wrap;
+    color: var(--binding);
+    padding: .55em .2em;
+    line-height: 1.45;
+    text-decoration: none;
+}
+.reading-guide li span {white-space: nowrap; color: var(--rubric); margin-left: auto;}
+.reading-guide li a:hover, .reading-guide li a:focus-visible {background: var(--wash); text-decoration: underline;}
+.reading-guide :focus-visible, .reading-join a:focus-visible, .reading-source summary:focus-visible {
+    outline: 2px solid var(--binding);
+    outline-offset: 3px;
+}
+.reading-leaf .reading-source {margin-block: 1rem;}
+.reading-leaf .reading-source summary {font-weight: 400; color: var(--ink-blue);}
+.reading-leaf .reading-selection .reading-extra,
+.reading-leaf .prose:not(.reading-selection) .reading-join {display: none;}
+.reading-leaf .reading-join {
+    margin: 1.65rem 0 1.1rem;
+    padding: .58em 0;
+    border-block: 1px solid var(--hair);
+    color: var(--shade);
+    font: italic 1rem/1.6 var(--font-heading);
+    text-indent: 0;
+    text-align: left;
+    break-inside: avoid;
+    break-after: avoid;
+}
+.reading-leaf .reading-join a {
+    font: 700 .88rem/1.5 var(--font-body, Lato, sans-serif);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .025em;
+    color: var(--rubric);
+    display: block;
+    width: fit-content;
+    margin-bottom: .28em;
+    text-decoration: none;
+}
+.reading-leaf .reading-join a:hover {text-decoration: underline;}
+.reading-leaf .reading-join.reading-range {border: 0; margin-block: 1rem; padding: 0;}
+.reading-leaf .reading-range a {margin: 0;}
+@media print {
+    .reading-guide button, .reading-guide details, .reading-source:not([open]) {display: none;}
+    .reading-leaf .reading-join {background: none;}
+}
+

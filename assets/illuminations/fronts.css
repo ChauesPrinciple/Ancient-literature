@@ -1,3 +1,5 @@
+@import "leaves.css";
+
 /* Keep the frontispiece on each chapter opening and use a ruled title on lessons. */
 .lesson[data-book] {
     --gilt: #a37b3f;
@@ -45,7 +47,7 @@
 .chapter-leaflet > .page-header {
     border-bottom: 3px double #b79965;
     padding-block-end: 1.05em;
-    background: linear-gradient(90deg, var(--rubric) 0 12%, transparent 12%) left bottom / 100% 2px no-repeat;
+    background: none;
 }
 .lesson.chapter-leaflet > .page-header h2 {
     font-size: clamp(1.45rem, 4.45cqi, 2.15rem);
@@ -65,21 +67,22 @@
     grid-template-columns: minmax(0, 1fr) 39%;
     align-items: center;
     padding: clamp(.65rem, 2.6%, 1.4rem);
-    border: 4px double var(--fillet);
-    outline: 1px solid var(--lowlight);
-    background: linear-gradient(125deg, var(--binding), var(--lowlight));
+    border: 1px solid #a05738;
+    outline: 1px solid #c4a05a;
+    outline-offset: -5px;
+    background: url("vellum.svg"), #fbf4e2;
     break-inside: avoid;
 }
 .lesson.chapter-front > .page-header h2 {
     display: block;
-    color: #fff8e9;
+    color: var(--binding);
     padding: .8em 2cqi;
     text-align: center;
     font-size: clamp(1.48rem, 6.2cqi, 3.1rem);
 }
 .chapter-front > .page-header h2 span:first-child {
     display: block;
-    color: #f6d796;
+    color: #853121;
     font: 700 clamp(.8rem,2.08cqi,1.08rem)/1.5 var(--font-display);
     letter-spacing: .056em;
     margin-bottom: .56em;
@@ -91,11 +94,11 @@
     height: .55em;
     margin: .45em auto 0;
     background: var(--flourish) center / contain no-repeat;
-    filter: brightness(1.55);
+
 }
 .chapter-front .chapter-window {
     display: block;
-    outline: 1px solid var(--fillet);
+    outline: 1px solid #985d37;
     outline-offset: 2px;
 }
 .chapter-front .chapter-window img {
@@ -106,8 +109,34 @@
     margin: 0;
 }
 .chapter-front .chapter-window:is(:hover, :focus-visible) {
-    outline: 2px solid #fff1b0;
+    outline: 2px solid var(--binding);
     outline-offset: 4px;
+}
+/* Different conventions of ornament on the chapter leaves. */
+.chapter-front[data-book="drive"] > .page-header h2::after {
+    height: .62em;
+    background: var(--flourish) center / contain no-repeat;
+    border-block: 2px dotted #9a3a266b;
+    padding: .15em 0;
+    width: 57%;
+    box-sizing: content-box;
+}
+/* Animal interlace, TCD MS 57, f. 192v, upper second register.
+   https://commons.wikimedia.org/wiki/File:Book_of_Durrow_folio_192v.png */
+.chapter-front[data-book="warrior"] > .page-header h2::after {
+    width: min(65%,14rem);
+    aspect-ratio: 275/73;
+    height: auto;
+    background: url("durrow-192v.webp") 59.7% 22.7% / 138.18% auto no-repeat;
+    outline: 1px solid #91652b;
+    outline-offset: 2px;
+}
+.chapter-front[data-book="women"] > .page-header h2::after {
+    width: 75%;
+    height: auto;
+    aspect-ratio: 355/16;
+    background: url("christine-and-isabeau.jpg") center top / 138% auto no-repeat;
+    mix-blend-mode: multiply;
 }
 /* The initial N opens the page. The Queen's presentation is a wider scene. */
 .chapter-front[data-book="drive"] > .page-header {grid-template-columns: 36% minmax(0,1fr);}
@@ -154,11 +183,9 @@
     padding: .07em .04em 0;
     font: 700 clamp(2.8rem, 6vw, 3.75rem)/1 var(--font-display);
     color: #fff0ba;
-    background: var(--vine) left top / 55% auto no-repeat,
-        radial-gradient(ellipse at bottom right, var(--binding) 30%, var(--lowlight));
-    border: 3px double #f3d48b;
-    outline: 1px solid var(--binding);
-    text-shadow: 1px 1px 2px #240e09;
+    background: url("initial.svg") center / 100% 100% no-repeat, var(--binding);
+    border: 1px solid var(--binding);
+    text-shadow: 1px 1px #361e12;
 }
 .chapter-front .prose {container: discourse / inline-size;}
 .chapter-front .prose > h3 {

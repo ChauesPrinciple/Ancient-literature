@@ -1,3 +1,5 @@
+@import "leaves.css";
+
 /* The working pages share a binding, running title and local navigation. */
 .illuminated .sidebar {
     border-inline-end: 1px solid #bca779;
@@ -54,13 +56,7 @@
     border-color: var(--gilt);
     color: #34230d;
 }
-.illuminated .sidebar .module-nav a:is(.active-link,[aria-current]) {
-    color: #fff6df;
-    background: linear-gradient(105deg,var(--shade),var(--binding));
-    border-color: #b18440;
-    box-shadow: inset 0 0 0 1px var(--binding),inset 0 0 0 2px #dfbe746b;
-    font-weight: 700;
-}
+.illuminated .sidebar .module-nav a:is(.active-link,[aria-current]) {font-weight: 700;}
 .illuminated .sidebar .module-step, .illuminated .sidebar .nav-resources {
     margin-top: 1.1rem;
     padding-top: .65rem;
@@ -122,10 +118,11 @@
     .illuminated main > .page-header h2, .illuminated #mla > .page-header h2 {
         display: block;
         margin: 0;
-        padding: .84em 5%;
-        background: var(--binding);
-        border-block: 4px double var(--fillet);
-        color: #fff9ec;
+        padding: .68em 0 .72em;
+        background: none;
+        border-top: 1px solid var(--gilt);
+        border-bottom: 3px double #ae794e;
+        color: var(--binding);
         text-align: start;
         font: 700 clamp(1.44rem,4.65cqi,2.28rem)/1.32 var(--font-heading);
         letter-spacing: -.02em;
@@ -136,12 +133,12 @@
         display: block;
         font: 700 clamp(.88rem,2.2cqi,1.12rem)/1.55 var(--font-display);
         letter-spacing: .058em;
-        color: #f9d691;
+        color: #8a3425;
         margin-bottom: .28em;
     }
     @container heading (width < 32rem) {
         .illuminated main > .page-header h2, .illuminated #mla > .page-header h2 {
-            padding: .83em .86em;
+            padding: .65em 0;
             font-size: clamp(1.28rem,5.35cqi,1.55rem);
         }
         .task-leaf .task-series {font-size: .84rem; letter-spacing: .02em;}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+ <defs>
+  <g id="corner" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M5 38 5 5H45C18 7 10 17 5 38Z" fill="#1e496d" stroke="#391f11"/>
+   <path d="M7 32Q10 11 29 7M11 19C9 12 17 9 15 15 14 17 10 17 10 13S13 8 18 9" fill="none" stroke="#fcf3d7" stroke-width="1.1"/>
+   <circle cx="8" cy="8" r="2.3" fill="#cba052" stroke="#42250e" stroke-width=".6"/>
+   <path d="M8 43Q3 11 40 8C28 11 24 15 24 20Q17 16 15 24Q11 28 8 43Z" fill="#c99c4c" stroke="#492c18" stroke-width=".8"/>
+   <path d="M10 25Q15 14 26 12" fill="none" stroke="#f8d580"/>
+  </g>
+ </defs>
+ <path fill="none" stroke="#c69a46" stroke-width="3" d="M2 2 98 2 98 98 2 98Z"/>
+ <path fill="none" stroke="#f8db96" stroke-width=".8" d="M4 4H96V96H4Z"/>
+ <use href="#corner"/><use href="#corner" transform="rotate(90 50 50)"/><use href="#corner" transform="rotate(180 50 50)"/><use href="#corner" transform="rotate(270 50 50)"/>
+ <path fill="none" stroke="#ffe3aa" stroke-width="1.5" stroke-linecap="round" stroke-dasharray=".5 3.5" d="M46 7H55M46 93H55M7 46V55M93 46V55"/>
+</svg>

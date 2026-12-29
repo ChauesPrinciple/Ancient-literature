@@ -279,7 +279,7 @@
       "author": "Homer, translated by A. S. Kline",
       "quote": "Then Teucer would scurry back, like a child to its mother, taking shelter again behind Ajax’s shining shield.",
       "location": "8.1261-62",
-      "href": "modules/module-6-the-iliad/04-the-iliad.html#line-1319",
+      "href": "modules/module-6-the-iliad/04-the-iliad.html#line-1261",
       "explanation": "Ajax moves his shield aside so Teucer can shoot. The word “again” makes shelter part of their routine. Comparing the archer to a child returning to its mother lets us see how much his skill in battle depends on the care another warrior provides.",
       "topic": "How might the image of Teucer sheltering behind Ajax help explain why a firefighter who relies on a partner’s protection can still be seen as brave?"
     },
