@@ -24,13 +24,13 @@ A complete online academic textbook for **ENGL-2310: Early World Literature**, t
 /
 ├── AGENTS.md                          ← this file
 ├── index.html                         ← landing page (accordion navigation)
-├── glossary.html                      ← 66 literary terms with search
+├── glossary.html                      ← 160 literary terms with search
 ├── video_gallery.html                 ← supplementary video library
 ├── references.html                    ← works cited / citations
 ├── closure_axiom(1).html              ← Sacred Mathematics (Dante geometry)
 ├── assets/
 │   ├── style.css                      ← MASTER stylesheet (1,435 lines)
-│   ├── glossary.js                    ← auto-highlights 66 terms; also runs the mobile menu toggle, reading progress bar, back-to-top button, and image lazy-loading
+│   ├── glossary.js                    ← defines 160 terms; also runs the mobile menu toggle, reading progress bar, back-to-top button, and image lazy-loading
 │   ├── margins.js                     ← social annotation layer for primary-text pages (see "The Margin" below)
 │   └── media/                         ← hero images and media
 ├── classwork/                         ← 20 class-work pages (16 discussions + 4 Final Work pages), one shared layout
@@ -103,7 +103,7 @@ All discussions and the Final Work assignments live in `classwork/` and are list
 - Citations, author names, dates, historical facts
 - Philosophical concepts and definitions (Becker, Shay, Kristeva, Campbell, Weil)
 - Video URLs or embedded content sources
-- The 66 glossary terms and their definitions (see `assets/AGENTS.md`)
+- The 160 glossary terms and their definitions (see `assets/AGENTS.md`)
 - Navigation links (prev/next between modules)
 
 ### 2. Permitted Changes
@@ -145,7 +145,7 @@ Every module page follows this structure:
 </html>
 ```
 
-**Every page loads `glossary.js`**: it auto-highlights 66 literary terms. Do not remove this script tag.
+**Every page loads `glossary.js`**: it defines 160 literary terms. Do not remove this script tag.
 
 **Relative paths matter.** Pages in `modules/module-X-name/` use `../../assets/` to reach the assets folder. Pages in root use `assets/`.
 
@@ -166,11 +166,11 @@ The **only** stylesheet that matters is `assets/style.css`. It is 1,435 lines an
 ## JavaScript Rules
 
 `assets/glossary.js` runs on every page. It:
-- Compiles one combined regex for all 66 terms, once, before walking the DOM
+- Compiles one combined regex for the applicable terms, once, before walking the DOM
 - Walks the DOM and wraps matching terms in `<span class="glossary-term">` elements with tooltips
 - Runs the mobile sidebar "Menu" toggle (`.nav-toggle`), the reading progress bar, the back-to-top button, and lazy-loading of images after the first
 
-The definitions in `glossaryData` match `glossary.html` word for word. Any term added or changed goes into both files. Do not modify `glossary.js` without preserving all 66 term definitions exactly.
+The definitions in `glossaryData` match `glossary.html` word for word. Any term added or changed goes into both files. Do not modify `glossary.js` without preserving all 160 term definitions exactly.
 
 ---
 
