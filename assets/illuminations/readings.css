@@ -374,3 +374,74 @@
     .reading-leaf.mg-panel-open main.content-area {margin-right: 0;}
     .reading-leaf .prose :is(h2,h3,h4) {background: none; padding-block: .25em; color: black;}
 }
+
+/* Editorial plates sit between passages. Keep captions outside the numbered text. */
+.reading-leaf .prose .edition-plate {
+    display: grid;
+    grid-template-columns: 54% 1fr;
+    align-items: center;
+    gap: clamp(1rem, 4cqi, 2rem);
+    width: min(100%, 34rem);
+    margin: 2.15rem auto;
+    padding: 1.2rem 0;
+    border-block: 1px solid var(--hair);
+    break-inside: avoid;
+    text-indent: 0;
+}
+.reading-leaf .edition-plate .plate-scan {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    justify-self: center;
+    outline: 1px solid var(--gilt);
+    outline-offset: 3px;
+    margin-inline: 4px;
+}
+.reading-leaf .edition-plate .plate-scan:focus-visible {
+    outline: 3px solid var(--rubric);
+}
+.reading-leaf .edition-plate .plate-scan img {
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+    width: auto;
+    height: auto;
+    max-height: 23rem;
+    max-width: 100%;
+}
+.reading-leaf .edition-plate figcaption {
+    font: 1rem/1.62 var(--font-heading);
+    color: var(--rubric);
+    text-align: left;
+    text-indent: 0;
+    letter-spacing: normal;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+}
+.reading-leaf .edition-plate small {
+    display: block;
+    margin-top: .55rem;
+    font: .93rem/1.48 var(--font-body);
+}
+.reading-leaf .edition-plate small a {
+    color: var(--ink-blue);
+    text-decoration: underline;
+    text-underline-offset: .17em;
+    text-decoration-color: var(--gilt);
+}
+.reading-leaf .edition-plate small a:hover {text-decoration-color: currentColor;}
+.reading-leaf .prose .edition-plate.landscape {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+}
+.reading-leaf .edition-plate.landscape figcaption {text-align: center; text-wrap: balance;}
+@media (max-width: 42rem) {
+    .reading-leaf .prose .edition-plate {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+    }
+    .reading-leaf .edition-plate figcaption {text-align: center; text-wrap: balance;}
+}
