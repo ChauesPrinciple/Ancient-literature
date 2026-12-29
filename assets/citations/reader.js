@@ -103,7 +103,7 @@
     'font:12px/1 Arial,sans-serif;font-variant-numeric:tabular-nums;direction:ltr;',
     'text-size-adjust:none;-webkit-text-size-adjust:none;color:#736957}',
     'a{display:block;position:absolute;pointer-events:auto;text-decoration:none;color:inherit;',
-    'transform-origin:right center;white-space:nowrap;text-align:right;cursor:pointer}',
+    'transform-origin:left center;white-space:nowrap;text-align:left;cursor:pointer}',
     'a.dark{color:#c1b49c}a:hover,a:focus-visible,a[aria-current]{color:#8b0000;',
     'text-decoration:underline;text-underline-offset:2px}',
     'a.dark:hover,a.dark:focus-visible,a.dark[aria-current]{color:#ffda78}',
@@ -115,8 +115,8 @@
   const middle = r => r.top + r.height / 2;
   const dimensions = el => {
     const r = el.getBoundingClientRect(), css = getComputedStyle(el);
-    const padding = parseFloat(css.paddingLeft) + parseFloat(css.borderLeftWidth);
-    return {left: r.left + scrollX, edge: r.left + scrollX + padding, padding};
+    const padding = parseFloat(css.paddingRight) + parseFloat(css.borderRightWidth);
+    return {right: r.right + scrollX, edge: r.right + scrollX - padding, padding};
   };
   // Keep links outside the document's text and the annotation block index.
   function layer(parent) {
@@ -146,15 +146,18 @@
     const local = el === track, parent = local ? poem : page;
     const origin = parent.host.getBoundingClientRect();
     const frame = el.closest('.module-card, .video-card') || el;
-    const {left, edge, padding} = dimensions(frame);
+    const {right, edge, padding} = dimensions(frame);
     const normal = el === main;
     const dark = math || circle || el.matches('.main-hero');
-    let boundary = normal ? Math.max(0, left) : 0, indent = edge;
-    if (!normal && (frame.matches('.panel,.fig-card,.chain-node,.module-card,.video-card') || local)) {
-      boundary = Math.max(0, left);
-    }
+    const outer = scrollX + document.documentElement.clientWidth;
+    const confined = normal || local || frame.matches('.panel,.fig-card,.chain-node,.module-card,.video-card');
+    const boundary = confined ? Math.min(outer, right) : outer;
+    // The reading column can be narrower than main. Keep its numbers just
+    // outside the ruling, even when the page has a wide outer margin.
+    const column = normal && el.querySelector(':scope > article.prose');
+    let indent = column ? dimensions(column).right : edge;
     if (!normal && padding < 8 && frame !== el) indent = dimensions(el).edge;
-    if (home && el.matches('.main-hero')) indent = dimensions(el.querySelector('.hero-content')).left;
+    if (home && el.matches('.main-hero')) indent = dimensions(el.querySelector('.hero-content')).right;
     const panel = home && el.closest('.panel');
     return {el, parent, top:origin.top, x:origin.left + scrollX, indent, boundary,
       hidden:panel && !panel.classList.contains('show'), dark, local, rows:[]};
@@ -235,17 +238,17 @@
       range.setEnd(p.node,p.end);
       for (const r of range.getClientRects()) {
         if (r.width>.1 && r.height>1)
-          pieces.push({y:middle(r)-group.top,h:r.height,left:r.left+scrollX,line:p.line});
+          pieces.push({y:middle(r)-group.top,h:r.height,left:r.left+scrollX,right:r.right+scrollX,line:p.line});
       }
     }
     pieces.sort((a,b)=>a.y-b.y || a.left-b.left);
     let row;
     for (const p of pieces) {
       if (!row || p.y-row.y>Math.max(9,Math.max(row.h,p.h)*.52)) {
-        row={y:p.y,h:p.h,left:p.left,first:p.line,starts:[],group,index:group.rows.length};
+        row={y:p.y,h:p.h,right:p.right,starts:[],group,index:group.rows.length};
         group.rows.push(row);
       } else {
-        if (p.left<row.left) { row.left=p.left; row.first=p.line; }
+        row.right=Math.max(row.right,p.right);
         if (p.h>row.h) { row.y=p.y; row.h=p.h; }
       }
       if (!p.line.anchor) {
@@ -255,8 +258,8 @@
       }
     }
     if (group.el!==main && group.rows.length &&
-        (group.indent-group.boundary<9 || group.el.matches('.main-hero'))) {
-      group.indent=group.rows.reduce((x,r)=>Math.min(x,r.left),Infinity);
+        (group.boundary-group.indent<9 || group.el.matches('.main-hero'))) {
+      group.indent=group.rows.reduce((x,r)=>Math.max(x,r.right),-Infinity);
     }
   }
   function nearest(rows,y) {
@@ -353,8 +356,8 @@
   function labelsFor(row) {
     const g=row.group, labels=[];
     const starts=row.starts.sort((a,b)=>a.n-b.n);
-    const edge=Math.min(g.indent,row.left);
-    const room=Math.max(6,edge-g.boundary);
+    const edge=Math.max(g.indent,row.right);
+    const room=Math.max(6,g.boundary-edge);
     const gap=room>=62?18:room>=36?8:room>=22?4:2;
     const available=Math.max(5,room-gap-1);
     const count=starts.length, size=room>=36?12:room>=22?11:10;
@@ -363,8 +366,8 @@
     const i=row.index;
     const stride=Math.min(row.y-(g.rows[i-1]?.y ?? -Infinity),
       (g.rows[i+1]?.y ?? Infinity)-row.y,31);
-    let right=edge-g.x-gap;
-    for (let j=count-1;j>=0;j--) {
+    let left=edge-g.x+gap;
+    for (let j=0;j<count;j++) {
       const line=starts[j], a=document.createElement('a');
       a.className='line'+(g.dark?' dark':'');
       a.href='#line-'+line.n;
@@ -381,7 +384,7 @@
       s.fontSize=type+'px';
       s.lineHeight=band+'px';
       s.top=(y-band/2)+'px';
-      s.left=(right-width)+'px';
+      s.left=left+'px';
       s.width=width+'px';
       if (!stack && scale<.68) {
         // Set long numbers lengthwise in the existing phone margin.
@@ -390,12 +393,12 @@
         s.lineHeight=Math.min(13,room)+'px';
         s.textAlign='center';
         s.width=length+'px';
-        s.left=(edge-g.x-Math.min(room/2,8))+'px';
+        s.left=(edge-g.x+Math.min(room/2,8))+'px';
         s.top=row.y+'px';
         s.transformOrigin='center';
-        s.transform='translate(-50%,-50%) rotate(-90deg)';
+        s.transform='translate(-50%,-50%) rotate(90deg)';
       } else if (scale<1) s.transform='scaleX('+scale+')';
-      if (!stack) right-=width+6;
+      if (!stack) left+=width+6;
       a.addEventListener('pointerenter',e=>{
         if (e.pointerType==='mouse') {hovered=line;highlight(line);}
       });
@@ -411,7 +414,7 @@
         hovered=null;
         paint();
       });
-      labels.unshift({a,line});
+      labels.push({a,line});
     }
     return labels;
   }

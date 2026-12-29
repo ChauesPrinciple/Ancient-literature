@@ -48,19 +48,30 @@
         border-block: 1px solid var(--hair);
         color: var(--binding);
     }
-    /* Insular plait, Book of Durrow, TCD MS 57, f. 125v, upper run.
-       https://commons.wikimedia.org/wiki/File:BookOfDurrowFolio125vCarpetPage.jpg */
-    .course-opening .lesson > .page-header h2 {text-align: center;}
-    .course-opening .lesson > .page-header h2::before {
-        content: "";
-        display: block;
-        width: min(16rem,65%);
-        aspect-ratio: 243/47;
-        background: url("durrow-125v.webp") 51% 6.15% / 156.4% auto no-repeat;
-        margin: 0 auto .55em;
-        outline: 1px solid #91652b;
-        outline-offset: 2px;
+    /* Scribe and spiral panels, made with Higgsfield from the supplied
+       scribe and Insular manuscript references. Keep the whole frame. */
+    .course-opening .lesson > .page-header {margin-bottom: 1.4em;}
+    .course-opening .lesson > .page-header h2 {
+        text-align: center;
+        border-top: 0;
+        padding-block: .7em;
     }
+    /* Keep the illuminated W with its welcome line when it fits on one line. */
+    .course-opening .lesson .prose > h2:first-child + p {
+        display: flow-root;
+        margin-bottom: .5em;
+    }
+    .course-opening .lesson .prose > h2:first-child + p + p {text-wrap: pretty;}
+}
+.course-opening .page-header .scriptorium {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    margin: 0;
+    border-radius: 0;
+    border: 0;
+    box-shadow: none;
 }
 @media screen and (min-width: 1110px) {
     /* Place the ruling just inside the citation gutter. No extra inline
@@ -73,7 +84,4 @@
         border-inline: 1px solid #9d472226;
         pointer-events: none;
     }
-}
-@media (forced-colors: active) {
-    .course-opening .lesson > .page-header h2::before {display: none;}
 }

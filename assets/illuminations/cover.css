@@ -1,8 +1,25 @@
-/* The frontispiece. The two margins are independent details of the same leaf. */
+/* Title leaf. The navigation sits outside the painted frame so it can
+   open over the illustration at any text size. */
 .home-body.illuminated {
+    --leaf-width: clamp(60rem, calc(160svh - 5.5rem), 81rem);
     background: linear-gradient(to right,#efe5d6,transparent 8% 92%,#efe5d6),var(--bg-parchment);
 }
-.home-body .top-nav {padding: clamp(1.25rem,2.4vw,2rem) 3.6vw; width: auto; max-width: 100%;}
+.home-body .top-nav {
+    position: relative;
+    width: min(96%,var(--leaf-width));
+    justify-content: center;
+    padding: .4rem .6rem;
+    gap: 1em;
+    margin: 0 auto;
+}
+.home-body .top-nav::before, .home-body .top-nav::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(90deg, transparent, #b89154);
+}
+.home-body .top-nav::after {transform: scaleX(-1);}
+
 .home-body .nav-brand {
     background: none;
     backdrop-filter: none;
@@ -22,82 +39,63 @@
     background: var(--shade);
     border: 1px solid var(--fillet);
     max-width: calc(100vw - 3rem);
-    left: 0;
+    left: 50%;
+    transform: translateX(-50%);
 }
 .home-body .nav-brand-container .dropdown-item {color: #f4e8c9;}
+/* Original Higgsfield artwork using the supplied Book of Hours and
+   illumination studies. Each viewport gets one complete four-sided frame.
+   Keep the type live and let the opening grow if text is enlarged. */
 .home-body .main-hero {
-    padding: clamp(.67rem,1.3vw,1.35rem);
-    isolation: isolate;
-    color: #352717;
-    background: url("vellum.svg"), radial-gradient(ellipse,#fffcf1 40%,#f7eedc 78%,#ede0c8);
-    box-shadow: inset 0 -1px #bea77d;
+    margin: 0 auto;
+    padding: 0;
+    width: min(98%,var(--leaf-width));
+    container-type: inline-size;
+    background: none;
+    box-shadow: none;
+    color: #382415;
 }
 .frontispiece {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.45cqi;
     width: 100%;
-    position: relative;
-    padding: clamp(2.8rem,4.1vw,3.9rem) 1rem clamp(1.45rem,3vw,2.5rem);
-    border: 1px solid #a05038;
-    outline: 1px solid #bd944c;
-    outline-offset: -.3rem;
+    aspect-ratio: 1.68;
+    padding: max(11.75%, 5% + 3rem) 11%;
+    /* Omit just the outer black photographic mat, beyond the blank edge. */
+    background: url("hours-frame.webp") center / 103% 107.5% no-repeat;
 }
-/* French Book of Hours, Met 2003.493, public domain. The manuscript
-   stays at its natural proportions. Each side shows just the penwork.
-   https://www.metmuseum.org/art/collection/search/475399 */
-.frontispiece::before, .frontispiece::after {
-    position: absolute;
-    content: "";
-    top: 54%;
-    transform: translateY(-50%);
-    z-index: -1;
-    width: clamp(4rem,8.4vw,8.2rem);
-    pointer-events: none;
-    mix-blend-mode: multiply;
-    filter: brightness(1.09) contrast(1.08);
-    mask-image: linear-gradient(to bottom,transparent,#000 5% 94%,transparent),
-                linear-gradient(to right,transparent,#000 12% 94%,transparent);
-    mask-composite: intersect;
-}
-.frontispiece::before {
-    left: max(1.4%, (100% - 85rem) / 2);
-    aspect-ratio: 99 / 350;
-    background: url("hours-left.webp") 6.9% 31% / 438.38% auto no-repeat;
-}
-.frontispiece::after {
-    right: max(1.4%, (100% - 85rem) / 2);
-    aspect-ratio: 99 / 350;
-    background: url("hours-right.webp") 91.6% 31% / 435.35% auto no-repeat;
-}
-.home-body .hero-content {display: flex; flex-direction: column; align-items: center; margin: 0 auto; width: 77%;}
-/* Original ornament generated with Higgsfield for this cover only. */
-.home-body .hero-content::before {
-    display: block;
-    content: "";
-    width: min(29rem, 42vw);
-    aspect-ratio: 1536/232;
-    margin: 0 auto clamp(.9rem,1.4vw,1.25rem);
-    background: url("bird-and-strawberries.webp") center 51% / 100% auto no-repeat;
-    mix-blend-mode: multiply;
-    filter: brightness(1.17) contrast(1.14);
-    mask-image: linear-gradient(transparent,#000 8% 92%,transparent),
-                linear-gradient(to right,transparent,#000 5% 95%,transparent);
-    mask-composite: intersect;
-}
+.home-body .hero-content {width: 100%; text-align: center;}
 .home-body .hero-content h1 {
     margin: 0;
-    color: #36251b;
-    font: 700 clamp(2.25rem,4.64vw,4.45rem)/1.15 var(--font-heading);
-    letter-spacing: -.04em;
-    text-wrap: balance;
+    color: #302219;
+    font: 700 clamp(2.04rem,4.65cqi,4rem)/1.16 var(--font-heading);
+    letter-spacing: -.045em;
     text-shadow: none;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
 }
-.home-body .hero-content h1::first-letter {color: #912e20;}
+.home-body .hero-content h1::first-letter {color: #902e1f;}
 .home-body .hero-content p {
-    margin: .8em auto 1.25em;
+    margin: .59em auto 0;
     opacity: 1;
-    font: italic 400 clamp(1.02rem,1.49vw,1.32rem)/1.55 var(--font-heading);
-    color: #783426;
+    font: italic 400 clamp(1rem,1.52cqi,1.38rem)/1.48 var(--font-heading);
+    color: #782d1d;
     text-wrap: balance;
 }
+.home-body .pilgrimage {
+    display: block;
+    width: 66%;
+    height: auto;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    mix-blend-mode: darken;
+}
+
 .home-body .hero-buttons {display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 1em;}
 .home-body .cover-action {
     display: inline-flex;
@@ -132,15 +130,6 @@
 }
 .home-body .cover-action:hover {background-color: #f1dfb7;}
 .home-body .cover-action:first-child:hover {background-color: #102a3e;}
-/* Ezra Winter, Chaucer mural. Photo by Carol M. Highsmith, Library of
-   Congress, https://www.loc.gov/pictures/item/2007687191/ */
-.pilgrimage {
-    width: min(75%,64rem);
-    aspect-ratio: 1024/263;
-    margin: clamp(1.65rem,2.6vw,2.45rem) auto 0;
-    background: url("../../OER%20Images/north-reading-room-east-wall-detail-of-mural-by-ezra-winter-illustrating-the-a24eb1-1024.jpg") center 78% / 100% auto no-repeat;
-    box-shadow: inset 0 0 0 1px #53351d,0 0 0 2px #b38a3f,0 0 0 3px #782d1e,0 0 0 6px #f9eac5,0 0 0 7px #985232;
-}
 /* Dedication */
 .home-body.illuminated main {max-width: 72rem; margin: 0 auto; padding: 0 clamp(1rem,4vw,3.75rem) 3rem;}
 .home-body .welcome-section {
@@ -201,7 +190,8 @@
 /* Contents. Retain the existing accordion buttons and reading order. */
 .illuminated .accordion {
     display: grid;
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: auto minmax(0,1fr) auto;
+    overflow-wrap: anywhere;
     align-items: center;
     gap: clamp(.95rem,2.2vw,2.2rem);
     text-align: start;
@@ -347,30 +337,43 @@
 .illuminated .biblio-link a:hover {background: #fcf0d7; text-decoration: underline;}
 .home-body .site-footer {padding: 1.6rem 5vw; background: #f1ecdf; font-size: .95rem; line-height: 1.6;}
 @media (max-width: 900px) {
-    .frontispiece {padding-top: 3.65rem;}
-    .home-body .hero-content h1 {font-size: clamp(2.15rem,5.45vw,3.1rem);}
-    .home-body .hero-content p {font-size: clamp(.98rem,1.9vw,1.15rem);}
-    .pilgrimage {width: 74%;}
     .home-body .nav-brand {font-size: .83rem;}
+    .home-body .cover-action {padding: .64em 1em; font-size: .88rem; min-height: 2.75rem;}
+}
+@media (max-width: 600px) {
+    .home-body .top-nav {padding: .25rem .5rem;}
+    .home-body .nav-brand {font-size: .85rem; padding: .65rem .25rem;}
+    .frontispiece {
+        background-image: url("hours-portrait.webp");
+        background-size: 110% 105%;
+        background-position: 55% center;
+        aspect-ratio: .704;
+        padding: max(17%,4.25rem) 17%;
+        gap: 4cqi;
+    }
+    .home-body .hero-content h1 {font-size: clamp(1.6rem,8.4cqi,3.5rem); line-height: 1.16;}
+    .home-body .hero-content p {font-size: clamp(.94rem,3.8cqi,1.26rem); margin-top: .8em;}
+    .home-body .hero-buttons {gap: .5rem; width: 100%;}
+    .home-body .cover-action {font-size: clamp(.76rem,3.15cqi,1rem); padding: .7em .62em;}
+    .cover-action::after {display: none;}
+    .home-body .pilgrimage {width: 100%;}
+}
+@media (min-width: 461px) and (max-width: 600px) {
+    .frontispiece {aspect-ratio: .81;}
+}
+@media (min-width: 601px) and (max-width: 820px) {
+    .frontispiece {padding-block: max(13.7%, 5% + 3rem);}
+    .home-body .hero-content h1 {font-size: 4.95cqi;}
+    .home-body .hero-content p {font-size: .94rem;}
 }
 @media (max-width: 680px) {
-    .home-body .top-nav {padding: 1.18rem 1.45rem;}
-    .home-body .nav-brand {font-size: .79rem; padding: .35rem .25rem;}
-    .frontispiece::before, .frontispiece::after {display: none;}
-    .home-body .hero-content {width: 100%;}
-    .home-body .hero-content::before {width: min(71vw,17rem); margin-bottom: .66rem;}
-    .home-body .hero-content h1 {font-size: clamp(2rem,8.7vw,3.2rem); max-width: 11em; line-height: 1.14;}
-    .home-body .hero-content p {font-size: 1rem; margin: .72em 0 1.15em;}
-    .home-body .hero-buttons {gap: .5rem; width: 100%;}
-    .home-body .cover-action {font-size: clamp(.76rem,3.4vw,.94rem); padding: .72em .85em; min-height: 2.7rem;}
-    .cover-action::after {display: none;}
-    .pilgrimage {width: 97%;}
+
     .home-body .welcome-section {padding-inline: .3rem;}
     .home-body .welcome-section p {line-height: 1.76;}
     .rubric-initial {font-size: 2.48em;}
     .home-body .advanced-link {margin-bottom: 1.8rem;}
     .illuminated .accordion {padding: .7em .72em; gap: .65em; font-size: clamp(1.15rem,5vw,1.5rem); }
-    .illuminated .accordion::before {width: 2.38em;}
+    .illuminated .accordion::before {width: min(2.38em,13vw);}
     .illuminated .accordion::after {width: 1.08em;}
     .volume-part {font-size: .64em;}
     .illuminated .panel .module-card {display: block; padding: .95rem 0;}
@@ -382,7 +385,8 @@
     .illuminated .panel .index-intro {border-bottom: 0;}
 }
 @media print {
-    .home-body .top-nav, .home-body .hero-buttons, .home-body .advanced-link, .pilgrimage {display: none;}
+    .home-body .top-nav, .home-body .hero-buttons, .home-body .advanced-link, .home-body .pilgrimage {display: none;}
+    .frontispiece {padding: 0; aspect-ratio: auto; background: none;}
     .home-body .main-hero, .illuminated .accordion {background: white; color: black; border: 0; outline: 0; box-shadow: none;}
     .home-body .hero-content h1, .home-body .hero-content p, .volume-part {color: black; text-shadow: none;}
     .illuminated .panel[hidden] {display: block;}
