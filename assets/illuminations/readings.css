@@ -131,25 +131,12 @@
     font: 700 1.85em/1 var(--font-heading);
 }
 [data-work="gilgamesh"] .verse header ul {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    align-items: center;
     padding: .9em 2%;
     list-style: none;
     border-block: 1px solid var(--hair);
     background: linear-gradient(95deg,var(--wash),transparent);
 }
 [data-work="gilgamesh"] .verse header li {margin: 0; padding-inline: .45em;}
-[data-work="gilgamesh"] .verse header li:first-child {grid-row: span 2;}
-[data-work="gilgamesh"] .verse header img {
-    display: block;
-    width: 3.7em;
-    max-height: 5em;
-    object-fit: contain;
-    margin: 0;
-    border: 1px solid var(--hair);
-    border-radius: 0;
-}
 [data-work="gilgamesh"] .verse section > p:nth-child(2) {color: var(--rubric);}
 [data-work="gilgamesh"] .verse section h3 + p {color: var(--binding);}
 [data-work="inferno"] .prose h2 + p + p {color: var(--rubric);}
@@ -446,64 +433,54 @@
     .reading-leaf .edition-plate figcaption {text-align: center; text-wrap: balance;}
 }
 
-/* Each opening pairs the title with one object or page. Show a detail
-   in the frame and keep the full local image behind the link. */
+/* Manuscripts and objects are reproduced in full. The measured image,
+   not a fixed-height cutout, determines the depth of each opening. */
 @media screen {
     .reading-leaf main > .page-header {
-        --opening-width: 39%;
-        --image-side: 2;
-        --type-side: 1;
+        --plate-width: 39%;
         display: grid;
-        grid-template-columns: minmax(0,1fr) var(--opening-width);
+        grid-template-columns: minmax(0, 1fr) var(--plate-width);
         align-items: center;
         column-gap: 6%;
-        padding: 1.35em .5em;
-        border-block: 1px solid #b5905e;
+        padding: 1.45em .55em;
+        border-block: 3px double #b79965;
         margin-bottom: 1.45em;
     }
     .reading-leaf main > .page-header h2 {
-        grid-column: var(--type-side);
-        grid-row: 1;
+        grid-area: 1 / 1;
         align-self: end;
         color: var(--binding);
         border: 0;
         padding: 0;
-        font-size: clamp(1.52rem,4.7cqi,2.3rem);
+        font-size: clamp(1.52rem,4.6cqi,2.3rem);
         line-height: 1.3;
         text-align: left;
+        text-wrap: balance;
     }
     .reading-leaf .opening-piece {display: contents;}
     .reading-leaf .opening-detail {
-        grid-column: var(--image-side);
-        grid-row: 1 / 3;
+        grid-area: 1 / 2 / 3 / 3;
         display: block;
-        position: relative;
-        width: 100%;
-        aspect-ratio: var(--frame);
-        overflow: hidden;
+        justify-self: center;
+        width: fit-content;
+        max-width: 100%;
         outline: 1px solid #9d672b;
         outline-offset: 3px;
         cursor: zoom-in;
-        background: #f4ead5;
         margin: 3px 0;
     }
     .reading-leaf .opening-detail img {
         display: block;
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: var(--scale,100%);
-        max-width: none;
+        width: auto;
         height: auto;
-        max-height: none;
-        transform: translate(var(--offset-x,0),var(--offset-y,0));
-        margin: 0;
+        max-width: 100%;
+        max-height: 22rem;
+        margin: 0 auto;
         border-radius: 0;
         box-shadow: none;
     }
     .reading-leaf .opening-piece figcaption {
-        grid-column: var(--type-side);
-        grid-row: 2;
+        grid-area: 2 / 1;
         align-self: start;
         text-align: left;
         font: italic .94rem/1.55 var(--font-heading);
@@ -527,24 +504,16 @@
         outline-offset: 4px;
     }
     .reading-leaf .opening-piece small a:hover {text-decoration-color: currentColor;}
-    .reading-leaf[data-work="popol-vuh"] main > .page-header {--opening-width: 23%;}
-    .reading-leaf[data-work="inferno"] main > .page-header {--opening-width: 26%;}
-    .reading-leaf[data-work="medea"] main > .page-header {--opening-width: 31%;}
-    .reading-leaf:is([data-work="don-quixote"],[data-work="hamlet"]) main > .page-header {--opening-width: 20%;}
-    .reading-leaf[data-work="wife-of-bath"] main > .page-header {--opening-width: 28%;}
-    .reading-leaf:is([data-work="beowulf"],[data-work="song-of-roland"],[data-work="one-thousand-nights"]) main > .page-header {--opening-width: 44%;}
-    .reading-leaf:where([data-work="don-quixote"],[data-work="wife-of-bath"]) .opening-detail {
+    /* Give landscape objects room for the details mentioned in the captions. */
+    .reading-leaf:is([data-work="works-and-days"],[data-work="gilgamesh"],[data-work="iliad"],[data-work="bhagavad-gita"]) main > .page-header {
+        --plate-width: 49%;
+    }
+    .reading-leaf[data-work="wife-of-bath"] .opening-detail {
         outline-color: transparent;
         mix-blend-mode: multiply;
     }
-    .reading-leaf:is([data-work="inferno"],[data-work="iliad"],[data-work="medea"],[data-work="city-of-ladies"],[data-work="popol-vuh"]) main > .page-header {
-        --image-side: 1;
-        --type-side: 2;
-        grid-template-columns: var(--opening-width) minmax(0,1fr);
-    }
-    /* Keep full-width reading controls below their title. */
     .reading-leaf .page-header + .reading-guide {border-top: 0; padding-top: 0;}
-    @container heading (width < 31rem) {
+    @container heading (width < 32rem) {
         .reading-leaf main > .page-header h2,
         .reading-leaf .opening-piece figcaption,
         .reading-leaf .opening-piece .opening-detail {
@@ -558,14 +527,58 @@
             font-size: clamp(1.45rem,6.3cqi,1.85rem);
         }
         .reading-leaf .opening-piece .opening-detail {
-            width: min(calc(var(--opening-width) * 1.84),17rem);
             grid-row: 2;
-            justify-self: center;
+            max-width: min(100%, 23rem);
         }
+        .reading-leaf .opening-detail img {max-height: clamp(14rem,68cqi,18rem);}
         .reading-leaf .opening-piece figcaption {grid-row: 3; font-size: .89rem; margin-top: 1em;}
         .reading-leaf .opening-piece small {margin-top: .3em;}
     }
+    [data-work="city-of-ladies"] .closing-rule {
+        display: block;
+        width: min(100%, 36rem);
+        margin-inline: auto;
+        border-block-start: 3px double var(--gilt);
+    }
+    [data-work="gilgamesh"] .statue-plate {
+        text-align: center;
+        text-indent: 0;
+    }
+    [data-work="gilgamesh"] .statue-plate a {display: inline-block; max-width: 100%;}
+    [data-work="gilgamesh"] .statue-plate img {
+        display: block;
+        margin: 1em auto;
+        width: 20rem;
+        height: auto;
+        max-width: calc(100% - 10px);
+        border-radius: 0;
+        outline: 1px solid var(--gilt);
+        outline-offset: 3px;
+    }
+    /* Keep Doré's smaller tailpieces at their engraved size while letting
+       broad scenes use the available column on a phone. */
+    [data-work="don-quixote"] .prose .fig {min-width: min(94%, 30rem);}
+    [data-work="don-quixote"] .fig > img {max-width: max-content; margin: 0 auto;}
+    [data-work="don-quixote"] .fig + p:has(img[alt="Full Size"]) {
+        line-height: 1;
+        text-indent: 0;
+        margin: .25em auto 1.4em;
+    }
+    [data-work="don-quixote"] .fig + p a:has(img[alt="Full Size"]) {
+        display: inline-block;
+        max-width: 2.75rem;
+        height: 2.25rem;
+        vertical-align: middle;
+        cursor: zoom-in;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235c201f' stroke-linecap='round' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15 15l6.5 6.5M7 10h6m-3-3v6'/%3E%3C/svg%3E") center / 1.35rem no-repeat;
+    }
+    /* Keep Gutenberg's Full Size links and accessible label. */
+    [data-work="don-quixote"] .fig + p img[alt="Full Size"] {
+        margin: 0;
+        opacity: 0;
+    }
 }
+
 @media print {
     .reading-leaf .opening-piece {display: none;}
 }

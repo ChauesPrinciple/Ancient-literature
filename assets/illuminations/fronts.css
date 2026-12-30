@@ -60,46 +60,56 @@
     color: var(--rubric);
 }
 
-/* One original manuscript illustration per chapter. The linked image
-   retains the margins and proportions of the digitised source. */
+/* The three walls. The whole painted frame scales with its scene, as on
+   the introduction page. Keep the title and navigation in live type. */
 .chapter-front > .page-header {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 39%;
-    align-items: center;
-    padding: clamp(.65rem, 2.6%, 1.4rem);
-    border: 1px solid #a05738;
-    outline: 1px solid #c4a05a;
-    outline-offset: -5px;
-    background: url("vellum.svg"), #fbf4e2;
+    text-align: center;
     break-inside: avoid;
 }
-.lesson.chapter-front > .page-header h2 {
+.chapter-front .frontispiece {
     display: block;
+    cursor: zoom-in;
+    mix-blend-mode: multiply;
+}
+.chapter-front .frontispiece img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border-radius: 0;
+}
+.lesson.chapter-front > .page-header h2 {
     color: var(--binding);
-    padding: .8em 2cqi;
-    text-align: center;
-    font-size: clamp(1.48rem, 6.2cqi, 3.1rem);
+    padding: .46em 0 .42em;
+    font-size: clamp(2rem, 6cqi, 3rem);
+    border-bottom: 3px double #b79965;
 }
 .chapter-front > .page-header h2 span:first-child {
-    display: block;
-    color: #853121;
-    font: 700 clamp(.8rem,2.08cqi,1.08rem)/1.5 var(--font-display);
-    letter-spacing: .056em;
-    margin-bottom: .56em;
+    color: var(--rubric);
+    font: 700 clamp(.8rem, 2cqi, 1rem)/1.55 var(--font-display);
+    letter-spacing: .07em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .85em;
+    margin-bottom: .18em;
 }
-.chapter-front > .page-header h2::after {
+.chapter-front > .page-header h2 span:first-child::before,
+.chapter-front > .page-header h2 span:first-child::after {
     content: "";
-    display: block;
-    width: 70%;
-    height: .55em;
-    margin: .45em auto 0;
-    background: var(--flourish) center / contain no-repeat;
-
+    width: min(12cqi, 6rem);
+    border-bottom: 1px solid var(--gilt);
 }
+.chapter-front > .page-header h2 span:last-child {display: block;}
+
+/* Place the linked folios beside the text they illuminate. */
 .chapter-front .chapter-window {
     display: block;
+    width: min(76%, 16rem);
+    margin: 1.5em auto;
     outline: 1px solid #985d37;
-    outline-offset: 2px;
+    outline-offset: 3px;
+    break-inside: avoid;
 }
 .chapter-front .chapter-window img {
     display: block;
@@ -108,56 +118,23 @@
     border-radius: 0;
     margin: 0;
 }
-.chapter-front .chapter-window:is(:hover, :focus-visible) {
+.chapter-front :is(.frontispiece,.chapter-window):is(:hover,:focus-visible) {
     outline: 2px solid var(--binding);
     outline-offset: 4px;
 }
-/* Different conventions of ornament on the chapter leaves. */
-.chapter-front[data-book="drive"] > .page-header h2::after {
-    height: .62em;
-    background: var(--flourish) center / contain no-repeat;
-    border-block: 2px dotted #9a3a266b;
-    padding: .15em 0;
-    width: 57%;
-    box-sizing: content-box;
-}
-/* Animal interlace, TCD MS 57, f. 192v, upper second register.
-   https://commons.wikimedia.org/wiki/File:Book_of_Durrow_folio_192v.png */
-.chapter-front[data-book="warrior"] > .page-header h2::after {
-    width: min(65%,14rem);
-    aspect-ratio: 275/73;
-    height: auto;
-    background: url("durrow-192v.webp") 59.7% 22.7% / 138.18% auto no-repeat;
-    outline: 1px solid #91652b;
-    outline-offset: 2px;
-}
-.chapter-front[data-book="women"] > .page-header h2::after {
-    width: 75%;
-    height: auto;
-    aspect-ratio: 355/16;
-    background: url("christine-and-isabeau.jpg") center top / 138% auto no-repeat;
-    mix-blend-mode: multiply;
-}
-/* The initial N opens the page. The Queen's presentation is a wider scene. */
-.chapter-front[data-book="drive"] > .page-header {grid-template-columns: 36% minmax(0,1fr);}
-.chapter-front[data-book="drive"] .chapter-window {grid-area: 1 / 1;}
-.chapter-front[data-book="women"] > .page-header {grid-template-columns: minmax(0,1fr) 46%;}
-@container front (width < 31rem) {
-    .lesson.chapter-front > .page-header h2 {
-        grid-column: 1 / -1;
-        font-size: clamp(1.5rem, 7.6cqi, 2rem);
-        padding: .25em 0 .5em;
+@container discourse (width >= 36rem) {
+    .chapter-front .chapter-window {
+        float: right;
+        width: 32%;
+        margin: .4em .28em 1em 1.65em;
     }
-    .lesson.chapter-front[data-book] .chapter-window {
-        grid-area: 2 / 1 / 3 / -1;
-        justify-self: center;
-        width: min(60%, 12rem);
-        margin-bottom: .45em;
-    }
-    .lesson.chapter-front[data-book="women"] .chapter-window {width: min(78%, 15rem);}
-    .chapter-front > .page-header h2 span:first-child {font-size: .78rem; letter-spacing: .025em; margin-bottom: .24em;}
-    .chapter-front > .page-header h2::after {content: none;}
+    .chapter-front[data-book="women"] .chapter-window {width: 39%;}
 }
+@media print {
+    .chapter-front .frontispiece {max-width: 32rem; margin-inline: auto;}
+}
+
+
 
 .lesson.chapter-front > .page-header + .classwork-link {
     max-width: 75ch;
@@ -174,6 +151,16 @@
     font-size: 1.125rem;
 }
 .chapter-front .classwork-link a {color: var(--rubric); text-decoration: underline; text-underline-offset: .22em;}
+@media (max-width: 420px), (min-width: 769px) and (max-width: 920px) {
+    .lesson.chapter-front > .page-header + .classwork-link {
+        flex-direction: column;
+        justify-content: center;
+        gap: .12em;
+        font-size: 1rem;
+        text-align: center;
+    }
+}
+
 .chapter-front .drop-cap {
     display: grid;
     place-items: center;
@@ -419,7 +406,6 @@
         min-height: 0;
     }
     .lesson.chapter-front .drop-cap {min-width: 0; margin-right: .15em;}
-    .lesson.chapter-front > .page-header h2::after {display: none;}
 }
 
 /* On narrow pages the two destination links already stack. Give each a full row. */
@@ -430,20 +416,40 @@
     }
 }
 
-/* Reproduce the existing plates at their original proportions. */
-.chapter-leaflet :is(figure, p) > img[src*="assets/media/"] {
-    box-shadow: 0 0 0 3px var(--bg-parchment), 0 0 0 4px #bda06a, 0 .5rem 1rem #3616071a;
-    margin-block: .3rem;
-    vertical-align: middle;
+/* Plates in the lessons share the reading pages' warm rule. Limit the
+   actual image, so even a narrow portrait keeps its full composition. */
+.chapter-leaflet :is(figure, p, .banner-image) > img[src*="assets/"]:not([src$=".svg"]) {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: calc(100% - 10px);
+    max-height: 28rem;
+    margin: .55rem auto;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    outline: 1px solid #9d672b;
+    outline-offset: 3px;
 }
-.chapter-leaflet p:has(> img[src*="assets/media/"]) {margin-bottom: .7rem;}
-.chapter-leaflet .prose .caption, .chapter-leaflet figcaption {
+.chapter-leaflet :is(p,figure):has(> img[src*="assets/"]) {text-align: center;}
+.chapter-leaflet p:has(> img[src*="assets/"]) {margin-bottom: .85em;}
+.chapter-leaflet > .banner-image {
+    max-width: 75ch;
+    font-size: 1.125rem;
+    margin-bottom: 1.9em;
+    break-inside: avoid;
+}
+.chapter-leaflet > .banner-image img {object-fit: contain;}
+.chapter-leaflet :is(.caption,figcaption), .chapter-leaflet > .banner-image p {
     font: italic .9rem/1.6 var(--font-heading);
     color: #5f4936;
+    text-align: center;
+    text-indent: 0;
     text-wrap: balance;
     margin-inline: auto;
     max-width: 62ch;
 }
+
 .chapter-leaflet .gita-plates {
     display: grid;
     grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr));
