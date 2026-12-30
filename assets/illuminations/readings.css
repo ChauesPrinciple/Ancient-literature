@@ -433,33 +433,65 @@
     .reading-leaf .edition-plate figcaption {text-align: center; text-wrap: balance;}
 }
 
-/* Manuscripts and objects are reproduced in full. The measured image,
-   not a fixed-height cutout, determines the depth of each opening. */
+/* Fourteen illuminated openings. The illustrated scene and its four
+   borders scale as a single print. Keep the historical object and its
+   original caption together, distinct from the new artwork. */
+.reading-frontispiece, .reading-frontispiece img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+.reading-frontispiece {cursor: zoom-in; mix-blend-mode: multiply;}
+/* Let the pale vellum around the Acheron miniature blend with the page. */
+[data-work="inferno"] .reading-frontispiece img {filter: brightness(1.13);}
+/* Keep the fine bronze engraving legible against its black ground. */
+[data-work="beowulf"] .reading-frontispiece img {filter: brightness(1.45) contrast(1.15);}
+.reading-leaf .page-header :is(.reading-frontispiece,.opening-detail):is(:focus-visible,:hover) {
+    outline: 2px solid var(--rubric);
+    outline-offset: 3px;
+}
 @media screen {
-    .reading-leaf main > .page-header {
-        --plate-width: 39%;
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) var(--plate-width);
-        align-items: center;
-        column-gap: 6%;
-        padding: 1.45em .55em;
-        border-block: 3px double #b79965;
-        margin-bottom: 1.45em;
-    }
     .reading-leaf main > .page-header h2 {
-        grid-area: 1 / 1;
-        align-self: end;
-        color: var(--binding);
-        border: 0;
-        padding: 0;
-        font-size: clamp(1.52rem,4.6cqi,2.3rem);
-        line-height: 1.3;
-        text-align: left;
+        padding: .52em 0 .25em;
+        border: none;
+    }
+    .reading-leaf .historical-plate {
+        margin: 0;
+        border: none;
+        border-bottom: 3px double #b79965;
+        padding: 0 0 .35em;
+        text-align: center;
+    }
+    .reading-leaf .historical-plate > summary {
+        display: list-item;
+        list-style-position: inside;
+        cursor: pointer;
+        font: 700 .96rem/1.55 var(--font-body);
+        color: var(--rubric);
+        padding: .6em .25em;
+        margin: 0 auto;
+        width: fit-content;
+        max-width: 100%;
         text-wrap: balance;
     }
-    .reading-leaf .opening-piece {display: contents;}
+    .reading-leaf .historical-plate > summary::marker {font-size: .77em;}
+    .reading-leaf .historical-plate > summary:is(:focus-visible,:hover) {
+        text-decoration: underline;
+        text-underline-offset: .2em;
+    }
+    .reading-leaf .opening-piece {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center;
+        gap: 1.6em;
+        margin: .4em 0 .65em;
+        padding: 1.4em .5em .4em;
+        border-top: 1px solid var(--hair);
+    }
     .reading-leaf .opening-detail {
-        grid-area: 1 / 2 / 3 / 3;
         display: block;
         justify-self: center;
         width: fit-content;
@@ -480,12 +512,10 @@
         box-shadow: none;
     }
     .reading-leaf .opening-piece figcaption {
-        grid-area: 2 / 1;
-        align-self: start;
         text-align: left;
         font: italic .94rem/1.55 var(--font-heading);
         text-wrap: pretty;
-        margin: .85em 0 0;
+        margin: 0;
         color: #583b28;
     }
     .reading-leaf .opening-piece small {
@@ -499,40 +529,16 @@
         text-underline-offset: .2em;
         text-decoration-color: #a78045;
     }
-    .reading-leaf .opening-detail:is(:hover,:focus-visible) {
-        outline: 2px solid var(--rubric);
-        outline-offset: 4px;
-    }
     .reading-leaf .opening-piece small a:hover {text-decoration-color: currentColor;}
-    /* Give landscape objects room for the details mentioned in the captions. */
-    .reading-leaf:is([data-work="works-and-days"],[data-work="gilgamesh"],[data-work="iliad"],[data-work="bhagavad-gita"]) main > .page-header {
-        --plate-width: 49%;
-    }
     .reading-leaf[data-work="wife-of-bath"] .opening-detail {
         outline-color: transparent;
         mix-blend-mode: multiply;
     }
     .reading-leaf .page-header + .reading-guide {border-top: 0; padding-top: 0;}
     @container heading (width < 32rem) {
-        .reading-leaf main > .page-header h2,
-        .reading-leaf .opening-piece figcaption,
-        .reading-leaf .opening-piece .opening-detail {
-            grid-column: 1 / -1;
-            text-align: center;
-            text-wrap: balance;
-        }
-        .reading-leaf main > .page-header h2 {
-            grid-row: 1;
-            margin: 0 auto .7em;
-            font-size: clamp(1.45rem,6.3cqi,1.85rem);
-        }
-        .reading-leaf .opening-piece .opening-detail {
-            grid-row: 2;
-            max-width: min(100%, 23rem);
-        }
-        .reading-leaf .opening-detail img {max-height: clamp(14rem,68cqi,18rem);}
-        .reading-leaf .opening-piece figcaption {grid-row: 3; font-size: .89rem; margin-top: 1em;}
-        .reading-leaf .opening-piece small {margin-top: .3em;}
+        .reading-leaf .opening-piece {grid-template-columns: 1fr; gap: 1.15em;}
+        .reading-leaf .opening-detail img {max-height: clamp(14rem,72cqi,18rem);}
+        .reading-leaf .opening-piece figcaption {text-align: center; text-wrap: balance;}
     }
     [data-work="city-of-ladies"] .closing-rule {
         display: block;
@@ -580,5 +586,6 @@
 }
 
 @media print {
-    .reading-leaf .opening-piece {display: none;}
+    .reading-leaf .historical-plate {display: none;}
+    .reading-frontispiece {max-width: 30rem; margin-inline: auto;}
 }
