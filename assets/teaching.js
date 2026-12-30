@@ -2,22 +2,21 @@
    This is a reading-interface preference. The HTML is still accessible. */
 (() => {
     'use strict';
-    if (document.querySelector('script[data-text][src*="margins.js"]')) return;
+    if (document.body.classList.contains('reading-leaf') ||
+        document.querySelector('script[data-text][src*="margins.js"]')) return;
 
     const roots = [...document.querySelectorAll([
-        'main.lesson', 'main:has(.assignment-sheet, .prompt-requirement)',
-        '.welcome-section', 'main:has(.glossary-list)', '#gl-work',
-        '.funnel-section', '.circle2-section', '.four-levels-section', '.type-section'
+        'main', '.home-body .main-hero', 'header.hero', '.funnel-section',
+        '.circle2-section', '.four-levels-section', '.type-section'
     ].join(','))];
     if (!roots.length) return;
 
     // Keep these selectors in step with the selectable passages in the stylesheets.
     const permitted = [
         'textarea','input','select','[contenteditable]:not([contenteditable="false"])',
-        'button','nav','footer','.classwork-link','.source-credit','[data-excerpt]',
-        '.stanza > p','.hero-quote','#gl-report','#gl-code','#gl-tools',
-        '#gl-work blockquote','#gl-work .gl-chart','#gl-work .gl-result',
-        'script','style','svg','.glossary-tooltip'
+        'button','nav','footer','.source-credit','[data-excerpt]','.citation','.bib-entries',
+        '.stanza > p','.hero-quote','#gl-code','#gl-work blockquote','#gl-work .gl-chart',
+        '#gl-work .gl-result h3','#gl-work .gl-send b','script','style','svg'
     ].join(',');
     const editable = el => el && (el.isContentEditable || el.matches?.('input,textarea,select'));
     const guarded = el => el && !el.closest(permitted) && roots.some(root => root.contains(el));
@@ -43,6 +42,11 @@
         return false;
     };
 
+    // Some browsers initiate drag selection on nested links or styled spans.
+    document.addEventListener('selectstart', event => {
+        const el = event.target.nodeType === Node.TEXT_NODE ? event.target.parentElement : event.target;
+        if (el instanceof Element && guarded(el)) event.preventDefault();
+    }, true);
     document.addEventListener('copy', event => {
         if (editable(event.target) || editable(document.activeElement)) return;
         if (selectedTeachingText()) event.preventDefault();

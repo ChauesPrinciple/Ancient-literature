@@ -205,6 +205,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const escapeRegExp = (string) => string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
         const pattern = new RegExp(`\\b(${terms.map(escapeRegExp).join('|')})\\b`, 'gi');
 
+        let tipNumber = 0;
         nodesToReplace.forEach(node => {
             let content = node.nodeValue;
             const fragment = document.createDocumentFragment();
@@ -236,6 +237,10 @@ document.addEventListener('DOMContentLoaded', function () {
                     // Tooltip
                     const tooltip = document.createElement('span');
                     tooltip.className = 'glossary-tooltip';
+                    tooltip.id = 'glossary-definition-' + (++tipNumber);
+                    span.setAttribute('aria-describedby', tooltip.id);
+                    span.setAttribute('aria-controls', tooltip.id);
+                    span.setAttribute('aria-expanded', 'false');
                     tooltip.innerHTML = `<strong>${termKey}</strong><br>${glossaryData[termKey]}`;
                     span.appendChild(tooltip);
 
@@ -259,11 +264,24 @@ document.addEventListener('DOMContentLoaded', function () {
         function placeTip(term) {
             const tip = term.querySelector('.glossary-tooltip');
             if (!tip) return;
+            tip.classList.remove('below', 'scrollable');
+            tip.style.maxHeight = '';
+            tip.scrollTop = 0;
             tip.style.marginLeft = '';
             tip.style.removeProperty('--tip-shift');
             if (getComputedStyle(tip).position !== 'absolute') return;
             const r = tip.getBoundingClientRect();
             if (!r.width) return;
+            if (r.top < 8) {
+                const box = term.getBoundingClientRect();
+                const below = innerHeight - box.bottom;
+                tip.classList.toggle('below', below > box.top);
+                const space = Math.max(box.top, below) - 10;
+                if (r.height > space) {
+                    tip.style.maxHeight = space + 'px';
+                    tip.classList.add('scrollable');
+                }
+            }
             const vw = document.documentElement.clientWidth;
             let dx = 0;
             if (r.right > vw - 8) dx = vw - 8 - r.right;
@@ -273,42 +291,56 @@ document.addEventListener('DOMContentLoaded', function () {
                 tip.style.setProperty('--tip-shift', (-dx) + 'px');
             }
         }
-        ['mouseover', 'focusin'].forEach(function (type) {
-            document.body.addEventListener(type, function (e) {
-                const term = e.target.closest && e.target.closest('.glossary-term');
-                if (term && !term.contains(e.relatedTarget)) placeTip(term);
-            });
-        });
-
-        // Mobile Support: Toggle on click
-        document.body.addEventListener('click', function (e) {
+        // Hover previews the definition. A click or keyboard activation pins it.
+        // Closing must also work while the term still has focus or hover.
+        let shown = null, pinned = false;
+        const canHover = matchMedia('(hover: hover) and (min-width: 769px)');
+        function closeTip() {
+            if (!shown) return;
+            shown.classList.remove('active');
+            shown.setAttribute('aria-expanded', 'false');
+            shown = null;
+            pinned = false;
+        }
+        function openTip(term, pin) {
+            if (term !== shown) closeTip();
+            shown = term;
+            pinned = pin;
+            term.classList.add('active');
+            term.setAttribute('aria-expanded', 'true');
+            placeTip(term);
+        }
+        document.body.addEventListener('mouseover', e => {
             const term = e.target.closest('.glossary-term');
-            if (term) {
-                term.classList.toggle('active');
-                if (term.classList.contains('active')) placeTip(term);
-                // Hide others
-                document.querySelectorAll('.glossary-term.active').forEach(el => {
-                    if (el !== term) el.classList.remove('active');
-                });
-            } else {
-                // Click outside, close all
-                document.querySelectorAll('.glossary-term.active').forEach(el => el.classList.remove('active'));
-            }
+            if (canHover.matches && term && !term.contains(e.relatedTarget)) openTip(term, false);
         });
-
-        // Keyboard Support: Enter/Space toggles a definition, Escape dismisses all
-        document.body.addEventListener('keydown', function (e) {
+        document.body.addEventListener('mouseout', e => {
+            if (shown && !pinned && shown.contains(e.target) && !shown.contains(e.relatedTarget)) closeTip();
+        });
+        document.body.addEventListener('focusout', e => {
+            if (shown && shown.contains(e.target) && !shown.contains(e.relatedTarget)) closeTip();
+        });
+        document.body.addEventListener('click', e => {
+            const term = e.target.closest('.glossary-term');
+            if (!term || (term === shown && pinned)) closeTip();
+            else openTip(term, true);
+        });
+        document.body.addEventListener('keydown', e => {
             const term = e.target.closest('.glossary-term');
             if (term && (e.key === 'Enter' || e.key === ' ')) {
                 e.preventDefault();
-                term.classList.toggle('active');
-                document.querySelectorAll('.glossary-term.active').forEach(el => {
-                    if (el !== term) el.classList.remove('active');
-                });
-            } else if (e.key === 'Escape') {
-                document.querySelectorAll('.glossary-term.active').forEach(el => el.classList.remove('active'));
+                if (term === shown) closeTip();
+                else openTip(term, true);
+            } else if (e.key === 'Escape') closeTip();
+            else if (term && term === shown && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+                const tip = term.querySelector('.glossary-tooltip');
+                if (getComputedStyle(tip).overflowY === 'auto' && tip.scrollHeight > tip.clientHeight) {
+                    e.preventDefault();
+                    tip.scrollTop += e.key === 'ArrowDown' ? 48 : -48;
+                }
             }
         });
+        window.addEventListener('resize', closeTip);
     }
 });
 
@@ -508,9 +540,9 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 });
 
-// Only lesson and prompt pages need the instructor-text clipboard guard.
+// The fourteen primary readings keep their native selection and annotations.
 // The standalone Circle II lesson loads this same helper directly.
-if (document.currentScript && document.querySelector('main.lesson,.assignment-sheet,.prompt-requirement,.glossary-list,.welcome-section,#gl-work')) {
+if (document.currentScript && document.querySelector('body:not(.reading-leaf) main')) {
     const guard = document.createElement('script');
     guard.src = new URL('teaching.js', document.currentScript.src).href;
     document.head.appendChild(guard);

@@ -60,6 +60,52 @@
     color: var(--rubric);
 }
 
+/* Separate manuscript ornaments for the two lessons on each work.
+   Their intrinsic dimensions reserve the painted area before it loads. */
+.lesson.chapter-leaflet > .page-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 46%;
+    column-gap: 1.25em;
+    align-items: center;
+}
+.lesson.chapter-leaflet > .page-header h2 {
+    grid-area: 1 / 1;
+}
+.chapter-leaflet .page-header .lesson-ornament {
+    grid-area: 1 / 2;
+    justify-self: end;
+    display: block;
+    width: 100%;
+    max-height: 5.3em;
+    object-fit: contain;
+    object-position: right center;
+    height: auto;
+    margin: 0;
+    border: 0;
+    box-shadow: none;
+    border-radius: 0;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+}
+@container front (width < 34rem) {
+    .chapter-leaflet .page-header .lesson-ornament {
+        grid-area: 1 / 1 / 2 / -1;
+        justify-self: center;
+        width: min(86%, 20rem);
+        max-height: 4rem;
+        object-position: center;
+        margin: 0 auto .72em;
+    }
+    .lesson.chapter-leaflet > .page-header h2 {
+        grid-area: 2 / 1 / 3 / -1;
+        text-align: center;
+    }
+}
+@media print, (forced-colors: active) {
+    .lesson.chapter-leaflet > .page-header {display: block;}
+    .chapter-leaflet .page-header .lesson-ornament {display: none;}
+}
+
 /* The three walls. The whole painted frame scales with its scene, as on
    the introduction page. Keep the title and navigation in live type. */
 .chapter-front > .page-header {

@@ -191,11 +191,6 @@
 .task-leaf .prose .task-tenets {padding-left: 1.3em;}
 .task-leaf .task-tenets li {padding: .35em .5em .55em 0; border-bottom: var(--task-line);}
 .task-leaf .task-principle b:first-child {display: block; margin-bottom: .5em; color: var(--rubric);}
-@container assignment (min-width: 42.5rem) {
-    .task-films {display: grid; grid-template-columns: 1fr 1fr; gap: 1.45em;}
-    .task-films > div {display: flex; flex-direction: column; min-width: 0;}
-    .task-leaf .task-films .video-wrapper {margin: auto 0 1.55em;}
-}
 
 /* Give each article choice an independent link, without changing the sentence. */
 .task-leaf .prose .task-choices {
