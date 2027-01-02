@@ -435,3 +435,8 @@ On his say (step 1 of the course plan). `assets/glossary-assignment.js`: 22 Chap
 
 ### MLA form for citations by line (2026-12-28; backup in `backups/2026-12-28_mla-line-citations`)
 On his say ("You do not put line before the number"). In-text citations by line are numbers only: (Homer 1.34), (Hesiod 115); numbered parts come first, joined by periods, in arabic numerals. Applied to `assets/glossary-assignment.js`, `classwork/citing-by-line.html`, the Module 12 prompt, one citation in the Beowulf background and one in `glossary.html` (Metafiction area, Don Quixote link). Prose references such as "Book XIX, lines 1–73" in running sentences stay.
+
+### Atsumori added beside Hamlet in Module 10 (2027-01-02; backup in `backups/2027-01-02_atsumori-pages`)
+
+- On his say. Three new pages in `modules/module-10-atsumori/`: background and summary, text (265 numbered lines, Waley 1921 with new lines in blue), and analysis. Index keys m10-07, m10-08 and m10-09 in `assets/citations/reader.js`; margin slug `atsumori`.
+- The three Hamlet pages and the three Atsumori pages open with a choice line (`nav.play-choice`, styled at the end of `assets/style.css`). Hamlet's own text, sidebar and line numbers did not change.

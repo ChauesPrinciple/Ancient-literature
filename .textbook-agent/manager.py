@@ -174,6 +174,7 @@ MARGIN_SLUGS = {
     "modules/module-8-beowulf/03-beowulf.html": "beowulf",
     "modules/module-9-song-of-roland/03-the-song-of-roland.html": "song-of-roland",
     "modules/module-10-hamlet/03-hamlet-text.html": "hamlet",
+    "modules/module-10-atsumori/03-atsumori-text.html": "atsumori",
     "modules/module-11-medea/04-medea-text.html": "medea",
     "modules/module-12-one-thousand-and-one-nights/03-one-thousand-and-one-nights.html": "one-thousand-nights",
     "modules/module-13-the-wife-of-bath/03-the-wife-of-bath-text.html": "wife-of-bath",
@@ -284,7 +285,7 @@ def check_site() -> Report:
             r.errors.append(f"{_rel(p)}: does not load {want}")
     r.checked.append("glossary.js script tag and relative path on every shared-template page")
 
-    # 2. Margin slugs on the 14 primary-text pages, and nowhere else
+    # 2. Margin slugs on the 15 primary-text pages, and nowhere else
     for rel, slug in MARGIN_SLUGS.items():
         p = ROOT / rel
         if not p.exists():
@@ -298,8 +299,8 @@ def check_site() -> Report:
             r.errors.append(f"{rel}: Margin slug is '{m.group(1)}', expected '{slug}'")
     for p in pages:
         if _rel(p) not in MARGIN_SLUGS and "margins.js" in "".join(scans[p].links) and p.name not in STANDALONE:
-            r.warnings.append(f"{_rel(p)}: loads margins.js but is not one of the 14 primary-text pages")
-    r.checked.append("margins.js slugs on the 14 primary-text pages")
+            r.warnings.append(f"{_rel(p)}: loads margins.js but is not one of the 15 primary-text pages")
+    r.checked.append("margins.js slugs on the 15 primary-text pages")
 
     # 3. Local links and fragment anchors (grouped per page and target path)
     broken: dict[tuple[str, str], int] = {}
@@ -551,7 +552,7 @@ def check_diff() -> Report:
     # Voice scan on added lines. Authored primary texts and quoted definitions
     # legitimately contain em dashes and "sharp", so a line is flagged only if
     # its words are new (not a reflow of a line that was already there), and
-    # the 14 primary-text pages are skipped entirely.
+    # the 15 primary-text pages are skipped entirely.
     diff = _git("diff", "HEAD", "-U0")
     current = None
     removed_lines: set[str] = set()

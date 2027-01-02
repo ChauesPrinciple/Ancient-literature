@@ -45,6 +45,7 @@ A complete online academic textbook for **ENGL-2310: Early World Literature**, t
     ├── module-8-beowulf/              ← 4 files
     ├── module-9-song-of-roland/       ← 4 files
     ├── module-10-hamlet/              ← 5 files
+    ├── module-10-atsumori/            ← 3 files (the other play for Module 10)
     ├── module-11-medea/               ← 7 files
     ├── module-12-one-thousand-and-one-nights/  ← 4 files
     ├── module-13-the-wife-of-bath/    ← 4 files
@@ -88,7 +89,10 @@ A complete online academic textbook for **ENGL-2310: Early World Literature**, t
 2. Text: primary reading (often full text)
 3. Professor's Analysis: philosophical lens applied to the text
 
-Exceptions: Module 1 has 2 pages; Module 2 has 4 (two primary texts); Module 6 has 4 (Chapter Two introduction); Module 10 has 4 (the Olivier film page); Module 11 has 5 (Chapter Three introduction and the Oxford performance).
+Exceptions: Module 1 has 2 pages; Module 2 has 4 (two primary texts); Module 6 has 4 (Chapter Two introduction); Module 10 has 4 (the Olivier film page) for Hamlet and 3 for Atsumori; Module 11 has 5 (Chapter Three introduction and the Oxford performance).
+
+### Module 10: Hamlet or Atsumori
+Students read one of two plays. The Background, Text and Analysis pages of both plays open with `nav.play-choice` ("Module 10 Background: Hamlet | Atsumori"), which links to the same page for the other play. The choice stays on the page, not in the sidebar. The `note-area` class keeps it out of the line-number index.
 
 ### Class Work (moved out of the textbook on 2026-12-25)
 All discussions and the Final Work assignments live in `classwork/` and are listed under the "Class Work" tab on the home page, below Chapter III. The textbook no longer links them from module sidebars or previous/next chains; the last page of each module carries one `aside.classwork-link` to its class work (the numbering script and the project check skip that element). Each old address under `modules/` is a short forwarding page (`meta http-equiv="refresh"`), kept so links already in Brightspace still work: do not delete them. `modules/module-15-final-work/` holds forwarding pages only. Class-work pages keep their original `data-section` keys (for example `m8-05`).
@@ -276,9 +280,9 @@ Part V. The question that won't die:
 
 ## The Margin (assets/margins.js)
 
-A social-annotation layer, adapted from a prototype ("Margins Reader"), loaded on all 14 primary-text pages via one script tag: `<script src="../../assets/margins.js" data-text="SLUG"></script>` immediately after the glossary.js tag.
+A social-annotation layer, adapted from a prototype ("Margins Reader"), loaded on all 15 primary-text pages via one script tag: `<script src="../../assets/margins.js" data-text="SLUG"></script>` immediately after the glossary.js tag.
 
-**Pages carrying it (data-text slug):** popol-vuh, works-and-days, gilgamesh, inferno, don-quixote, iliad, bhagavad-gita (file is misspelled `03-the-bhagavad-ghita.html`, slug is spelled correctly), beowulf, song-of-roland, hamlet, medea, one-thousand-nights, wife-of-bath, city-of-ladies.
+**Pages carrying it (data-text slug):** popol-vuh, works-and-days, gilgamesh, inferno, don-quixote, iliad, bhagavad-gita (file is misspelled `03-the-bhagavad-ghita.html`, slug is spelled correctly), beowulf, song-of-roland, hamlet, atsumori, medea, one-thousand-nights, wife-of-bath, city-of-ladies.
 
 **Architecture:**
 - Scans `article.prose` for annotatable blocks (`p`, `blockquote`, `li` with non-empty text, excluding nav/aside/footer). Each gets `data-mga` index and `mg-block` class only: NOT `tabindex` or `role="button"` (≈1,300 tab stops per page is unacceptable). Passages are selected by clicking, by highlighting text (a floating "Annotate" button appears), or by pressing Enter with the caret/selection inside a passage (the keyboard path).

@@ -2527,3 +2527,30 @@ textarea:focus-visible {
         user-select: text;
     }
 }
+
+/* Module 10: students read one of two plays and pick it at the top of the page. */
+.play-choice {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: .3em .6em;
+    max-width: 75ch;
+    margin: 0 0 1.6rem;
+    font: 1.125rem/1.7 var(--font-heading);
+}
+.plays { white-space: nowrap; }
+.play-choice a {
+    display: inline-block;
+    padding: .2em .6em;
+    color: #17415f;
+    text-decoration: underline;
+    text-underline-offset: .25em;
+}
+.play-choice a:hover, .play-choice a:focus-visible { background: #e3edf1; }
+.play-choice a[aria-current] {
+    font-weight: 700;
+    color: #fff9eb;
+    background: #17415f;
+    text-decoration: none;
+}
