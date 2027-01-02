@@ -170,6 +170,48 @@
 .task-leaf .stage-content {color: var(--text-primary); font: inherit;}
 .task-leaf .stage-card + .task-question {margin-top: .4em;}
 
+/* Written assignments and their scoring criteria. */
+.task-leaf .prose .task-steps {list-style: none; margin: 1.5em 0 0; padding: 0;}
+.task-steps .stage-content p {margin: 0 0 .82em;}
+.task-steps .stage-content p:last-child {margin-bottom: 0;}
+.task-leaf .task-steps .task-sources {margin: 0;}
+.task-leaf .task-steps .task-sources li:last-child {margin: 0;}
+.task-leaf .task-due > span, .task-steps a > span, .task-steps .citation {white-space: nowrap;}
+.task-leaf #rubric {scroll-margin-block-start: 5rem;}
+.task-rubric {font-size: 1rem; line-height: 1.55;}
+.task-rubric section {margin: 0 0 1.65em; break-inside: avoid;}
+.task-rubric h4 {
+    margin: 0;
+    padding: .54em .7em;
+    border-block: var(--task-edge);
+    background: var(--wash);
+    color: var(--binding);
+    font: 700 1.12em/1.45 var(--font-heading);
+}
+.task-rubric dl, .task-rubric dd {margin: 0;}
+.task-rubric dl > div, .task-rubric dd {
+    display: grid;
+    gap: 0 1em;
+    align-items: baseline;
+}
+.task-rubric dl > div {
+    grid-template-columns: 7em minmax(0,1fr);
+    padding: .53em .8em;
+    border-bottom: var(--task-line);
+}
+.task-rubric dd {grid-template-columns: 2em minmax(0,1fr);}
+.task-rubric dt {font-weight: 700; color: var(--binding);}
+.task-rubric b {text-align: end; color: var(--rubric); font-variant-numeric: tabular-nums;}
+@container assignment (width < 34rem) {
+    .task-leaf .task-steps .stage-card {grid-template-columns: 1.95em minmax(0,1fr); gap: .65em;}
+    .task-steps .stage-card .stage-num {width: 1.95em; height: 1.95em; font-size: 1em;}
+    .task-rubric dl > div {display: block; padding-inline: .35em;}
+    .task-rubric dt {float: left;}
+    .task-rubric dd {display: block;}
+    .task-rubric b {display: block; margin-left: auto; width: 3em;}
+    .task-rubric dd span {display: block; clear: both; margin-top: .12em;}
+}
+
 /* Selections, source passages and comparisons. */
 .task-leaf .prose .task-introduce {color: var(--rubric); font: 700 1em/1.5 var(--font-heading); margin: 1.5em 0 .65em;}
 .task-leaf .prose :is(.task-stanza,.task-myth,.task-criticism,.task-tercet,.task-principle) {

@@ -436,7 +436,19 @@ On his say (step 1 of the course plan). `assets/glossary-assignment.js`: 22 Chap
 ### MLA form for citations by line (2026-12-28; backup in `backups/2026-12-28_mla-line-citations`)
 On his say ("You do not put line before the number"). In-text citations by line are numbers only: (Homer 1.34), (Hesiod 115); numbered parts come first, joined by periods, in arabic numerals. Applied to `assets/glossary-assignment.js`, `classwork/citing-by-line.html`, the Module 12 prompt, one citation in the Beowulf background and one in `glossary.html` (Metafiction area, Don Quixote link). Prose references such as "Book XIX, lines 1–73" in running sentences stay.
 
+### Hero Systems in the chapter introductions (2027-01-01)
+
+- In The Drive, lines 51–57 distinguish Churchill and the coal miner. Lines 60–70 introduce Becker’s plan for action and the student who leaves college to support a family. The preceding miner citation now points to page 5 of The Denial of Death, where the example occurs. The quotation about the problems of young people’s lives is on page 6.
+- The Warrior, lines 465–470, returns to the mother at graduation through Hector’s prayer and Andromache’s tears (The Iliad, Book VI, lines 1086–1087). The Women, lines 15–20, asks what the mother herself said.
+- Updated only the m1-03, m6-02 and m11-02 entries in `assets/citations/reader.js`. The assignments and rubric remain under review.
+
+### Hero Systems assignment (2027-01-01)
+
+- `classwork/module-1-hero-systems.html` now gives a seven-day record, a comparison with one literary passage, a reading of Becker and the 25-point rubric. Its passage links use Hesiod 166–178, Spence 5–23, Gilgamesh 283–294 and The Drive 29–72. The indirect citation example leads to lines 65–66.
+- The Class Work link, the former address and the previous link in Module 2 identify it as an assignment. The rubric styles are in `assets/illuminations/tasks.css`. Updated the m1-05 citation index. Betrayal and Rage and Credit to the Women remain under review.
+
 ### Atsumori added beside Hamlet in Module 10 (2027-01-02; backup in `backups/2027-01-02_atsumori-pages`)
 
 - On his say. Three new pages in `modules/module-10-atsumori/`: background and summary, text (265 numbered lines, Waley 1921 with new lines in blue), and analysis. Index keys m10-07, m10-08 and m10-09 in `assets/citations/reader.js`; margin slug `atsumori`.
 - The three Hamlet pages and the three Atsumori pages open with a choice line (`nav.play-choice`, styled at the end of `assets/style.css`). Hamlet's own text, sidebar and line numbers did not change.
+- The Module 10 discussion (`classwork/module-10-hamlet.html`) now asks one question for each play, and the home page card reads "Hamlet or Atsumori". Index entry m10-06 rebuilt. Backup in `backups/2027-01-02_hamlet-or-atsumori-discussion`.
